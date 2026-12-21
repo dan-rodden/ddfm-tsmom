@@ -1,0 +1,11 @@
+step,time,machine
+sync,about 1 min,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+data,about 30 min,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+build,1 min 17 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+replicate,28 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+extend,53 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+presentation,2 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+guide,3 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+verify,4 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+test,26 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"
+reproduce,3 min 5 s,"a 2-core Linux machine (Intel Xeon 2.3 GHz, 8 GB) on 21 December 2026"

@@ -1,0 +1,63 @@
+Final verification report
+
+Checks on the result files in results/ and report/ (scripts/05_verify.py).  They test file names, columns,
+panels and numbers against each other and against the approved reference values.  They do not rebuild
+anything from data/raw: `make reproduce` does that, and needs the licensed data.
+
+ok      1985-2009: the 49 paper tables and 9 figures, no other file                                                    49 tables, 9 figures
+ok      1985-2009: no obsolete output (fig7_irf_panel, table2_kh_*)
+ok      1985-2009: 300 months of returns, 54 instruments                                                               1985-01-31 to 2009-12-31
+ok      1985-2009: performance summary equals the return series                                                        15 series
+ok      1985-2009: Fig. 1 has every panel, specification and lag
+ok      1985-2009: Table 2 grids are complete for all five panels
+ok      1985-2009: Tables 3, 5 and 6 have every required specification
+ok      1985-2009: Fig. 7 has three separate, complete exports
+ok      2010-2024: the 49 paper tables and 9 figures, no other file                                                    49 tables, 9 figures
+ok      2010-2024: no obsolete output (fig7_irf_panel, table2_kh_*)
+ok      2010-2024: 180 months of returns, 54 instruments                                                               2010-01-31 to 2024-12-31
+ok      2010-2024: performance summary equals the return series                                                        15 series
+ok      2010-2024: Fig. 1 has every panel, specification and lag
+ok      2010-2024: Table 2 grids are complete for all five panels
+ok      2010-2024: Tables 3, 5 and 6 have every required specification
+ok      2010-2024: Fig. 7 has three separate, complete exports
+ok      1985-2009: headline numbers of the replication                                                                 Sharpe 1.349; AQR correlation 0.886 (original paper data), 0.917 (updated); Table 2 (12,1) t 5.81
+ok      paper vs replication: files in report/ match the reference file and the result tables                          682 published numbers, 614 compared
+ok      strategies: required tables and series, no other file
+ok      strategies: four strategies x four cost scenarios x two periods
+ok      strategies: summary table equals the return series                                                             32 rows, largest difference 2.2e-16
+ok      strategies: net return = gross return - multiple x cost, every month                                           largest difference 0.0e+00
+FAILED  strategies: strategy A equals the frozen replication, and the replication's own series                         baseline check {'months_compared': 300.0, 'max_abs_diff': 0.00012828774457311273, 'months_not_identical': 300.0, 'months_missing_on_either_side': 0.0, 'position_cells_differing': 0.0, 'ann_return': 0.16474494176310508, 'ann_vol': 0.12210792592275993, 'sharpe': 1.3491748428133603, 'max_drawdown': -0.16196578884357726, 'corr_with_aqr_original': 0.885867499656347}
+ok      strategies: approved gross Sharpe ratios                                                                       1985-2009 A 1.349 B 1.323 C 1.240 D 1.185; 2010-2024 A 0.274 B 0.339 C 0.381 D 0.392
+ok      strategies: primary test (net D on net A, 1x costs, 2010-2024, Newey-West 4 lags)                              alpha 1.76% a year, t 0.785, p 0.432, n 180
+ok      robustness: factor regressions 3A, 3B, 5A for A to D in both periods
+ok      AQR benchmark: period table equals the reference values                                                        1985-2009: ours 1.349, AQR 1.411, correlation 0.917, 300 months; 2010-2024: ours 0.274, AQR 0.346, correlation 0.972, 180 months
+ok      AQR benchmark: rolling 60-month Sharpe is continuous, complete-window, ddof = 1                                421 windows, first ends 1989-12, largest difference from the return series 0.0e+00
+ok      exhibits: every figure has PNG, PDF and its numbers                                                            13 figures
+ok      exhibits: plotted numbers equal the result tables                                                              Fig. 5, Fig. 6 (both periods) and Fig. S2
+ok      dashboard: one self-contained page with the final figures and tables                                           13 embedded figures, 2428 KB
+ok      supplementary: required files in their own folder, no other                                                    20 files
+ok      supplementary: asset-class contributions sum to strategy A's gross return                                      largest monthly error 2.8e-17; largest annualised error 2.7e-15 percentage points
+ok      supplementary: mean-return tests equal the net return series and comparison.csv                                2010-2024 t: A 0.66, B 1.01, C 1.24, D 1.01
+ok      supplementary: cumulative wealth is the cumulated return of the replication series                             end of 2009: TSMOM 49.86, passive long 18.80
+ok      supplementary: drawdown series reconcile with the reported maximum drawdowns                                   8 series; largest difference from comparison.csv 0.0e+00
+ok      supplementary: speculator summary is the count of the Fig. 5 tables; Fig. 6B is exported                       1985-2009: 28 of 29, CFTC 1986-01 to 2009-12; 2010-2024: 29 of 29, CFTC 2010-01 to 2024-12
+ok      presentation sources: every file named in report/presentation_sources.md exists                                68 files
+ok      presentation: required files in their own folder, no other                                                     5 files and 60 table files
+ok      presentation: every saved value is what its result file holds now, rounded once                                638 values, 606 numeric; of 227 shown in the deck of 15 Dec 2026, 35 differ: ['s08_sharpe_A_x0_1985-2009', 's08_sharpe_A_x1_1985-2009', 's08_sharpe_B_x0_1985-2009', 's08_sharpe_B_x1_1985-2009', 's08_sharpe_C_x0_1985-2009', 's08_sharpe_C_x1_1985-2009', 's08_sharpe_D_x0_1985-2009', 's08_sharpe_D_x1_1985-2009', 's11_t_1985-2009_3_9', 's11_t_2010-2024_1_9', 's11_t_2010-2024_1_12', 's11_t_2010-2024_3_6', 's11_t_2010-2024_3_9', 's11_t_2010-2024_3_12', 's11_t_2010-2024_6_3', 's11_t_2010-2024_6_6', 's11_t_2010-2024_6_9', 's11_t_2010-2024_6_12', 's11_t_2010-2024_9_1', 's11_t_2010-2024_9_3', 's11_t_2010-2024_9_6', 's11_t_2010-2024_9_9', 's11_t_2010-2024_9_12', 's11_t_2010-2024_12_1', 's11_t_2010-2024_12_3', 's11_t_2010-2024_12_6', 's11_t_2010-2024_12_9', 's11_t_2010-2024_12_12', 's15_t_3A_A_2010-2024', 's15_t_3A_B_2010-2024', 's15_t_3A_C_2010-2024', 's15_t_3A_D_2010-2024', 's15_t_3B_A_2010-2024', 's15_alpha_5A_A_1985-2009', 's15_max_abs_t']
+ok      presentation: tables hold only listed values; every figure of the map exists                                   30 tables, 641 cells; 17 figures as PNG and PDF
+ok      presentation: Checkpoint 1 comparison starts from the Checkpoint 1 submission                                  gross Sharpe 1.365 -> 1.349; 71 files and 62 tests named, all present
+ok      audit: Checkpoint 1 baseline, change table, intermediate builds and file inventory                             302 baseline files; inventory 330 added, 73 modified, 18 unchanged, 10 deleted; 46 changes in 16 categories; the frozen build's recorded numbers equal the final build
+ok      paper vs replication: every printed cell of Fig. 2 and Tables 2 to 5 is listed                                 682 published values, 614 with a replicated value, 68 marked not replicated with the reason
+ok      presentation: equations written with a source each; published ones name a page                                 18 equations: 8 published, 3 adapted, 7 ours
+ok      guide: every chart of the build is in the registry, and Figures 1 to 7 of the paper carry their journal page   36 charts, 25 mapped to a page of the paper, 19 charts not in figure_map.csv
+FAILED  guide: every number of the final deck is traced, and every result agrees with its result file                  numbers of the deck that differ from the result files: [{'slide': 2, 'number': '$49.85', 'key': 's02_wealth_tsmom'}, {'slide': 2, 'number': '$18.81', 'key': 's02_wealth_passive'}, {'slide': 11, 'number': '3.49', 'key': 's11_t_1985-2009_3_9'}, {'slide': 11, 'number': '1.81', 'key': 's11_t_2010-2024_1_9'}, {'slide': 11, 'number': '1.38', 'key': 's11_t_2010-2024_1_12'}, {'slide': 11, 'number': '1.35', 'key': 's11_t_2010-2024_3_6'}, {'slide': 11, 'number': '1.61', 'key': 's11_t_2010-2024_3_9'}, {'slide': 11, 'number': '0.87', 'key': 's11_t_2010-2024_3_12'}, {'slide': 11, 'number': '1.47', 'key': 's11_t_2010-2024_6_3'}, {'slide': 11, 'number': '1.40', 'key': 's11_t_2010-2024_6_6'}, {'slide': 11, 'number': '0.78', 'key': 's11_t_2010-2024_6_9'}, {'slide': 11, 'number': '0.69', 'key': 's11_t_2010-2024_6_12'}, {'slide': 11, 'number': '1.82', 'key': 's11_t_2010-2024_9_1'}, {'slide': 11, 'number': '1.39', 'key': 's11_t_2010-2024_9_3'}, {'slide': 11, 'number': '0.70', 'key': 's11_t_2010-2024_9_6'}, {'slide': 11, 'number': '0.69', 'key': 's11_t_2010-2024_9_9'}, {'slide': 11, 'number': '1.00', 'key': 's11_t_2010-2024_9_12'}, {'slide': 11, 'number': '0.66', 'key': 's11_t_2010-2024_12_1'}, {'slide': 11, 'number': '0.64', 'key': 's11_t_2010-2024_12_3'}, {'slide': 11, 'number': '0.86', 'key': 's11_t_2010-2024_12_6'}, {'slide': 11, 'number': '1.14', 'key': 's11_t_2010-2024_12_9'}, {'slide': 11, 'number': '1.34', 'key': 's11_t_2010-2024_12_12'}, {'slide': 15, 'number': '0.72', 'key': 's15_t_3A_A_2010-2024'}, {'slide': 15, 'number': '0.81', 'key': 's15_t_3A_B_2010-2024'}, {'slide': 15, 'number': '0.91', 'key': 's15_t_3A_C_2010-2024'}, {'slide': 15, 'number': '1.58', 'key': 's15_t_3A_D_2010-2024'}, {'slide': 15, 'number': '0.62', 'key': 's15_t_3B_A_2010-2024'}, {'slide': 15, 'number': '8.2%', 'key': 's15_alpha_5A_A_1985-2009'}, {'slide': 15, 'number': '1.58', 'key': 's15_max_abs_t'}]
+FAILED  guide: the points stored in the deck's native charts equal the result files                                    chart series that differ: [{'slide': 2, 'series': 'Time series momentum'}, {'slide': 2, 'series': 'Passive long'}, {'slide': 5, 'series': 'Our 12-month strategy'}, {'slide': 7, 'series': 'Rollover'}, {'slide': 7, 'series': 'Rebalancing'}, {'slide': 8, 'series': 'Gross'}, {'slide': 8, 'series': 'Net of costs'}, {'slide': 8, 'series': 'Gross'}, {'slide': 8, 'series': 'Net of costs'}, {'slide': 13, 'series': 'A  Direction'}, {'slide': 13, 'series': 'B  Cap ±1'}, {'slide': 13, 'series': 'C  Cap ±2'}, {'slide': 13, 'series': 'D  Combined'}]
+FAILED  guide: headline Sharpe ratios recomputed from the monthly returns equal the cross-check values                 out-of-sample (12, 1) alpha t-statistic 0.6788535327814897
+ok      guide: the guide, the final deck and the companion files are in report/ and linked from the top of the README  TSMOM_Repository_Guide.pdf and its appendix, Time_Series_Momentum_Replication_and_Extension.pptx (17 slides), 4 companion tables, dashboard copy
+ok      repository: tests/, report/ and the documents the feedback asked for                                           18 test files
+ok      repository: no machine-specific path or credential in code, settings or documents
+ok      presentation: the number of checks quoted in the Checkpoint 1 comparison is this run's                         53 checks
+
+
+49 of 53 checks passed; FAILED: strategies: strategy A equals the frozen replication, and the replication's own series; guide: every number of the final deck is traced, and every result agrees with its result file; guide: the points stored in the deck's native charts equal the result files; guide: headline Sharpe ratios recomputed from the monthly returns equal the cross-check values
+VERIFY FAILED

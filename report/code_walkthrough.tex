@@ -1,0 +1,1396 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[expansion=false]{microtype}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.misc}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\Large\bfseries\color{NavyBlue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=0.3pt,rulecolor=\color{gray!60},backgroundcolor=\color{gray!4},
+  xleftmargin=4pt,xrightmargin=4pt,aboveskip=4pt,belowskip=6pt,
+  commentstyle=\color{OliveGreen},keywordstyle=\color{NavyBlue},language=Python,showstringspaces=false}
+
+\newtcolorbox{ex}[1]{enhanced,breakable,colback=blue!3,colframe=NavyBlue!70,
+  fonttitle=\bfseries,title={Worked example: #1},left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=orange!5,colframe=orange!70!black,
+  fonttitle=\bfseries,title={#1},left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{verify}[1]{enhanced,breakable,colback=green!4,colframe=ForestGreen!70!black,
+  fonttitle=\bfseries,title={Verify: #1},left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{decision}{enhanced,breakable,colback=gray!6,colframe=gray!60,
+  fonttitle=\bfseries,title={Decisions in this file},left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{ddfm-tsmom, Explained}\\[4pt]
+\large A code walkthrough of the replication of Moskowitz, Ooi \& Pedersen (2012)\\
+and of its extension, with a worked example for every function}
+\author{Prepared for Dan Rodden and Zoey Fan --- IEOR 4576 project\\[2pt]\normalsize Repository state: replication frozen at step 11; extension complete (Gate 2)}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{note}{How to use this guide}
+The repository is a pipeline: raw WRDS contracts $\to$ one return series per instrument
+$\to$ the paper's strategies and statistics $\to$ tables and figures. This guide follows
+the data through that pipeline one file at a time, in execution order. Each function gets
+(1) its role in plain words, (2) the formula from the paper it implements, (3) the code,
+and (4) a toy example with made-up numbers small enough to check by hand. \textbf{Every toy
+output below was produced by running the actual function in \code{src/tsmom/} on the toy
+input}; the hand arithmetic is shown beside it so you can see the two agree.
+
+Three kinds of box: \textcolor{NavyBlue}{\textbf{Worked example}} (blue),
+\textcolor{ForestGreen!70!black}{\textbf{Verify}} (green: a test name, a file to open, or a
+one-line command that checks the claim on the real data), and \textbf{Decisions} (grey:
+every choice the paper leaves open, tagged \textbf{[paper]} when the paper states it,
+\textbf{[proposal]} when the proposal fixed it, \textbf{[code]} when it was made here).
+
+Nothing reported comes from a notebook; every number is written by
+\code{scripts/03\_replicate.py} into \code{results/replication/}.
+\end{note}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{The pipeline at a glance}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 9mm,
+  box/.style={draw,rounded corners=2pt,fill=blue!4,minimum height=8mm,text width=30mm,align=center,font=\small},
+  file/.style={draw,fill=gray!8,minimum height=7mm,text width=30mm,align=center,font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (data) {\textbf{01\_get\_data}\\ \code{data.py}};
+\node[box,right=of data] (build) {\textbf{02\_build\_dataset}\\ \code{futures.py}};
+\node[box,right=of build] (rep) {\textbf{03\_replicate}\\ \code{pipeline.py}};
+\node[box,right=of rep] (ext) {\textbf{04\_extend}\\ same code, 2010--24};
+\node[file,below=of data] (raw) {\code{data/raw/}\\ one parquet per WRDS contrcode; AQR, Ken French, FRED, CFTC files};
+\node[file,below=of build] (proc) {\code{data/processed/}\\ daily \& monthly returns, held contract, settlement, volume, nearest};
+\node[file,below=of rep] (res) {\code{results/replication/}\\ 49 CSV tables, 9 PNG figures};
+\node[file,below=of ext] (res2) {\code{results/extension/}};
+\draw[arr] (data) -- (build); \draw[arr] (build) -- (rep); \draw[arr] (rep) -- (ext);
+\draw[arr] (data) -- (raw); \draw[arr] (raw) -- (proc); \draw[arr] (build) -- (proc);
+\draw[arr] (proc) -- (res); \draw[arr] (rep) -- (res); \draw[arr] (ext) -- (res2);
+\node[above=2mm of data,font=\scriptsize,text width=30mm,align=center] {WRDS, AQR, Ken French, FRED, NYU, cftc.gov};
+\node[above=2mm of rep,font=\scriptsize,text width=62mm,align=center] {\code{features.py} $\to$ \code{models.py} $\to$ \code{evaluation.py} $\to$ \code{plotting.py}; \code{positions.py} for Section 6};
+\end{tikzpicture}
+\end{center}
+
+Inside \code{03\_replicate} the computation order mirrors the paper:
+
+\begin{center}
+\begin{tikzpicture}[node distance=3mm and 6mm,
+  s/.style={draw,rounded corners=2pt,fill=blue!4,minimum height=7mm,text width=26mm,align=center,font=\scriptsize},
+  arr/.style={-{Stealth[length=1.8mm]},thick}]
+\node[s] (a) {daily returns $r^s_t$};
+\node[s,right=of a] (b) {$\sigma^s_t$: EWMA, com 60, $\times 261$ (eq.\ 1)};
+\node[s,right=of b] (c) {month-end $\sigma^s_t$; monthly $r^s_t$};
+\node[s,right=of c] (d) {$\sgn(r^s_{t-12,t})$ and $w^s_t = \pm 0.40/\sigma^s_t$ (eq.\ 5)};
+\node[s,right=of d] (e) {$r^{s}_{t+1}\,w^s_t$, then $\frac{1}{S_t}\sum_s$};
+\node[s,below=of e] (f) {Tables 2--6, Figs.\ 1--7};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{llp{5.2cm}p{4.6cm}}
+\toprule
+Command & Script & Reads & Writes \\
+\midrule
+\code{make data} & \code{01\_get\_data.py} & WRDS, AQR, Ken French, FRED, NYU, CFTC & \code{data/raw/} \\
+\code{make build} & \code{02\_build\_dataset.py} & \code{data/raw/datastream} & \code{data/processed/}, \code{data/interim/} \\
+\code{make replicate} & \code{03\_replicate.py} & \code{data/processed}, benchmarks, CFTC & \code{results/replication/}; the paper-vs-replication files in \code{report/} \\
+\code{make extend} & \code{04\_extend.py} & same & \code{results/extension/} \\
+\code{make verify} & \code{05\_verify.py} & the result files & the verification report in \code{report/} \\
+\code{make test} & pytest (176 tests) & synthetic inputs; the rest read the built series and results & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{1. Configuration: \code{paths.py}, \code{config.py}, \code{configs/}}
+
+\subsection{\code{paths.py} --- where everything lives}
+\code{ROOT} is found by walking up from the file until \code{pyproject.toml} appears, so a
+script, a test and a notebook all resolve the same folders. Everything else is
+\code{ROOT / "data" / ...} or \code{ROOT / "results" / ...}. No absolute path appears anywhere
+in \code{src/}.
+
+\subsection{\code{config.py} --- reading the configs}
+\begin{lstlisting}
+def load_config(path=CONFIG_FILE) -> dict:
+    with open(path) as fh:
+        cfg = yaml.safe_load(fh)
+    defaults = Path(path).with_name("config.defaults.yaml")
+    if defaults.exists():
+        with open(defaults) as fh:
+            for key, value in (yaml.safe_load(fh) or {}).items():
+                cfg.setdefault(key, value)         # fill only MISSING top-level sections
+    return cfg
+\end{lstlisting}
+Your \code{config.yaml} holds the WRDS username and is never overwritten by a code
+update; the file \code{config.defaults.yaml} ships with every bundle. A section present in your file wins
+whole; a section absent is taken from the defaults.
+
+\begin{ex}{the merge}
+Your file has \code{sample}, \code{wrds}, \code{roll}, \ldots\ but no \code{cftc} section. The
+defaults file has \code{cftc: \{url\_template, first\_year: 1986, \ldots\}}. After
+\code{load\_config()}, \code{cfg["cftc"]["first\_year"] == 1986} and
+\code{cfg["wrds"]["username"]} is still yours. If you later copy \code{cftc:} into your file
+and change \code{first\_year} to 1990, your 1990 wins, even though the defaults file still
+says 1986.
+\end{ex}
+
+The CSVs are read by \code{load\_instrument\_config} (which drops rows with
+\code{Status = excluded}), by \code{load\_roll\_config} (which fills a blank
+\code{RollOffsetDays} with \code{roll.default\_offset\_days} $=5$), by \code{load\_contrcodes}
+(\code{ContrCode}, \code{SwitchMonth} and \code{LastMonth} as nullable integers, sorted by
+instrument and segment) and by \code{load\_lasttrddate\_overrides}.
+
+\subsection{The five CSVs}
+\begin{itemize}
+\item \code{instrumentconfig.csv} --- 55 rows, one per instrument of the paper's Table 1 that
+  WRDS has. The Norwegian krone row has \code{Status = excluded} and never leaves
+  \code{load\_instrument\_config}, so the universe is \textbf{54 instruments}; its raw data
+  stays in \code{data/raw}. Columns used by the code: \code{AssetClass} (groups everything by
+  class), \code{Pointsize} (only for dollar volume in Fig.~2 bottom), \code{Status}.
+  \code{DurationTarget} is informational: no duration rescaling is done.
+\item \code{rollconfig.csv} --- \code{HoldRollCycle}, the delivery months held, as month codes
+  (\code{HMUZ} = Mar/Jun/Sep/Dec; gold \code{GJMQVZ}; crude all twelve), and
+  \code{RollOffsetDays}.
+\item \code{contrcodes.csv} --- the WRDS product code(s) behind each instrument. One row
+  per \emph{segment}: S\&P 500 is 3251 (big contract) then 1381 (e-mini); US 5y is 334 then
+  452; unleaded 2032 then RBOB 2091; gasoil 1582 then 1576; Brent, JGB, US 10y and AUD also
+  have two. \code{SwitchMonth} on a second code is the first delivery month (yyyymm) taken
+  from it; the \code{Note} column gives the reason for each date. \code{LastMonth} closes a
+  code: Brent's old code supplies nothing after the June 1998 contract.
+\item \code{lasttrddate\_overrides.csv} --- corrected last trading days for seven contracts
+  whose WRDS date is one to four weeks after the contract stopped trading: four Canadian
+  dollar contracts (1981--85), sugar May 1985 and October 1987, FTSE 100 June 1992. Each row
+  states the exchange rule it restores.
+\item \code{cftc\_codes.csv} --- instrument $\to$ CFTC legacy market code(s); several rows
+  where the CFTC renumbered a market (grains in 1998) or the contract changed.
+\end{itemize}
+
+\begin{decision}
+Roll offsets per instrument: 5 days default, 20--30 for physically delivered contracts so
+the position is out before first notice \textbf{[proposal \S 3.4; code]}. \code{Status}
+tiers \textbf{[proposal \S 2]}. Every strategy parameter (60, 261, 40\%, 12, 1, the $k$ and $h$
+grids) \textbf{[paper]}.
+\end{decision}
+
+\begin{verify}{configs}
+\code{tests/test\_config.py}: class counts $= 24/9/13/8$ (NOK excluded, its raw files kept); every instrument has a roll row with
+valid month codes and a positive offset; contrcode segments contiguous and unique; the
+expected two-segment instruments have two rows.
+The command
+\begin{lstlisting}
+uv run python -c "from tsmom.config import load_config as l; print(sorted(l()))"
+\end{lstlisting}
+must list \code{cftc}, \code{state\_variables} and \code{illiquidity\_snapshot}.
+\end{verify}
+
+%=====================================================================
+\section{2. Step 1 --- raw data: \code{data.py}}
+
+\subsection{The two-step WRDS pull}
+Datastream's futures module on WRDS (\code{trdstrm}) has one row per \emph{contract} in
+\code{wrds\_contract\_info} and one row per \emph{contract-day} in
+\code{wrds\_fut\_contract}. The code never touches Datastream's own continuous series.
+
+\begin{lstlisting}
+# load_contract_info(contrcode): one row per individual contract
+SELECT futcode, contrcode, contrname, dsmnem, exchtickersymb, isocurrcode, currunitcode,
+       contrdate, startdate, lasttrddate, firstnoticedate, trdstatcode
+FROM trdstrm.wrds_contract_info WHERE contrcode = 1986 ORDER BY contrdate
+
+# load_contract_prices(contrcode): daily bars, 500 futcodes per IN clause
+SELECT futcode, date_ AS date, settlement, open_ AS open, high, low, volume, oi
+FROM trdstrm.wrds_fut_contract
+WHERE futcode IN (...) AND date_ >= '1980-01-01' ORDER BY futcode, date_
+\end{lstlisting}
+
+Two details that matter for everything downstream:
+\begin{itemize}
+\item \code{contrdate} is Datastream's \code{MMYY} \emph{integer} (January 1999 is \code{199},
+  December 2027 is \code{1227}). It is kept numeric; parsing it as a date was an early bug
+  that the loader now detects in old caches and re-pulls.
+\item Dates are parsed with an explicit \code{\%Y-\%m-\%d} format (\code{parse\_dates}), which is
+  both faster and safer than the \code{wrds} package's \code{date\_cols=} option.
+\end{itemize}
+
+\begin{ex}{mapping column names (\code{\_select\_clause})}
+The price table's columns differ between WRDS copies. Given the columns
+\code{[futcode, date\_, settlement, open\_, high, low, volume, openinterest]}, the function
+walks the preference lists and returns the clause
+\begin{lstlisting}
+date_ AS date, settlement, open_ AS open, high, low, volume, openinterest AS oi
+\end{lstlisting}
+If neither a date nor a settlement candidate exists it raises; everything else is optional.
+(This is exactly \code{tests/test\_data.py::test\_select\_clause\_maps\_wrds\_names\_to\_hw\_names}.)
+\end{ex}
+
+Each pull is cached as one parquet per contrcode in \code{data/raw/datastream/} and skipped
+next time. \code{download\_universe()} loops over \code{contrcodes.csv} and writes
+\code{data/interim/download\_summary.csv}.
+
+\subsection{Benchmarks, state variables, CFTC}
+\code{download\_benchmarks()}: AQR TSMOM factors (two files), AQR value/momentum everywhere,
+Ken French 3-factor and momentum zips (unzipped in place).
+\code{download\_state\_variables()}: VIX and TED from FRED, the Baker--Wurgler sentiment
+workbook. \code{download\_cftc()}: 41 yearly legacy Commitments-of-Traders zips. Every
+download is skipped if present, retried once on a timeout, and on any other failure prints
+\code{FAILED} and continues --- a missing optional input never stops the run.
+
+\begin{verify}{Step 1}
+\code{data/interim/download\_summary.csv}: 63 rows, all \code{ok}.
+\code{ls data/raw/benchmarks data/raw/cftc}. For a contract table (crude oil; \code{contrdate}
+an integer, \code{lasttrddate} a date):
+\begin{lstlisting}
+uv run python -c "import pandas as pd; print(pd.read_parquet('data/raw/datastream/contract_info_1986.parquet').head())"
+\end{lstlisting}
+\end{verify}
+
+\begin{decision}
+Download from 1980 so that January 1985 has its 12-month signal, its volatility warm-up and
+Fig.~1's 60 lags \textbf{[proposal]}. Library \code{trdstrm}, the one the course HW reads
+\textbf{[course]}. No vendor-rolled series \textbf{[proposal]}.
+\end{decision}
+
+%=====================================================================
+\section{3. Step 2 --- one return series per instrument: \code{futures.py}}
+
+This is the file to read most carefully. It is where ``futures-only, rolled by us'' is
+implemented, and an error here would flow silently into every result.
+
+\subsection{Delivery month and roll date}
+\begin{lstlisting}
+def parse_contrdate(contrdate):                 # MMYY integer -> (year, month)
+    s = f"{int(contrdate):04d}"
+    month, yy = int(s[:2]), int(s[2:])
+    return (2000 + yy if yy < YEAR_PIVOT else 1900 + yy), month      # YEAR_PIVOT = 70
+
+def roll_dates(info, offset_days, notice_days=3):   # last date each contract is scheduled to be held
+    by_ltd = info["lasttrddate"] - pd.DateOffset(days=int(offset_days))
+    if "firstnoticedate" in info and info["firstnoticedate"].notna().any():
+        by_fnd = info["firstnoticedate"] - pd.offsets.BDay(int(notice_days))
+        return by_fnd.where(by_fnd < by_ltd, by_ltd)      # the EARLIER of the two
+    return by_ltd
+\end{lstlisting}
+
+\begin{ex}{contrdate and roll dates}
+\code{parse\_contrdate}: $199 \to (1999,1)$; $1227 \to (2027,12)$; $320 \to (2020,3)$;
+$1299 \to (1999,12)$. The pivot: $YY<70 \Rightarrow 20YY$.
+
+Three contracts, offset 5 calendar days:
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+contract & last trading date & first notice date & roll date \\
+\midrule
+A & 2020-03-20 & --- & 2020-03-15 (Sun) \\
+B & 2020-06-19 & 2020-06-01 & 2020-05-27 (Wed) \\
+C & 2020-04-21 & 2020-04-23 & 2020-04-16 (Thu) \\
+\bottomrule
+\end{tabular}
+\end{center}
+A: LTD $-$ 5 calendar days. B: FND $-$ 3 business days (1 June 2020 is a Monday), which is
+earlier than LTD $-$ 5. The buffer is three days, not one, because a roll can slip by up to
+two trading days when the scheduled day is a holiday; with three the position is always out
+before first notice. C: the first notice day comes \emph{after} the last trading day
+(NYMEX energy), so LTD $-$ 5 is the earlier date and the contract is not held to expiry.
+The roll date is the last day the contract is \emph{scheduled} to be held.
+\end{ex}
+
+\subsection{\code{instrument\_contracts} --- the table of deliverable contracts}
+For each segment: load the contract info; apply a corrected last trading day if the contract
+is in \code{lasttrddate\_overrides.csv}; fill a missing \code{lasttrddate}; parse the delivery
+month; keep the delivery months that belong to this code; compute the roll date. Then pool
+the segments and keep only months in \code{HoldRollCycle}.
+\begin{lstlisting}
+first = rows["SwitchMonth"].fillna(0).astype(int).tolist()      # first delivery month taken from each code
+last = rows["LastMonth"].fillna(999999).astype(int).tolist()    # last one, if the code is closed
+for r, lo, hi, end in zip(rows.itertuples(index=False), first, first[1:] + [999999], last):
+    ...
+    info["lasttrddate"] = info["futcode"].map(fixes).fillna(info["lasttrddate"])   # overrides
+    month_start = pd.to_datetime({"year": info["year"], "month": info["month"], "day": 1})
+    usual = (info["lasttrddate"] - month_start).median().floor("D")      # the code's usual expiry day
+    info["lasttrddate"] = info["lasttrddate"].fillna(month_start + usual)
+    info = info[(info["year"] * 100 + info["month"]).between(lo, min(hi - 1, end))]
+\end{lstlisting}
+Nothing in this function looks at prices: the schedule is fixed by contract terms and by
+the config.
+
+\begin{ex}{two codes for one instrument}
+S\&P 500: the big contract (3251) has no \code{SwitchMonth}; the e-mini (1381) has 200103.
+So delivery months up to December 2000 come from the big contract and March 2001 onward from
+the e-mini, whatever either code's prices look like later. Brent: the old code has
+\code{LastMonth} 199806 and the new code \code{SwitchMonth} 200311, so no contract between
+July 1998 and October 2003 delivery is in the table at all.
+\end{ex}
+
+\begin{ex}{a missing last trading day}
+A code whose contracts expire, at the median, 18 days after the first of the delivery month:
+a March 2020 contract with a blank \code{lasttrddate} gets 2020-03-19. WRDS leaves the field
+blank for lean hogs to 2002, wheat to 2006, the first six natural gas contracts and the first
+eight SEK contracts (303 contracts with prices). For hogs and wheat the filled date is a
+median 6 days \emph{before} the contract's last price, so the roll is a few days early, never
+late.
+\end{ex}
+
+\subsection{\code{clean\_bars} --- what is dropped before rolling}
+Null settlements; duplicate dates within a contract (last kept); and \emph{stale runs}:
+settlement unchanged with zero volume for more than \code{gap\_log\_days} $=5$ bars.
+\begin{lstlisting}
+unchanged = b["settlement"].diff().eq(0) & b["volume"].fillna(0).eq(0)
+run = unchanged.groupby((~unchanged).cumsum()).cumsum()     # length of the current stale run
+b = b[run <= stale_run]
+\end{lstlisting}
+
+\begin{ex}{a stale run}
+Twelve bars, settlement $100, 101, 101, 101, 101, 101, 101, 101, 101, 102, 103, 103$ with
+volume $10, 5, 0,0,0,0,0,0,0, 8, 9, 0$. Bars 3--9 are seven consecutive ``unchanged and zero
+volume'' prints: \code{run} counts $1,2,\ldots,7$ along them, so bars with run $6,7$ (the
+10th and 11th of January) are dropped and the first five of the run are kept. The last bar
+(103 unchanged, volume 0) starts a new run of length 1 and is kept. Output dates:
+\code{01-01, 01-02, 01-03, 01-06, 01-07, 01-08, 01-09, 01-14, 01-15, 01-16}.
+\end{ex}
+
+\begin{note}{Why open interest is not a filter}
+HW3 screens bars with \code{oi > 0}. Datastream stores a literal 0 where the exchange does not
+publish open interest: 88\% of JGB bars, 54\% of Canada 10y, 58\% of the CME AUD pit series.
+That rule would delete whole markets, so it is not applied; liquidity is handled by
+\code{HoldRollCycle} and the roll calendar instead (pysystemtrade does not screen on OI
+either). \code{scripts/02a\_diagnose\_bars.py} documents the counts per instrument.
+\end{note}
+
+\subsection{\code{handoff\_day} and \code{continuous\_returns} --- the heart of Step 2}
+\begin{lstlisting}
+def handoff_day(new, roll_date, expiry):
+    scheduled = pd.offsets.BDay().rollback(roll_date)      # a weekend date -> the Friday before
+    settles = new.index[new.index >= scheduled]            # days the incoming contract has a price
+    return settles[0] if len(settles) else expiry
+
+# inside continuous_returns: the contracts in delivery order, each with its own bars
+start = pd.Timestamp("1900-01-01")                         # day the position moved into the contract
+for c, b, nxt in zip(schedule, priced, priced[1:] + [NO_BARS]):
+    end = handoff_day(nxt, c.roll_date, c.lasttrddate)
+    held = DataFrame(futcode=c.futcode, ret=b["settlement"].pct_change(),   # WITHIN one contract
+                     settlement=b["settlement"], **{"from": b.index.to_series().shift()})
+    held = held[(held["from"] >= start) & (held.index <= end)]
+    rows.append(held)
+    start = max(start, end)
+\end{lstlisting}
+Four properties:
+\begin{enumerate}
+\item \textbf{Within-contract returns.} \code{pct\_change} is taken inside each contract's own
+  bars. On the day after a roll the return is the incoming contract's own change, so the
+  price gap between delivery months never enters the series.
+\item \textbf{Excess returns.} A futures position posts no capital, so its P\&L is already in
+  excess of the risk-free rate (study guide, Section ``Vocabulary'').
+\item \textbf{Which contract: a fixed schedule.} The contracts are held in delivery order,
+  each until its roll date. If the held contract has no price on a day there is no return
+  that day; no other delivery month is substituted. The paper says ``typically the nearest
+  or next nearest to delivery''; a fixed calendar is known in advance, whereas a volume rule
+  would use future information.
+\item \textbf{Forward-only rolls.} On the scheduled roll day the position moves to the next
+  contract if that contract has a price; if not (holiday, closure, missing print) it moves on
+  the next day it has one; if it never does, the held contract is kept until it expires.
+  A return counts only if the contract was already held at its start (\code{from >= start})
+  and still held at its end (\code{index <= end}). So no return is counted twice, and nothing
+  dated after day $t$ can change what is held or earned on day $t$.
+\end{enumerate}
+
+\begin{ex}{the March $\to$ June roll on a toy instrument}
+Contract 11 (March 2020, LTD 20 Mar) and contract 12 (June 2020, LTD 19 Jun); both rise
+\$0.25 a day; June trades \$2 above March. Offset 5 days gives the roll date Sunday 15 March,
+so the scheduled roll day is Friday 13 March.
+\begin{center}\small
+\begin{tabular}{lcc|ccc}
+\toprule
+date & Mar (11) & Jun (12) & held & return & nearest settlement \\
+\midrule
+Mar 11 & 56.75 & 58.75 & 11 & $56.75/56.50-1 = 0.4425\%$ & 56.75 \\
+Mar 12 & 57.00 & 59.00 & 11 & $0.4405\%$ & 57.00 \\
+Mar 13 & 57.25 & 59.25 & 11 & $0.4386\%$ & 57.25 \\
+Mar 16 & 57.50 & 59.50 & \textbf{12} & $59.50/59.25 - 1 = 0.4219\%$ & 57.50 \\
+Mar 17 & 57.75 & 59.75 & 12 & $0.4202\%$ & 57.75 \\
+\bottomrule
+\end{tabular}
+\end{center}
+June has a price on 13 March, so the position moves at that close. The 16 March return is
+\emph{June's own} change from its 13 March price. The wrong calculation,
+$59.50/57.25 - 1 = +3.9\%$, would book the \$2 spread as profit nobody earned. The
+\code{nearest\_settlement} column keeps following the March contract until its last trading
+day because March is still the nearest to expiry; it is used only for the spot/roll split of
+Section 6.3.
+\end{ex}
+
+\begin{ex}{the same roll when a price is missing}
+\textbf{June has no price on Friday 13 March.} Nothing to roll into on the scheduled day, so
+March is kept one more day and the position moves on Monday:
+\begin{center}\small
+\begin{tabular}{lcc|cc}
+\toprule
+date & Mar (11) & Jun (12) & held & return \\
+\midrule
+Mar 13 & 57.25 & --- & 11 & $0.4386\%$ \\
+Mar 16 & 57.50 & 59.50 & 11 & $57.50/57.25-1 = 0.4367\%$ \\
+Mar 17 & 57.75 & 59.75 & \textbf{12} & $59.75/59.50-1 = 0.4202\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+This is the S\&P 500 in September 2001: the September contract is kept through the closure
+and the December contract takes over the day after both settle again.
+
+\textbf{March stops after Tuesday 10 March.} On 10 March nobody could know that it was
+March's last price, so the roll stays on Friday 13 March. There is no return on 11, 12 or
+13 March, and June's first return is 16 March ($59.50/59.25-1$). The move from 10 to 13 March
+is not captured. That is the price of not looking ahead; every such case on the real data is
+listed in \code{report/roll\_gaps.csv} (71 in 1985--2009, of which 53 last one or two days).
+\end{ex}
+
+\begin{note}{Why not roll on the last day both contracts have a price?}
+An earlier version did (``the last day on or before the roll date on which both settle'').
+It captures more returns, but it decides on Tuesday using the fact that a price will be
+missing on Wednesday. In 1985--2009 it placed 343 of 6{,}927 rolls before the scheduled day:
+274 because the exchange was closed on that day and 69 because one contract had no price.
+The forward-only rule gives up those returns (Sharpe 1.358 $\to$ 1.349) and nothing else.
+\end{note}
+
+\begin{verify}{Step 2 roll logic}
+\code{tests/test\_futures.py} builds this kind of instrument (two segments, +10 premium) and
+asserts: no return across the roll; the earlier of the LTD and FND roll dates; the
+\code{SwitchMonth} and \code{LastMonth} rules; duplicate dates collapse; OI ignored; a missing
+LTD derived from the delivery month; a contract with no prices is not replaced by a later
+one; no roll back; and, for every day around the roll, that deleting or changing any price
+dated after that day leaves every earlier row and the contract carried into the next day
+unchanged (\code{test\_future\_prices\_cannot\_change\_what\_was\_held\_or\_earned}).
+\code{tests/test\_build.py} repeats the last check on real contracts (S\&P 500 around
+11 September 2001, SPI 200 at the end of 2009, LME nickel at Easter 1998, CAD in December
+1985, Brent at its restart). On real data open \code{data/interim/roll\_calendar.csv}: for any
+instrument, \code{to\_yyyymm} should step through the months of its \code{HoldRollCycle} and
+never go back.
+\end{verify}
+
+\subsection{Diagnostics and monthly compounding}
+\begin{lstlisting}
+def monthly_from_daily(daily):
+    level = (1 + daily.fillna(0)).cumprod()          # missing days contribute nothing
+    monthly = level.resample("ME").last().pct_change()
+    has_data = daily.notna().resample("ME").sum() > 0
+    return monthly.where(has_data)
+\end{lstlisting}
+\begin{ex}{compounding with a gap}
+Daily returns: 30 Jan $+1\%$, 31 Jan $+2\%$, 3 Feb $-1\%$, then nothing until 1 Apr $+3\%$.
+Levels at month ends: Jan $1.0302$, Feb $1.0199$, Mar $1.0199$ (no data, carried), Apr
+$1.0505$. Monthly: Jan NaN (no earlier level), Feb $-1.00\%$, \textbf{Mar NaN} (no daily
+data, masked), Apr $1.0505/1.0199 - 1 = +3.00\%$. Note that April's return is measured from
+the \emph{February} level: a return after a gap spans the gap. A contract's own return
+after a day it missed works the same way; a roll never produces such a return, because a
+return counts only when the contract was already held at its start.
+\end{ex}
+\code{gap\_log} lists gaps longer than 5 trading days; \code{outlier\_flags} lists daily moves
+larger than $10\times$ the prior day's EWMA daily vol --- \emph{flagged, never dropped}
+\textbf{[proposal]}.
+
+\subsection{\code{scripts/02\_build\_dataset.py}}
+Loops over the 54 instruments and writes the processed panels (daily and monthly returns,
+held contract, settlement, volume, nearest settlement, coverage by month) plus the three
+diagnostics. The console shows, per instrument, the date range, days, contracts held,
+switches, gaps and flags, then the coverage: 28 instruments in January 1985, 37 in 1990, 44
+in 1995, all 54 by December 2009.
+
+\begin{verify}{build output}
+\code{switches} $\approx$ \code{contracts held} for every instrument (each contract is held
+once). \code{coverage\_by\_month.csv} is the source of the start dates in the write-up's
+differences table.
+\end{verify}
+
+%=====================================================================
+\section{4. Step 3 --- the strategy: \code{features.py}}
+
+Every function here is a transcription of MOP Section 2.4 and eq.~(5). The timing rule
+throughout: anything dated $t$ is computed from information through the last trading day
+of month $t$ and sizes the position held in month $t+1$.
+
+\subsection{Ex ante volatility (eq.\ 1)}
+\begin{lstlisting}
+def ex_ante_vol(daily, com_days=60, min_periods=60, trading_days=261):
+    var = daily.ewm(com=com_days, min_periods=min_periods, adjust=False, ignore_na=True).var(bias=True)
+    return np.sqrt(trading_days * var).replace(0.0, np.nan)
+
+def month_end_vol(daily, com_days=60, min_periods=60):
+    return ex_ante_vol(daily, com_days, min_periods).resample("ME").last()
+\end{lstlisting}
+The paper: $\sigma_t^2 = 261\sum_{i\ge0}(1-\delta)\delta^i(r_{t-1-i}-\bar r_t)^2$ with
+$\delta/(1-\delta)=60$. In pandas, \code{com=60} sets $\delta = 60/61$; \code{adjust=False} is
+the recursion $s_t = (1-\delta)\,x_t + \delta\, s_{t-1}$ (the study guide derives it);
+\code{var(bias=True)} is the weighted variance about the weighted mean $\bar r_t$ with weights
+summing to one, which is the paper's formula; \code{ignore\_na=True} makes each instrument
+run on its own trading calendar. \code{min\_periods=60} returns NaN until 60 returns exist
+\textbf{[proposal]}; the paper states no warm-up.
+
+\begin{ex}{the recursion with $\delta = \tfrac12$ (\code{com=1}) so the arithmetic is visible}
+Daily returns $+2\%, -1\%, +3\%, 0\%$. With \code{adjust=False} the first observation starts
+the state. At day 2 the weights are $\tfrac12$ on each of the two returns:
+\[
+\bar r_2 = \tfrac12(0.02) + \tfrac12(-0.01) = 0.005,\qquad
+s_2 = \tfrac12(0.02-0.005)^2 + \tfrac12(-0.01-0.005)^2 = 0.000225.
+\]
+Annualised: $\sigma_2 = \sqrt{261\times0.000225} = 24.23\%$. The code returns
+\code{0.242332} on day 2, \code{0.264847} on day 3 and \code{0.234637} on day 4 (day 1 is NaN:
+a variance needs two observations). With $\delta = 60/61$ each day moves only $1/61$ of the
+way toward the newest squared deviation, which is why the real $\sigma$ is smooth.
+\end{ex}
+
+\begin{verify}{volatility}
+\code{test\_ex\_ante\_vol\_is\_annualised\_and\_causal}: 1\% daily noise gives
+$\sigma\approx\sqrt{261}\times 1\%\approx16\%$, and altering the last day changes no earlier
+value (no look-ahead).
+\end{verify}
+
+\subsection{Signal, position, strategy return (eq.\ 5)}
+\begin{lstlisting}
+def trailing_return(monthly, k):
+    return (1 + monthly).rolling(k, min_periods=k).apply(np.prod, raw=True) - 1
+def momentum_sign(monthly, k):
+    return np.sign(trailing_return(monthly, k))
+def tsmom_weights(monthly, sigma_m, k=12, h=1, target_vol=0.40, eligible=None):
+    signs = momentum_sign(monthly, k)
+    avg_sign = sum(signs.shift(j) for j in range(h)) / h       # Jegadeesh-Titman overlap
+    w = avg_sign * target_vol / sigma_m.reindex(monthly.index)   # indexed by DECISION month t
+    return w.where(eligible) if eligible is not None else w
+def strategy_returns(weights, monthly):
+    return weights.shift(1) * monthly.fillna(0.0)               # return month t+1
+\end{lstlisting}
+\[
+r^{\text{TSMOM},s}_{t,t+1} = \sgn\big(r^s_{t-12,t}\big)\,\frac{0.40}{\sigma^s_t}\,r^s_{t,t+1}.
+\]
+The \textbf{one-month shift in \code{strategy\_returns} is the entire look-ahead protection}:
+the weight dated $t$ multiplies the return of $t+1$, and nothing dated $t+1$ enters the
+weight. \code{monthly.fillna(0.0)}: a position decided at $t$ whose instrument then has no
+return in $t+1$ earns 0 that month and stays in the average; where no position was decided
+the weight is NaN and the product is NaN.
+
+\begin{ex}{sixteen months of one instrument, $\sigma = 20\%$ throughout}
+Monthly returns Jan 2020--Apr 2021:
+$2, 1, -1, 3, 2, 1, 0, 2, -2, 1, 2, 1 \,|\, -4, -3, 1, -2$ (\%). The code's output from
+November 2020 on:
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+month $t$ & $r_t$ & $r_{t-12,t}$ & sign & $w_t$ ($h{=}1$) & strategy $r_t$ & $w_t$ ($h{=}3$) \\
+\midrule
+2020-11 & $+2\%$ & --- & --- & --- & --- & --- \\
+2020-12 & $+1\%$ & $+12.56\%$ & $+1$ & $+2.0$ & --- & --- \\
+2021-01 & $-4\%$ & $+5.94\%$ & $+1$ & $+2.0$ & $-8.0\%$ & --- \\
+2021-02 & $-3\%$ & $+1.74\%$ & $+1$ & $+2.0$ & $-6.0\%$ & $+2.000$ \\
+2021-03 & $+1\%$ & $+3.80\%$ & $+1$ & $+2.0$ & $+2.0\%$ & $+2.000$ \\
+2021-04 & $-2\%$ & $-1.24\%$ & $-1$ & $-2.0$ & $-4.0\%$ & $+0.667$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item December 2020 is the first month with twelve returns: $\prod_{\text{Jan..Dec}}(1+r)-1 =
+  12.56\%$, so sign $=+1$ and $w = 0.40/0.20 = 2.0$ (hold twice the notional).
+\item January 2021's strategy return is $w_{\text{Dec}}\times r_{\text{Jan}} = 2.0\times(-4\%) =
+  -8\%$: the December weight meets the January return. December itself has no strategy
+  return because no November weight exists.
+\item April 2021: the twelve months May 2020--Apr 2021 compound to $-1.24\%$, the sign flips
+  to $-1$, $w=-2.0$; this will be applied to May's return.
+\item $h=3$ averages the signs formed in $t, t-1, t-2$: in February all three are $+1$, so
+  $w = 2.0$; in April the signs are $-1, +1, +1$, average $+\tfrac13$, $w = \tfrac13\times2.0
+  = 0.667$. Each sub-portfolio keeps its formation sign and is resized to the latest
+  $\sigma$ \textbf{[proposal appendix]}.
+\end{itemize}
+\end{ex}
+
+\code{eligibility(daily, monthly, 12, 60)} is True at month $t$ if the instrument has a
+return in each of the last 12 months and at least 60 daily returns so far. On a toy
+instrument that starts 1 January 2020 the first eligible month is \textbf{January 2021}:
+January 2020 has no monthly return (no earlier level), so February 2020--January 2021 are
+the first twelve. The twelve months must be the most recent ones:
+\begin{lstlisting}
+n_month = monthly.notna().rolling(min_monthly).sum()      # not a running total
+\end{lstlisting}
+\begin{ex}{a series that stops and starts again}
+Monthly returns from January 2000, missing March--August 2001. Eligible from December 2000
+to February 2001; not eligible from March 2001; eligible again from \textbf{August 2002},
+the twelfth month after the data resume. This is Brent: its data stop in May 1998 and resume
+in September 2003, and it is traded again from September 2004.
+\end{ex}
+
+\begin{verify}{timing}
+\code{test\_strategy\_return\_uses\_previous\_month\_weight} asserts
+$r^{\text{strat}}_t = w_{t-1}\, r_t$ exactly and that shorting a constant faller is profitable
+every month. \code{test\_eligibility\_starts\_again\_after\_a\_gap} covers the re-entry rule. \code{test\_weights\_are\_sign\_times\_target\_over\_sigma} asserts
+$w = \pm0.40/\sigma$. \code{test\_overlapping\_holding\_averages\_signs} covers $h=3$.
+\end{verify}
+
+\subsection{Diversifying across instruments (eq.\ 5, second line)}
+\begin{lstlisting}
+def diversified(strategy, groups=None):
+    out = {"ALL": strategy.mean(axis=1, skipna=True).where(strategy.notna().any(axis=1))}
+    for g, cols in groups.groupby(groups).groups.items():            # and per asset class
+        sub = strategy[[c for c in cols if c in strategy]]
+        out[g] = sub.mean(axis=1, skipna=True).where(sub.notna().any(axis=1))
+    return pd.DataFrame(out)
+\end{lstlisting}
+$r^{\text{TSMOM}}_{t,t+1} = \frac{1}{S_t}\sum_{s=1}^{S_t} r^{\text{TSMOM},s}_{t,t+1}$: the
+mean over the $S_t$ instruments that had a position decided at $t$. $S_t$ is fixed at $t$:
+because \code{strategy\_returns} gives 0, not NaN, to a decided position with no return, an
+instrument whose data go missing in $t+1$ still counts in the denominator.
+
+\begin{ex}{$S_t$ is set at the decision}
+Weights decided at the end of January and February; returns of the following month:
+\begin{center}\small
+\begin{tabular}{l|ccc|ccc|ccc}
+\toprule
+& \multicolumn{3}{c|}{weight from the month before} & \multicolumn{3}{c|}{strategy return} & & & \\
+month & A (bond) & B (eq.) & C (eq.) & A & B & C & ALL & bond & equity \\
+\midrule
+Feb & $+1$ & $+1$ & --- & $2\%$ & $4\%$ & NaN & $3\%$ & $2\%$ & $4\%$ \\
+Mar & $+1$ & $+1$ & $-1$ & $6\%$ & $3\%$ & \textbf{0} & $3\%$ & $6\%$ & $1.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In February C has no position ($S_t = 2$) and ALL $= (2+4)/2$. In March C has a position but
+its return is missing: it earns 0 and ALL $= (6+3+0)/3 = 3\%$, not $(6+3)/2 = 4.5\%$. Dropping
+C would hand its weight to A and B after the fact. On the real data this happens once in
+1985--2009 (Brent, June 1998) and three times in 2010--2024 (SPI 200 twice, NZD once).
+A class with no position is NaN, never zero.
+\end{ex}
+
+\begin{decision}
+Average over $S_t$, not sum \textbf{[proposal appendix]}: eq.~(5) averages, the caption of
+Fig.~3 says ``summed''; the average gives the 12\% factor volatility the paper reports (ours:
+12.2\%).
+\end{decision}
+
+\code{passive\_long\_weights} replaces the sign with $+1$ at the same $0.40/\sigma$ sizing
+(Fig.~3, Table 4). \code{scaled\_returns} $= r_t/\sigma_{t-1}$ is the dependent variable of
+eqs.~(2)--(3); it is NaN (not $\infty$) where $\sigma$ is missing.
+
+\subsection{Section 5 helpers: XSMOM, the decomposition, the event study}
+\begin{lstlisting}
+def xsmom_weights(monthly, k=12, skip_last=True, eligible=None):
+    past = trailing_return(monthly.shift(1) if skip_last else monthly, k)   # skip the latest month
+    rank = past.rank(axis=1)
+    centred = rank.sub(rank.mean(axis=1), axis=0)
+    long_side = centred.clip(lower=0).sum(axis=1)
+    return centred.div(long_side.replace(0, np.nan), axis=0)              # $1 long, $1 short
+\end{lstlisting}
+\begin{ex}{rank weights for five assets}
+Past returns rank V $<$ W $<$ X $<$ Y $<$ Z. Ranks $1..5$, mean $3$, deviations
+$-2,-1,0,1,2$; the positive deviations sum to $3$, so weights are
+$-\tfrac23, -\tfrac13, 0, +\tfrac13, +\tfrac23$. The code returns
+\code{V -0.6667, W -0.3333, X 0.0, Y 0.3333, Z 0.6667}: longs total \$1, shorts \$1.
+\end{ex}
+
+\code{momentum\_decomposition(monthly, k)} implements eqs.~(6)--(7): $k$-month returns are
+\emph{summed} so that $E[x_i] = k\mu_i$ exactly (MOP footnote 11), $\Omega_{ij}$ is the
+pairwise-complete sample covariance of asset $i$'s past $k$-month return with asset $j$'s
+next-month return, and
+\begin{align*}
+\text{XSMOM:}\quad &\text{Auto}=\tfrac{N-1}{N^2}\tr\Omega,\qquad \text{Cross}=-\tfrac{1}{N^2}\big(\mathbf 1'\Omega\mathbf 1-\tr\Omega\big),\qquad \text{Mean}=k\,\sigma^2_\mu;\\
+\text{TSMOM:}\quad &\text{Auto}=\tfrac{\tr\Omega}{N},\qquad \text{Mean}^2 = k\,\tfrac{\mu'\mu}{N}.
+\end{align*}
+\begin{ex}{i.i.d.\ returns have no autocovariance}
+3{,}000 months of independent returns for three assets with means $0.5\%, 0.2\%, -0.1\%$ and
+5\% vol. The code gives TS Auto $= -0.00003$ (zero up to noise) and TS Mean$^2 = 0.000106$,
+against the exact value $12\times\text{mean}(\mu^2) = 12\times(0.25+0.04+0.01)\times10^{-4}/3
+= 0.00012$ (the sample means differ slightly from the true ones). XS Auto $-0.00002$, Cross
+$-0.00002$, Mean $0.000055$ --- only the mean terms survive, as the algebra says they
+should. (\code{test\_decomposition\_iid\_has\_no\_autocovariance}.)
+\end{ex}
+
+\code{event\_study(monthly, k, pre, post)} de-means each instrument's returns, averages them
+in event time around months with positive / negative past-$k$ returns, cumulates and
+normalises to 1 at the event month. The pipeline feeds it 40\%-vol-scaled returns so no
+instrument dominates \textbf{[code]}; the raw-return version is also written.
+
+%=====================================================================
+\section{5. Estimation: \code{models.py}}
+
+\subsection{Fig.\ 1 --- pooled lag regressions with month-clustered errors}
+\begin{lstlisting}
+def pooled_lag_regression(scaled, h, use_sign=False, x_source=None):
+    lagged = (scaled if x_source is None else x_source.reindex(scaled.index)).shift(h)
+    if use_sign: lagged = np.sign(lagged)
+    panel = pd.concat({"y": scaled.stack(), "x": lagged.stack()}, axis=1).dropna()
+    months = panel.index.get_level_values(0)
+    fit = sm.OLS(panel["y"].values, sm.add_constant(panel["x"].values)).fit(
+              cov_type="cluster", cov_kwds={"groups": pd.factorize(months)[0]})
+    return {"h": h, "beta": fit.params[1], "t": fit.tvalues[1], "n": int(fit.nobs), ...}
+\end{lstlisting}
+$r^s_t/\sigma^s_{t-1} = \alpha + \beta_h\,X^s_{t-h} + \varepsilon$ with $X$ the lagged scaled
+return (size, eq.~2) or $\sgn(r_{t-h})$ (eq.~3), all instrument-months stacked, standard
+errors clustered by month \textbf{[paper]}. The dependent variable is restricted to the
+sample window; the regressor (\code{x\_source}) comes from the full history, so January
+1985 at $h=12$ uses January 1984.
+
+\begin{ex}{the slope on a ten-observation panel}
+Two instruments, six months of scaled returns:
+A: $0.5, -0.2, 0.3, 0.1, -0.4, 0.2$; B: $0.3, 0.1, -0.1, 0.4, 0.0, -0.3$. At $h=1$ each
+month's $y$ is paired with the same instrument's previous month ($x$), giving ten
+observations. Means $\bar x = 0.09$, $\bar y = 0.01$;
+\[
+\hat\beta = \frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2} = -0.3889,
+\]
+which is what \code{pooled\_lag\_regression} returns (\code{beta = -0.3889}). The clustered
+standard error then groups the two observations of each month before squaring (the study
+guide, Section 3.1, works that formula through by hand).
+\end{ex}
+
+\begin{verify}{Fig. 1 machinery}
+\code{test\_pooled\_lag\_regression\_recovers\_persistence}: an AR(1) panel with $\phi=0.3$
+gives $\hat\beta\approx0.3$ with $t>5$; white noise gives $|t|<2.5$ at lag 12.
+\end{verify}
+
+\subsection{Alphas: \code{factor\_regression}, \code{kh\_grid\_alphas}}
+OLS of a strategy on factors; $\alpha$ with its OLS $t$ and, for the $(k,h)$ grid, a
+Newey--West $t$ with $h-1$ lags because neighbouring months share positions when $h>1$
+\textbf{[proposal: report both]}. The study guide's ``Equation 4'' example is this
+computation with one factor. Factors in use: Ken French MKT-RF, SMB, HML, UMD; the paper's
+MSCI World, bond index and GSCI are not yet pulled \textbf{[data decision]}, so
+\code{table2\_<panel>\_t\_mean.csv} (no factors) is the like-for-like comparison of the
+pattern.
+
+\subsection{Smile, extremes, Table 6}
+\code{smile\_regression}: quarterly TSMOM on the market and the market squared.
+\code{extremes\_regression}: TSMOM on a state variable and 0/1 dummies for its top (and
+bottom) 20\% of quarters --- the dummy coefficient is the difference in mean TSMOM between
+extreme and normal quarters. \code{pooled\_regression}: a date $\times$ instrument panel on
+lagged panels with month-clustered errors (Table 6); the pipeline runs it on raw returns and
+again with every return divided by $\sigma$.
+
+%=====================================================================
+\section{6. Evaluation: \code{evaluation.py}}
+
+\subsection{Metrics}
+\begin{ex}{\code{performance} and \code{quarterly}}
+A series of $+1\%$ for 24 months: annual return $12\times1\% = 12\%$, max drawdown 0, hit
+rate 1, and --- because the standard deviation is zero --- vol, Sharpe and $t$ are NaN rather
+than infinite.
+\code{quarterly} compounds calendar quarters: months $+1, +2, -1\%$ give
+$1.01\times1.02\times0.99-1 = 1.9898\%$; a quarter with a missing month is NaN, never a
+two-month return passed off as three.
+\end{ex}
+
+\begin{ex}{\code{within\_class\_correlation} (Table 4A)}
+Three series with pairwise correlations $\rho_{AB}=0.423$, $\rho_{AC}=-0.305$,
+$\rho_{BC}=-0.051$. The within-class number is the mean of the three upper-triangle entries,
+$(0.423-0.305-0.051)/3 = 0.0225$, which is what the function returns.
+\end{ex}
+
+\begin{ex}{\code{illiquidity\_rank} (Fig.\ 2 bottom)}
+June-2010 dollar volume $=$ contracts $\times$ settlement $\times$ pointsize: A $50$m, B $10$m,
+D $4$m, C $1$m. Ranks (1 = most liquid) $1,2,3,4$ for A, B, D, C; mean $2.5$, sample s.d.\
+$\sqrt{5/3} = 1.291$; standardised ranks $-1.162, -0.387, +0.387, +1.162$. Positive means less
+liquid than the class median, as in the paper.
+\end{ex}
+
+\subsection{Benchmark loaders}
+\code{load\_ff\_factors}: the header is the first line starting with a comma that names the
+factor (the descriptive text above the table also mentions the factor name, which is why a
+plain search failed once); only \code{YYYYMM} rows are read; $-99.99$ $\to$ NaN; percent $\to$
+decimal. \code{load\_aqr\_tsmom}: the header row is found by an exact \code{TSMOM} cell;
+returns TSMOM and the four class factors at month ends. \code{load\_aqr\_vme}: every sheet
+with a \code{DATE} header, sheet name prefixed; the pipeline picks
+\code{VAL/MOM\^{}EVERYWHERE} for Table 3B and \code{MOM\^{}SS} (stock selection) for Table
+5A. \code{load\_fred}, \code{load\_sentiment} read the state variables.
+
+\begin{verify}{the one number that checks everything}
+\code{aqr\_comparison.csv}: our diversified TSMOM against the factor the authors published
+with the paper (\code{Time-Series-Momentum-Original-Paper-Data.xlsx}) over the same 300
+months --- correlation 0.89, Sharpe 1.35 vs 1.39. A second block compares with AQR's updated
+monthly factor file: correlation 0.92, Sharpe 1.35 vs 1.41. The original paper data is the
+primary check; the two AQR files correlate 0.97 with each other. This one line is the
+strongest evidence that signs, timing and sizing are right.
+\end{verify}
+
+%=====================================================================
+\section{7. Positions and the spot/roll split: \code{positions.py}}
+
+\subsection{Net speculator position}
+\begin{lstlisting}
+raw = raw.assign(net=(raw["spec_long"] - raw["spec_short"]) / raw["oi"].replace(0, np.nan),
+                 release=raw["date"] + pd.Timedelta(days=cfg["cftc"]["release_lag_days"]))  # Tuesday + 3
+raw["month"] = raw["release"].dt.to_period("M")
+last = raw.sort_values("release").groupby(["Instrument", "code", "month"]).last()   # last release in month
+best = last.reset_index().sort_values("oi").groupby(["Instrument", "month"]).last()  # larger OI wins
+\end{lstlisting}
+\begin{ex}{four COT rows for corn}
+\begin{center}\small
+\begin{tabular}{lllrrrr}
+\toprule
+as-of (Tue) & release (Fri) & code & OI & spec long & spec short & net \\
+\midrule
+1995-01-24 & 1995-01-27 & 002602 & 1000 & 300 & 100 & $0.200$ \\
+1995-01-31 & 1995-02-03 & 002602 & 1000 & 200 & 200 & $0.000$ \\
+1995-02-21 & 1995-02-24 & 002602 & 1200 & 500 & 100 & $0.333$ \\
+1995-02-21 & 1995-02-24 & 002603 (mini) & 100 & 90 & 0 & $0.900$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+January's month-end value is $0.200$: the 31 January report is released on 3 February and
+therefore belongs to February \textbf{[proposal: align on the release]}. February's value is
+the last release of the month, 24 February; two codes report that day and the one with the
+larger open interest (002602, OI 1200) is used, giving $0.333$, not the mini's $0.900$.
+\end{ex}
+
+\subsection{Spot vs roll (Section 6.3)}
+\begin{lstlisting}
+p = nearest_settlement.astype("float64").resample("ME").last()
+spot = p.pct_change(fill_method=None).sub(rf.reindex(p.index), axis=0)
+bad = ((spot - monthly).abs() > MAX_ROLL_GAP).fillna(False)       # 0.50: a units break, not a roll yield
+spot = spot.where(~bad); roll = monthly - spot
+\end{lstlisting}
+\begin{ex}{splitting a monthly return}
+Nearest-contract settlements at month ends $80, 82, 84$; risk-free $0.1\%$ a month; rolled
+futures returns $3\%$ (Feb) and $1\%$ (Mar). Spot: Feb $82/80-1-0.001 = 2.40\%$, Mar
+$84/82 - 1 - 0.001 = 2.339\%$. Roll $=$ futures $-$ spot: Feb $+0.60\%$ (the held contract
+gained more than the nearest: backwardation), Mar $-1.339\%$. The guard removes a month only
+when the two differ by more than 50\% --- on the real data that is 5 instrument-months
+(cotton and the AUD pit/electronic switch).
+\end{ex}
+
+\subsection{The VAR behind Fig.\ 7}
+\begin{lstlisting}
+for s in cols:                                   # stack lags per instrument
+    df = concat({"r": ret[s], "d": dpos[s]}); for lag in 1..24: df[f"r_l{lag}"], df[f"d_l{lag}"] = shifts
+X = concat([lag columns, get_dummies(instrument)])          # pooled, instrument fixed effects
+coef[eq] = OLS(panel[eq], X).fit().params  for eq in ("r", "d")
+sigma = cov(residuals);  shock = cholesky(sigma)[:, 0]      # return ordered first
+hist[0] = shock;  hist[t] = sum_lag A[:, lag-1, :] @ hist[t-lag]
+return cumsum(hist)                                          # cumulative return, net position
+\end{lstlisting}
+This is the study guide's Section 6.2 made concrete: one $2\times2$ coefficient block per lag,
+a Cholesky factor with the return first (returns may move positions within the month, not
+the reverse), a one-standard-deviation return shock propagated 36 months, and running sums
+because the VAR is in changes while Fig.~7 plots levels. Instrument dummies are the
+proposal's ``contract fixed effects''.
+
+%=====================================================================
+\section{8. The driver: \code{pipeline.py}, \code{03\_replicate.py}, \code{04\_extend.py}}
+
+\code{run\_sample(start, end, tables, figures, label, cfg)} is the only entry point; the two
+scripts pass different dates. Order of operations:
+\begin{enumerate}
+\item \code{load\_processed()} reads the parquet panels; \code{load\_benchmarks()} loads Ken
+  French, AQR TSMOM (original paper data and the updated file), AQR VME, VIX, TED, sentiment and CFTC positions, each inside
+  \code{\_optional\_input}: a file that is not there prints \code{[optional input missing] \ldots} and
+  the exhibits that need it are not written (\code{make verify} then lists them as missing). Any
+  other error while reading an input stops the run. Every table, figure and regression that is
+  computed goes through \code{\_required}, which raises \code{ExhibitError} with the exhibit and
+  period if it fails; \code{models.lag\_regression\_table} raises with the panel, specification
+  and lag. Nothing is skipped silently.
+\item \code{build\_strategies()} computes on the \textbf{full history}: $\sigma_m$,
+  eligibility, the 12-1 weights and strategy, the diversified series, the passive long, the
+  64-cell $(k,h)$ grid for ALL and each class, the vol-scaled returns and XSMOM.
+\item Only then are the strategy returns cut to $[\text{start},\text{end}]$ by
+  \code{\_window}.
+\item Exhibits in the paper's order; Section 6 exhibits only if CFTC data loaded.
+\end{enumerate}
+
+\begin{ex}{why slicing after computing is the train/test separation}
+The replication window starts 31 January 1985. The strategy return for that month is
+$w_{\text{Dec 1984}}\times r_{\text{Jan 1985}}$; $w_{\text{Dec 1984}}$ needs the sign of the
+January--December 1984 return and $\sigma$ on 31 December 1984. If the data were cut to the
+window \emph{before} computing, January 1985 would have no weight and the series would start
+in January 1986. Computing on the full history and slicing afterwards gives the paper's
+start date without any 1984 number appearing in the output. The same mechanism gives
+\code{04\_extend.py} its January 2010 start from 2009 data. No parameter is estimated
+anywhere, so nothing in either window can influence the other.
+\end{ex}
+
+\begin{note}{Two drivers, two ways of keeping the future out}
+\code{run\_sample} builds every series on the whole history in \code{data/processed} and
+then selects the reporting window. Data after the window are in memory while it runs. The
+1985--2009 results do not depend on them only because the roll, signal and weight code is
+causal, which Section~9 and the tests establish by changing future prices and returns.
+The extension works differently: \code{extension.build} cuts the data at
+\code{extension.evaluate\_through} \emph{before} computing anything, and the diagnostics
+(\code{robustness.py}) call \code{build\_strategies} on the cut data. The two give the same
+numbers up to any month; tests rebuild with the data cut at December 2004 and at December
+2009 and compare (Sections 13--16).
+\end{note}
+
+\begin{verify}{a clean run}
+The console shows no \code{[optional input missing]} line, the \code{spot/roll split} line twice
+(Table 6 and Fig.~7 each build the split), 49 CSVs in \code{tables/} (among them
+\code{fig7\_irf\_futures.csv}, \code{fig7\_irf\_spot.csv} and \code{fig7\_irf\_roll.csv}) and 9 PNGs in
+\code{figures/}, and ends with the \code{paper vs replication} line.
+\end{verify}
+
+%=====================================================================
+\section{9. No look-ahead: what is known when}
+\begin{center}\small
+\begin{tabular}{p{4.1cm}p{11.4cm}}
+\toprule
+decision & what it uses \\
+\midrule
+Which contract is held on day $t$ & Contract terms (delivery month, last trading day, first notice day), the config, and whether the incoming contract had a price on or before day $t$. Never a price level, never anything dated after $t$. \\
+Return on day $t$ & The held contract's settlements on $t$ and on its previous price day. \\
+$\sigma_t$, signal, eligibility, weight at month $t$ & Daily and monthly returns through month $t$. \\
+$S_t$ & The instruments with a weight at $t$. A return that is missing in $t+1$ does not change it. \\
+Strategy return of month $t+1$ & The weight from $t$ and the return of $t+1$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+Three things are fixed with hindsight and are data choices, not trading decisions: the
+universe (NOK excluded for bad data), the \code{SwitchMonth} and \code{LastMonth} dates
+(which vendor code supplies a delivery month: for Brent, US 5y and 10y and the two S\&P
+contracts the codes carry the same settlements where they overlap; for AUD, JGB, gasoil and
+gasoline the date follows the end of the first feed or contract), and the four CAD last
+trading days (identified from where volume ends; the corrected dates are the exchange's rule
+at the time, two business days before the third Wednesday, which the neighbouring contracts
+follow in WRDS), and likewise the two sugar and one FTSE 100 last trading days. A blank last trading day is filled from the median expiry day of the code's
+other contracts, earlier and later ones.
+
+The forward-only roll has a cost. The scheduled day is an exchange holiday for 275 of the
+6{,}927 rolls in 1985--2009; the roll then happens on the next trading day, one day late in
+most cases and two at most. With a one-day buffer before first notice day, 25 rolls in
+1985--2024 landed on first notice day itself, all with a position held (13 long, 12 short).
+The buffer is therefore three business days: across the 1{,}640 held contracts whose first
+notice day precedes the last trading day, the last day held is now two business days before
+first notice in 29 cases and three or more in the rest. No contract is held on its last
+trading day except six whose next contract has no price before then (none of them has a
+first notice day in WRDS). WRDS has a first notice day for 39 of the 54 instruments; for the
+others the \code{RollOffsetDays} of 20--30 days is the only protection.
+
+\textbf{Execution assumption.} Every trade is assumed to happen at the day's settlement
+price: monthly positions at the last settlement of the month, rolls at the settlements of
+the roll day. No transaction costs, spreads, slippage or roll costs are in the replication.
+
+\textbf{Zero-return assumption.} Four instrument-months in 1985--2024 have a position decided
+and no realised return (Brent June 1998, SPI 200 January 2010 and January 2017, NZD August
+2015). The position stays in the $1/S_t$ average with a return of 0.
+
+%=====================================================================
+\section{10. What the 176 tests pin down}
+\begin{center}\small
+\begin{tabular}{p{3cm}p{12.5cm}}
+\toprule
+file & guarantees \\
+\midrule
+\code{test\_config} & universe counts (54, NOK excluded with raw data kept), roll config, contrcode segments, \code{SwitchMonth} and \code{LastMonth}, the overrides file, sample dates \\
+\code{test\_data} & WRDS column mapping; a cached contrcode loads with no connection \\
+\code{test\_futures} & no return across a roll; earlier of LTD and FND roll date; second code from its switch month; duplicate dates; OI ignored; no substitution; no roll back; out-of-order roll dates; missing prices around a roll (four cases); the hand-off day; out before first notice day even when the roll slips; future prices cannot change past holdings or returns (four scenarios, every day around the roll); monthly never zero-filled \\
+\code{test\_features} & $\sigma$ annualised and causal; 12-month window; $w=\pm0.40/\sigma$; $r_t = w_{t-1}r_t$; overlap averaging; entry and re-entry rule; future returns cannot change past signals, weights or $S_t$; a missing return does not reweight the others; quarterly; metrics \\
+\code{test\_models} & AR(1) persistence recovered with clustered $t$; white noise not; factor $\alpha,\beta$; smile convexity \\
+\code{test\_stretch} & XSMOM dollar-neutral; decomposition on i.i.d.\ data; event-study normalisation; CFTC reader \\
+\code{test\_build} & on the built series: 54 instruments without NOK; no roll goes back or jumps more than a year (except the documented Brent restart); no contract held on or after first notice day or past expiry; known bad observations are gone; six real instrument/date pairs rebuilt without later prices give the same holdings and returns \\
+\code{test\_evaluation} & maximum drawdown measured from initial wealth of 1: $-10\%,+4\%,+5\%$ gives $-10\%$ \\
+\code{test\_forecasts} & $X(k)$ scaled by $\sigma\sqrt{k/12}$; cap, average, multiply, cap again ($3,-1,0,0,0\to0.25$); A--D hold the same instruments; a zero forecast stays in $S_t$; allocated weights times returns are the portfolio return; future returns cannot change past forecasts, weights, returns or costs \\
+\code{test\_costs} & basis points to decimals; annual rate charged one twelfth a month; unchanged exposure pays roll-over only; entries, resizing, reversals, exits; a change in $S_t$ is a trade; no second division by $S_t$; a hand-calculated example across December 2009/January 2010; zero cost equals gross; the ASX formula against the exchange's examples; the Australian adjustment \\
+\code{test\_extension} & on the built results: A equals the frozen baseline for all 300 months; nothing after the gate is written; 300 and 180 months; the December 2009 decision is the January 2010 position and cost; gross minus net equals the cost tables; the primary test is marked once \\
+\code{test\_robustness} & the 1985--2009 column equals the frozen Tables 3, 5A, 5C and 2; a short factor shortens only its own regression; Fig.~4 and Table 3C reported separately; Table 1 coverage apart from period statistics; benchmark end dates \\
+\code{test\_exhibits} & every figure exists as PNG and PDF and its saved data equal the source table \\
+\code{test\_fail\_loudly} & a required exhibit that fails raises \code{ExhibitError} naming it; only a missing file makes an optional input \code{None}; a failed lag regression names panel, specification and lag; Fig.~7 writes three files and the old \code{fig7\_irf\_panel.csv} and \code{table2\_kh\_*} files are absent \\
+\code{test\_supplementary} & class contributions sum to the portfolio return and use last month's weights; the mean test has the Newey--West convention of the primary regression; the wealth files are the lines of the Fig.~3 files; drawdown files match \code{ev.drawdowns} and \code{comparison.csv}; the Fig.~5 count; the new files are in their own folder only \\
+\code{test\_comparison} & every published number has exhibit, panel and page; Fig.~2 and Tables 2--5 are covered panel by panel; replicated values are read from the result files; an unknown key is an error; AQR statistics never stand in for published ones \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first six files and \code{test\_evaluation}, \code{test\_forecasts}, \code{test\_costs}
+use synthetic inputs with a known answer, as do the first four tests of
+\code{test\_fail\_loudly} and the rolling-Sharpe tests of \code{test\_robustness}.
+\code{test\_build} reads \code{data/processed} and \code{data/raw}; the others read the built
+results. They are skipped until \code{make build}, \code{make replicate} and \code{make extend}
+have run. Without the licensed data (the submission copy) the tests on \code{data/} are skipped
+and those on the shipped results run.
+
+%=====================================================================
+\section{11. Verification checklist against the paper}
+\begin{enumerate}
+\item \textbf{Timing.} First TSMOM\_ALL value in \code{tsmom\_returns.csv} is January 1985,
+  produced by a December 1984 weight.
+\item \textbf{Sizing.} \code{performance\_summary.csv}: TSMOM\_ALL annual vol 12.2\% (paper:
+  about 12\%), Sharpe 1.35.
+\item \textbf{Fig.~1.} \code{fig1\_lag\_tstats.csv}, panel ALL, sign specification: $t>0$ at
+  every $h\le12$, negative for 10 of the 12 lags 13--24.
+\item \textbf{Table 2.} \code{table2\_ALL\_t\_alpha.csv}: $(12,1) = 5.81$; 24 of the 25 cells
+  with $k,h\le12$ above 1.96 (the exception is $(12,12)$ at 1.69); for $k\ge36$ or $h\ge36$
+  nothing is significant (paper $(12,1)=6.61$).
+\item \textbf{Fig.~2.} \code{fig2\_instrument\_tests.csv}: 54/54 positive Sharpe (paper 58/58);
+  25 significant at 5\% (paper 52); $\alpha$ vs the passive long positive in 96\% (paper 90\%),
+  13 of them significant (paper 26\%). Illiquidity correlation 0.04 (paper $-0.16$).
+\item \textbf{Table 3A.} UMD loads significantly ($t=6.4$), market/SMB/HML do not.
+\item \textbf{Table 4A.} commodities $0.06/0.15$, bonds $0.37/0.65$ vs paper $0.07/0.19$,
+  $0.38/0.63$; currencies and equities higher for universe reasons.
+\item \textbf{Table 5B.} ALL, cross-sectional momentum: auto $0.40\%$, cross $-0.03\%$, mean
+  $0.09\%$, total $0.46\%$ vs paper $0.53/-0.03/0.12/0.61$.
+\item \textbf{Table 5C.} UMD on TSMOM: loading 0.51, $\alpha$ $t=-0.30$ (paper 0.49, $-0.93$).
+\item \textbf{Table 6.} Raw returns (the published specification): full-return $t=0.95$,
+  spot 0.35, roll 1.11, $\Delta$position 2.11 (paper 3.57, 2.29, 3.22, 2.67): signs match,
+  significance does not. Volatility-scaled returns (our variant, not the published
+  regression): 4.60, 1.79, 4.17, 2.82.
+\item \textbf{AQR.} correlation 0.89 with the original paper data and 0.92 with the updated
+  monthly factors, over all 300 months (pre-set target 0.8 over 1995--2009).
+\end{enumerate}
+Every published number of Fig.~2 and Tables 2--6 is set beside ours in the
+paper-vs-replication files in \code{report/} (\code{.md} and \code{.csv}, 682 rows), which
+\code{make replicate} rewrites. \code{make verify} runs 48 checks on the result files.
+
+%=====================================================================
+\section{12. Known differences and limitations}
+\begin{itemize}
+\item \textbf{Regressors:} AQR's global market factor stands in for MSCI World and the CRSP
+  10-year Treasury return for the Barclays Aggregate (neither index is on WRDS); S\&P GSCI
+  and Ken French SMB/HML/UMD as in the paper; S\&P 500 futures in place of the index
+  (Fig.~4, Table 3C row 1).
+\item \textbf{Universe:} 54 instruments, futures-only starts (28 in January 1985); CME
+  currency futures, no cross pairs, no NOK; LME metals from 1993; no duration rescaling;
+  course roll rule.
+\item \textbf{Brent} has no returns from 15 May 1998 to 8 September 2003 and is not traded
+  from June 1998 to August 2004.
+\item \textbf{Moves not captured at a roll:} 71 in 1985--2009, where the outgoing contract's
+  prices end before the scheduled roll day or the incoming contract's start after it; 53 of
+  them cover one or two business days. The longer ones are listed in the README and all of
+  them in \code{report/roll\_gaps.csv}. Adding them back would change 8 of the 12{,}976
+  monthly $(12,1)$ signs.
+\item \textbf{SPI 200} has no position in 29 of the 180 months of 2010--2024 (WRDS lacks its
+  front-contract prices in early 2010 and early 2017).
+\item \textbf{Scale choices of ours:} XSMOM, the decomposition and Fig.~6A on 40\%-vol-scaled
+  returns; Table 6 reported both raw (the published specification, not reproduced in
+  significance) and scaled by ex ante volatility (our variant; closer to the paper but not a
+  replication of the published regression).
+\item \textbf{Fig.~7B} shows the later decline of the spot response but not the first-year
+  rise. Noise in the nearest-contract price around contract changes is a plausible cause; it
+  was not tested. The paper gives Fig.~7 as graphs only, so no numbers are compared.
+\item \textbf{Fig.~2:} 25 of 54 Sharpe ratios are significant against the paper's 52 of 58.
+  Verified: 28 of our 54 series start by January 1985 against 41 of the 55 in the paper's
+  Table 1, which back-fills futures with index and spot data. Not tested: how much of the gap
+  that explains.
+\item \textbf{Fig.~2 bottom:} the three LME metals have no Datastream volume in June 2010 and
+  are left out; SEK's volume reads zero, so it is ranked the least liquid currency by
+  construction.
+\item Credit Suisse hedge-fund rows of Table 5C not reproducible (paywalled); sentiment data
+  ends 2018.
+\end{itemize}
+
+%=====================================================================
+\sloppy
+\section{13. The extension: \code{forecasts.py}}
+
+\textbf{Question.} Does using the strength of the trend, and combining several lookbacks,
+change the risk-adjusted return of the replicated strategy after trading costs? The method
+was fixed in \code{report/extension\_specification.md} before any 2010--2024 result existed.
+
+\textbf{Data and periods.} The same 54 instruments and return series as the replication.
+Results are split by the month the return is realised: January 1985--December 2009 (300
+months) and January 2010--December 2024 (180 months). The backtest is continuous: the
+position held in January 2010 is the one decided at the end of December 2009.
+
+\textbf{Forecasts.} A forecast $f$ is the multiple of the volatility-targeted position an
+instrument holds. With $r_{t-k,t}$ the compounded return of the last $k$ months and $\sigma_t$
+the annual ex ante volatility of Section~4,
+\[ X_t(k)=\frac{r_{t-k,t}}{\sigma_t\sqrt{k/12}}, \qquad \operatorname{clip}_c(x)=\max(-c,\min(c,x)). \]
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+ & label & forecast $f_t$ \\
+\midrule
+A & 12-month sign & $\sgn(r_{t-12,t})$ \quad (the replication) \\
+B & 12-month strength, cap $\pm1$ & $\operatorname{clip}_1\,X_t(12)$ \\
+C & 12-month strength, cap $\pm2$ & $\operatorname{clip}_2\,X_t(12)$ \\
+D & five-horizon strength, cap $\pm2$ & $\operatorname{clip}_2\!\big(1.25\cdot\tfrac15\sum_{k\in\{1,3,6,9,12\}}\operatorname{clip}_2 X_t(k)\big)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Position before allocation $w_t=f_t\cdot 0.40/\sigma_t$; allocated weight $q_t=w_t/S_t$;
+portfolio return $R_{t+1}=\sum_i q_{i,t}\,r_{i,t+1}$. \code{decided\_positions} gives one set of
+instruments (the replication's) to all four strategies, so $S_t$ is common, and
+\code{forecast\_weights} raises an error if a decided position has no forecast. The lookbacks
+are those of the paper's Table~2; 1.25 is Carver (2023), Table~52, for five rules; nothing is
+fitted.
+
+\begin{ex}{the order of operations in D (\code{blend})}
+Scores $3,-1,0,0,0$ with cap 2 and multiplier 1.25: capped $2,-1,0,0,0$; average $0.2$;
+times 1.25 gives $0.25$; the second cap does not bind. Scores $2,2,2,2,2$: average 2, times
+1.25 is 2.5, capped again to 2.
+\end{ex}
+
+$\sigma_t$ enters twice (in $X$ and in the size), so B, C and D hold $r/\sigma^2$ until a cap
+binds, and the strategies run at different volatility. Returns, drawdowns and costs in per
+cent are not comparable across them; Sharpe ratios and $t$-statistics are.
+
+%=====================================================================
+\section{14. Transaction costs: \code{costs.py}}
+
+Baltas and Kosowski, \emph{Demystifying Time-Series Momentum Strategies}, Section~6,
+equations 30--33 and Table~V. With $e_{i,t}$ the allocated weight decided at the end of month
+$t$ (zero when no position is held),
+\[ TC_t=\sum_i\Big[\frac{\theta_i}{12}\,|e_{i,t}|+\eta_i\,|e_{i,t}-e_{i,t-1}|\Big],\qquad
+   R^{\text{net}}_{t+1}=R_{t+1}-m\cdot TC_t,\quad m\in\{0,\,0.5,\,1,\,2\}. \]
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+asset class & roll-over $\theta$ (bp per year) & rebalancing $\eta$ (bp) \\
+\midrule
+currencies & 8 & 3 \\ equity indices & 10 & 5 \\ government bonds & 8 & 4 \\ commodities & 20 & 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries, exits, resizing, sign reversals and changes in $S_t$ are all changes in $e$. No roll
+event, commission, spread or tick is charged on top. Conventions that are ours: the annual
+rate is divided by 12; the cost of a month-end trade is charged to the month the position is
+held (the paper charges it to the month that ends with the trade), so the December 2009
+trade is a January 2010 cost; turnover is the change in target weights.
+
+\begin{ex}{strategy A, S\&P 500, decision at the end of October 2000}
+The 12-month return turns negative. $w$ goes from $+2.278$ to $-1.921$ with $S_t=49$, so the
+allocated weight goes from $+0.04649$ to $-0.03921$. Rebalancing:
+$0.0005\times0.08570=0.0000428$. Roll-over: $0.0010/12\times0.03921=0.0000033$. Both come out
+of the November 2000 portfolio return.
+\end{ex}
+
+\textbf{Australian 3- and 10-year bond futures} are quoted as 100 minus yield and the build
+measures their return on that quote, so their weights are several times their true notional.
+Gross returns are unaffected to first order; a cost per unit of notional is not. Costs are
+charged on $e/\phi$ with $\phi=(\partial P/\partial\text{quote})\cdot\text{quote}/P$ and the
+exchange's contract value
+\[ P=1000\Big[c\,\frac{1-v^{n}}{i}+100\,v^{n}\Big],\quad i=\frac{100-\text{quote}}{200},\ v=\frac1{1+i},\ c=3,\ n=6\text{ or }20, \]
+evaluated at each month's quote ($\phi$ is modified duration times quote/100: 2.55 and 6.99 at
+a quote of 94). \code{cost\_australian\_bonds.csv} reports the results with this adjustment,
+without it, and with fixed divisors.
+
+%=====================================================================
+\section{15. The extension driver: \code{extension.py}}
+
+\code{build(cfg)} cuts the data at \code{extension.evaluate\_through}, computes $\sigma$,
+eligibility and the four forecasts, and returns per strategy the forecasts, weights,
+allocated weights, gross returns and the monthly roll-over and rebalancing costs.
+\code{run\_extension} writes the tables of \code{results/extension/strategies/}.
+
+\textbf{Performance.} Annual return is 12 times the monthly mean; volatility
+$\sqrt{12}$ times the monthly standard deviation; Sharpe their ratio (returns are excess
+returns). Maximum drawdown is the largest loss from the running peak of wealth, where wealth
+is 1 before the first month, so a first-month loss counts (\code{evaluation.drawdowns}).
+
+\textbf{Strategy regressions} (\code{alpha\_regression}): $y_t=\alpha+\beta x_t+\varepsilon_t$ on
+monthly returns by OLS with Newey--West standard errors, 4 lags. Reported: $\alpha$ per month
+and $12\alpha$, its 95\% interval, $t$, two-sided $p$ (normal critical values), $\beta$, $R^2$,
+months. Pairs: B, C, D on A; C on B; D on C; gross and net of $1\times$ costs. The primary test,
+named in advance, is net D on net A at $1\times$ costs over January 2010--December 2024; every
+other regression is secondary.
+
+\textbf{Equity stress.} A month is a stress month if the global equity excess return is at or
+below its 10th percentile of 1985--2009 ($-5.11\%$); the same cutoff is applied to 2010--2024.
+
+%=====================================================================
+\section{16. Diagnostics and figures: \code{robustness.py}, \code{exhibits.py}}
+
+\code{robustness.py} asks whether the paper's findings persist. It reuses
+\code{build\_strategies}, \code{factor\_regression} and \code{kh\_grid\_alphas}; the 1985--2009
+column reproduces the frozen replication tables. Monthly regressions of gross returns of
+A--D on: (3A) global equity market, SMB, HML, UMD; (3B) the market, value and momentum
+everywhere; (5A) cross-sectional momentum on the same instruments; and (5C) XSMOM, UMD, HML,
+SMB on TSMOM. Each reports the monthly and annualised alpha, OLS and Newey--West $t$, the
+Newey--West interval and $p$, loadings, $R^2$ and months. A regression uses the months its own
+regressors cover; nothing is forward-filled. \code{paper\_findings.csv} gives one headline per
+paper exhibit by period, with Fig.~4 (S\&P 500) and Table~3 Panel C (global equity market)
+reported separately; \code{market\_conditions.csv} gives Panel C by period without the
+differenced sentiment row, which the data's authors say must not be computed;
+\code{table1\_by\_period.csv} keeps full-history coverage apart from per-period statistics.
+
+\code{robustness.aqr\_benchmark} sets strategy A (gross) beside AQR's monthly-updated TSMOM
+factor, matched by calendar month with nothing filled: a period table
+(\code{aqr\_benchmark\_by\_period.csv}) and the trailing 60-month Sharpe ratio of each,
+$\sqrt{12}\,\bar r/s$ with the sample standard deviation, complete windows only, computed on the
+continuous series from 1985 so that the first value is December 1989 and nothing restarts in
+2010 (\code{aqr\_rolling\_sharpe.csv}). This check was specified after the Gate 2 results had
+been seen; it is descriptive, is not a test, and changes nothing else (specification,
+Section 9.1). Consecutive windows share 59 months; the first window wholly after 2009 ends
+in December 2014.
+
+\code{exhibits.py} draws the figures from those tables and saves each as PNG, PDF
+and CSV in \code{results/extension/exhibits/}; \code{dashboard.html} embeds all thirteen.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+figure & content & source table \\
+\midrule
+fig01 & $t$-statistic by lag, both specifications & \code{fig1\_lag\_tstats.csv} \\
+fig02 & Sharpe by instrument and asset class & \code{fig2\_instrument\_tests.csv} \\
+fig03 & Table 2 alpha $t$-statistics, one colour scale & \code{table2\_ALL\_long.csv} \\
+fig04 & TSMOM, XSMOM, passive long & \code{tsmom\_vs\_xsmom.csv} \\
+fig05 & A--D gross and net Sharpe & \code{comparison.csv} \\
+fig06 & net cumulative return and drawdown, per period & \code{series/returns.csv} \\
+fig07 & roll-over and rebalancing cost & \code{costs.csv} \\
+fig08 & net Sharpe by cost multiple & \code{comparison.csv} \\
+fig09 & annualised alpha with 95\% intervals & \code{factor\_exposures.csv} \\
+fig10 & Sharpe by asset class & \code{by\_asset\_class.csv} \\
+figS1 & supplementary: cost by asset class & \code{cost\_by\_class.csv} \\
+figS2 & supplementary: rolling 60-month Sharpe, A and AQR & \code{aqr\_rolling\_sharpe.csv} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{17. Rebuilding, and which script writes what}
+\begin{lstlisting}[language=bash]
+uv sync --extra dev
+make reproduce     # clean, build, replicate, extend, presentation, verify, test (about four minutes)
+make spec          # report/extension_manifest_through_2024-12.txt (Gate 2; kept)
+make final-manifest  # report/final_submission_manifest.txt
+\end{lstlisting}
+\begin{center}\small
+\begin{tabular}{p{3.6cm}p{4.2cm}p{7.2cm}}
+\toprule
+script & code & output \\
+\midrule
+\code{02\_build\_dataset.py} & \code{futures.py} & \code{data/processed}, \code{data/interim} \\
+\code{03\_replicate.py} & \code{pipeline.run\_sample} & \code{results/replication/}: 49 tables, 9 figures, 1985--2009 \\
+ & \code{comparison.write} & \code{report/paper\_vs\_replication.md}, \code{.csv} \\
+\code{04\_extend.py} & \code{extension.py} & \code{results/extension/strategies/}: A--D, costs, regressions \\
+ & \code{pipeline.run\_sample} & \code{results/extension/tables}, \code{figures}: the paper's exhibits, 2010--2024 \\
+ & \code{robustness.py} & \code{results/extension/robustness/} \\
+ & \code{exhibits.py} & \code{results/extension/exhibits/}, \code{dashboard.html} \\
+\code{05\_verify.py} & \code{comparison.build} & 48 checks on the result files; \code{report/final\_verification\_report.txt} \\
+\code{06\_spec\_hash.py} & & Gate 1 and Gate 2 manifests: SHA-256 of code, settings, specification, results \\
+\code{07\_final\_manifest.py} & & final manifest: code, settings, reference files, comparison files, all result CSVs \\
+\code{08\_presentation.py} & \code{presentation.py} & \code{results/presentation/}: slide values, tables, figure list, equations \\
+\bottomrule
+\end{tabular}
+\end{center}
+The submission copy has no \code{data/}; the README's WRDS section rebuilds it.
+
+%=====================================================================
+\section{18. Extension: differences from the paper and the proposal}
+\begin{itemize}
+\item \textbf{Costs:} a published asset-class cost model (Baltas and Kosowski, Table~V) in
+  place of the proposal's instrument-level estimate from tick, commission and price. One rate
+  per asset class, levels from around 2013 applied to 1985--2024, roll-over spread evenly
+  over the year, no market impact.
+\item \textbf{Multiplier:} 1.25 (Carver 2023, Table 52) in place of the proposal's 1.23.
+\item \textbf{End date:} December 2024 in place of 2026.
+\item \textbf{Australian bonds:} costs charged on true notional (ASX pricing formula).
+\item \textbf{Benchmarks:} TED ends January 2022, sentiment December 2018; the differenced
+  sentiment row is not a valid measure; MKT is AQR's global market, not MSCI World.
+\item \textbf{Not done:} the proposal's less liquid commodities (orange juice, feeder
+  cattle, lumber) are not in the data.
+\item \textbf{Later sample:} the caps, lookbacks and multiplier come from a 2023 book, so
+  2010--2024 is beyond the paper's sample but not untouched by hindsight.
+\end{itemize}
+
+%=====================================================================
+\section{19. Final corrections after the Checkpoint 1 feedback}
+No strategy, parameter, cost, period or test changed; every file under
+\code{strategies/series/} is byte-identical to the Gate 2 build
+(\code{report/checkpoint1\_response.md} lists each point of the feedback).
+\begin{itemize}
+\item \textbf{Paper against replication:} \code{comparison.py} reads the published numbers
+  from \code{configs/paper\_reference.csv} (exhibit, panel, page, value, units, and the key of
+  the replicated number) and the replicated numbers from \code{results/replication/tables}.
+  A key it cannot find is an error. Published values come only from the article; statistics
+  computed from AQR's files are reported in a separate, labelled section.
+\item \textbf{Failures are loud:} \code{\_try} is gone (Section 8).
+\item \textbf{Fig.~7 numbers:} the three impulse responses used to be written to one file
+  name, so only the roll panel survived. \code{FIG7\_FILES} now maps each panel to its own
+  file. The figure itself was always drawn from all three and is unchanged.
+\item \textbf{AQR benchmark:} Section 16.
+\item \textbf{Verification:} \code{05\_verify.py} compares file lists exactly, recomputes the
+  summary tables from the return series, checks net against gross less cost, the primary
+  test, the rolling windows, the figure data and the dashboard, and exits non-zero on any
+  failure. It reads results only; \code{make reproduce} is the rebuild from raw data.
+\end{itemize}
+
+%=====================================================================
+\section{20. Supplementary diagnostics for the presentation (after Gate 2)}
+\code{supplementary.py} is called last by \code{04\_extend.py} and writes only to
+\code{results/extension/supplementary/}. It was added on 15 December 2026, after every result
+had been seen; its outputs are descriptive and post hoc (specification, Section 9.3), and no
+earlier output changes. \code{report/presentation\_sources.md} maps each exhibit of the
+presentation to its file, columns and equation.
+\begin{itemize}
+\item \code{contributions\_by\_class}: \code{ft.strategy\_returns} applied to strategy A's
+  \emph{allocated} weights gives, per instrument, the weight decided at $t$ (already divided by
+  $S_t$) times the return in $t+1$. Summing the columns of one asset class gives that class's
+  contribution; the four add up to the portfolio return in every month (largest error
+  $1.4\times10^{-17}$). \code{contribution\_summary} annualises with $12\times$ the mean and
+  reports the change and the shares without rescaling negative values. This differs from
+  \code{by\_asset\_class.csv}, where each class is traded alone and divided by its own count.
+\item \code{mean\_return\_test}: the monthly net return regressed on a constant,
+  \code{cov\_type="HAC"} with \code{maxlags=4}, the same call as \code{ex.alpha\_regression}
+  (Bartlett kernel, no small-sample correction, normal critical values). $H_0$: zero expected
+  monthly net excess return. A test compares both functions with a hand-written Newey--West
+  estimator.
+\item \code{replication\_wealth}: $(1+r)$ cumulated from \code{tsmom\_returns.csv}, once at the
+  40\%/$\sigma$ position size and once with both series rescaled to 10\% ex-post volatility,
+  as \code{plotting.fig3\_cumulative} draws them. A test redraws both figures and compares the
+  plotted lines with the files.
+\item \code{drawdown\_series}, \code{drawdown\_episode}: \code{ev.drawdowns} of the net
+  $1\times$ returns of A--D per period, and the peak, trough and recovery month of each
+  maximum drawdown. The minimum of each series equals \code{max\_drawdown} in
+  \code{comparison.csv}.
+\item \code{speculator\_summary}: counts the rows of \code{fig5\_positions\_by\_sign.csv} with a
+  higher average position after positive than after negative 12-month returns, and reads the
+  first and last month of the CFTC positions in the period.
+\item \code{fig\_drawdowns}, \code{fig\_growth}, \code{fig\_positions}: charts of files that
+  already exist (\code{figS4}, \code{figS5}, \code{figS6}); nothing is computed in them.
+\end{itemize}
+
+\section{21. Presentation values (after Gate 2)}
+
+\code{src/tsmom/presentation.py}, run by \code{make presentation}, computes nothing from market
+data. It exists so that a number on a slide can be traced to one cell of one result file.
+
+\begin{itemize}
+\item \code{Book.cell(file, where, column)} returns the value of one row and one column and
+  raises unless exactly one row matches. \code{Values.add} stores it with its scale and
+  format; \code{Values.calc} combines stored values (a difference, a count, a maximum);
+  \code{Values.count} counts rows. A key cannot be defined twice.
+\item \code{collect} lists every value by slide. \code{slide\_values.csv} has, per value: the
+  unrounded value as it stands in the file, the value in display units, the rounded text with
+  its unit sign, and the file, row and column. \code{deck\_value} and \code{status} compare the
+  text with \code{configs/presentation\_deck\_values.csv}, the values the presentation file of
+  15 December 2026 displayed.
+\item \code{tables} builds each table from keys of that list, so a table cannot show a number
+  that is not in it; each table is written as display text and as unrounded numbers.
+\item \code{figure\_map} names the PNG, the PDF and the data file of each figure by slide.
+\item \code{evolution\_markdown} writes \code{report/checkpoint1\_evolution.md}: the baseline,
+  a before-and-after table (Checkpoint 1 statistics from
+  \code{configs/checkpoint1\_reference.csv}, final statistics from this build), the
+  intermediate builds as recorded at the time
+  (\code{configs/checkpoint1\_intermediate\_builds.csv}), every change by category
+  (\code{configs/checkpoint1\_changes.csv}) and a summary of \code{file\_inventory}, which
+  compares the tree with the Git blob hashes of the Checkpoint 1 files
+  (\code{configs/checkpoint1\_baseline\_files.csv}).
+\item \code{src/tsmom/audit.py} and \code{scripts/09\_checkpoint1\_audit.py} (run by hand with
+  the folder of the Checkpoint 1 submission) write those two reference files: file hashes,
+  the submission's statistics, and roll diagnostics counted on both builds with one function
+  (\code{build\_diagnostics}), and \code{configs/checkpoint1\_baseline\_archives.csv}, the
+  SHA-256 of the ZIP the submission was delivered as.
+\item \code{EQUATIONS}, \code{equations\_tex}: each equation in \LaTeX{} with its origin
+  (published, adapted, ours), source, page and equation number.
+\end{itemize}
+
+\code{tests/test\_presentation.py} recomputes returns, volatilities, Sharpe ratios, drawdowns,
+costs, the mean-return tests and the primary regression from the monthly return series and
+compares them with the saved values, and checks that every rounded text is its own unrounded
+value rounded once.
+
+\end{document}

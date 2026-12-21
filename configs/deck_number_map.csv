@@ -1,0 +1,545 @@
+slide,part,n,number,kind,key,note
+1,slide,1,15,label,,date of the presentation
+1,slide,2,2026,label,,date of the presentation
+1,notes,3,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+1,notes,4,2012,citation,,year of the cited publication
+1,notes,5,104,citation,,"page, section, equation, table or figure number of the cited source"
+1,notes,6,228,citation,,"page, section, equation, table or figure number of the cited source"
+1,notes,7,250,citation,,"page, section, equation, table or figure number of the cited source"
+1,notes,8,1,citation,,"page, section, equation, table or figure number of the cited source"
+1,notes,9,3,citation,,"page, section, equation, table or figure number of the cited source"
+2,slide,1,01,label,,section label or slide number
+2,slide,2,2,label,,section label or slide number
+2,slide,3,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+2,slide,4,2012,citation,,year of the cited publication
+2,slide,5,$1,parameter,,starting wealth of the growth chart
+2,slide,6,1985,period,,sample period or date
+2,slide,7,2009,period,,sample period or date
+2,slide,8,1.385,result,s04_sharpe_aqr_original,
+2,slide,9,1.349,result,s04_sharpe_replication,
+2,slide,10,0.890,result,s02_sharpe_passive,
+2,notes,11,$49.85,result,s02_wealth_tsmom,
+2,notes,12,$18.81,result,s02_wealth_passive,
+2,notes,13,2012,citation,,year of the cited publication
+2,notes,14,3,citation,,"page, section, equation, table or figure number of the cited source"
+2,notes,15,4,citation,,"page, section, equation, table or figure number of the cited source"
+2,notes,16,3,citation,,"page, section, equation, table or figure number of the cited source"
+2,notes,17,$1,parameter,,starting wealth of the growth chart
+2,notes,18,1985,period,,sample period or date
+2,notes,19,2009,period,,sample period or date
+3,slide,1,01,label,,section label or slide number
+3,slide,2,54,result,s03_instruments,
+3,slide,3,3,label,,section label or slide number
+3,slide,4,1985,period,,sample period or date
+3,slide,5,2009,period,,sample period or date
+3,slide,6,300,result,s03_months_1985-2009,
+3,slide,7,2010,period,,sample period or date
+3,slide,8,2024,period,,sample period or date
+3,slide,9,180,result,s03_months_2010-2024,
+3,slide,10,24,result,s03_n_commodity,
+3,slide,11,13,result,s03_n_bond,
+3,slide,12,9,result,s03_n_equity,
+3,slide,13,8,result,s03_n_currency,
+3,slide,14,2012,citation,,year of the cited publication
+3,slide,15,236,citation,,"page, section, equation, table or figure number of the cited source"
+3,slide,16,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+3,slide,17,5,citation,,"page, section, equation, table or figure number of the cited source"
+3,slide,18,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+3,slide,19,60,parameter,,eligibility: at least 60 daily returns (configs/config.defaults.yaml)
+3,notes,20,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+3,notes,21,40%,parameter,,"position size 40%/sigma (MOP Eq. (5), p. 236)"
+3,notes,22,2012,citation,,year of the cited publication
+3,notes,23,2.1,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,24,231,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,25,2.4,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,26,233,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,27,1,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,28,4.1,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,29,236,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,30,5,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,31,2,citation,,"page, section, equation, table or figure number of the cited source"
+3,notes,32,3,citation,,"page, section, equation, table or figure number of the cited source"
+4,slide,1,01,label,,section label or slide number
+4,slide,2,4,label,,section label or slide number
+4,slide,3,1985,period,,sample period or date
+4,slide,4,2009,period,,sample period or date
+4,slide,5,1.385,result,s04_sharpe_aqr_original,
+4,slide,6,1.349,result,s04_sharpe_replication,
+4,slide,7,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+4,slide,8,6.61,result,s04_t2_published,
+4,slide,9,5.81,result,s04_t2_replicated,
+4,slide,10,1.58%,result,s04_alpha3a_published,
+4,slide,11,1.22%,result,s04_alpha3a_replicated,
+4,slide,12,58,result,s04_positive_published,
+4,slide,13,58,result,s04_universe_published,
+4,slide,14,54,result,s04_positive_replicated,
+4,slide,15,54,result,s04_universe_replicated,
+4,slide,16,5%,parameter,,significance level
+4,slide,17,52,result,s04_significant_published,
+4,slide,18,58,result,s04_universe_published,
+4,slide,19,25,result,s04_significant_replicated,
+4,slide,20,54,result,s04_universe_replicated,
+4,slide,21,1.385,result,s04_sharpe_aqr_original,
+4,slide,22,0.886,result,s04_corr_aqr_original,
+4,notes,23,0.886,result,s04_corr_aqr_original,
+4,notes,24,25,result,s04_significant_replicated,
+4,notes,25,5%,parameter,,significance level
+4,notes,26,25,period,,"length of the 1985-2009 sample in years; a statement about the paper's data, not a result of this repository"
+4,notes,27,2,citation,,"page, section, equation, table or figure number of the cited source"
+4,notes,28,2,citation,,"page, section, equation, table or figure number of the cited source"
+4,notes,29,3,citation,,"page, section, equation, table or figure number of the cited source"
+4,notes,30,2012,citation,,year of the cited publication
+4,notes,31,235,citation,,"page, section, equation, table or figure number of the cited source"
+4,notes,32,238,citation,,"page, section, equation, table or figure number of the cited source"
+5,slide,1,02,label,,section label or slide number
+5,slide,2,5,label,,section label or slide number
+5,slide,3,60,parameter,,length of the rolling window in months
+5,slide,4,1985,period,,sample period or date
+5,slide,5,2009,period,,sample period or date
+5,slide,6,2010,period,,sample period or date
+5,slide,7,2024,period,,sample period or date
+5,slide,8,7.05%,result,n1_contribution_commodity_1985-2009,
+5,slide,9,0.68%,result,n1_contribution_commodity_2010-2024,
+5,slide,10,2.88%,result,n1_contribution_equity_1985-2009,
+5,slide,11,0.07%,result,n1_contribution_equity_2010-2024,
+5,slide,12,3.99%,result,n1_contribution_bond_1985-2009,
+5,slide,13,3.34%,result,n1_contribution_bond_2010-2024,
+5,slide,14,2.55%,result,n1_contribution_currency_1985-2009,
+5,slide,15,−0.40%,result,n1_contribution_currency_2010-2024,
+5,slide,16,16.47%,result,n1_contribution_total_1985-2009,
+5,slide,17,3.69%,result,n1_contribution_total_2010-2024,
+5,slide,18,49.8%,result,n1_decline_commodity,
+5,slide,19,1.35,result,s05_sharpe_ours_1985-2009,
+5,slide,20,0.27,result,s05_sharpe_ours_2010-2024,
+5,slide,21,1.41,result,s05_sharpe_aqr_1985-2009,
+5,slide,22,0.35,result,s05_sharpe_aqr_2010-2024,
+5,slide,23,0.972,result,s05_corr_2010-2024,
+5,slide,24,2010,period,,sample period or date
+5,slide,25,2024,period,,sample period or date
+5,notes,26,1.35,result,s05_sharpe_ours_1985-2009,
+5,notes,27,0.27,result,s05_sharpe_ours_2010-2024,
+5,notes,28,0.97,result,s05_corr_2010-2024,
+5,notes,29,7.05%,result,n1_contribution_commodity_1985-2009,
+5,notes,30,0.68%,result,n1_contribution_commodity_2010-2024,
+5,notes,31,16.47%,result,s05_return_ours_1985-2009,
+5,notes,32,3.69%,result,s05_return_ours_2010-2024,
+5,notes,33,49.8%,result,n1_decline_commodity,
+5,notes,34,7.05%,result,n1_contribution_commodity_1985-2009,
+5,notes,35,0.68%,result,n1_contribution_commodity_2010-2024,
+5,notes,36,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+5,notes,37,1985,period,,sample period or date
+5,notes,38,2024,period,,sample period or date
+5,notes,39,9.3,citation,,"page, section, equation, table or figure number of the cited source"
+6,slide,1,03,label,,section label or slide number
+6,slide,2,6,label,,section label or slide number
+6,slide,3,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,4,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,5,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,6,1,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,7,3,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,8,6,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,9,9,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,slide,10,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+6,notes,11,5,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,12,236,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,13,5,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,14,1.25,parameter,,"multiplier for five combined signals (specification, Section 3; Carver 2023, Table 52)"
+6,notes,15,2012,citation,,year of the cited publication
+6,notes,16,2,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,17,235,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,18,5,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,19,236,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,20,2,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,21,3,citation,,"page, section, equation, table or figure number of the cited source"
+6,notes,22,2023,citation,,year of the cited publication
+6,notes,23,52,citation,,"Carver (2023), Advanced Futures Trading Strategies, Table 52"
+7,slide,1,03,label,,section label or slide number
+7,slide,2,7,label,,section label or slide number
+7,slide,3,2.23%,result,s07_total_D_2010-2024,
+7,slide,4,1.75%,result,s07_rebalancing_D_2010-2024,
+7,slide,5,1.61%,result,s07_total_C_2010-2024,
+7,slide,6,2010,period,,sample period or date
+7,slide,7,2024,period,,sample period or date
+7,notes,8,30,citation,,"page, section, equation, table or figure number of the cited source"
+7,notes,9,31,citation,,"page, section, equation, table or figure number of the cited source"
+7,notes,10,1,parameter,,time index of the cost equation
+7,notes,11,1,parameter,,time index of the cost equation
+7,notes,12,1.75%,result,s07_rebalancing_D_2010-2024,
+7,notes,13,1.10%,result,s07_rebalancing_C_2010-2024,
+7,notes,14,1.57%,result,s07_total_A_2010-2024,
+7,notes,15,1.17%,result,s07_total_B_2010-2024,
+7,notes,16,6,citation,,"page, section, equation, table or figure number of the cited source"
+7,notes,17,30,citation,,"page, section, equation, table or figure number of the cited source"
+7,notes,18,33,citation,,"page, section, equation, table or figure number of the cited source"
+7,notes,19,4,citation,,"page, section, equation, table or figure number of the cited source"
+7,notes,20,2010,period,,sample period or date
+7,notes,21,2024,period,,sample period or date
+7,notes,22,1,parameter,,"multiple of the base cost rates (0 = before costs, 1 = base)"
+8,slide,1,03,label,,section label or slide number
+8,slide,2,2009,period,,sample period or date
+8,slide,3,8,label,,section label or slide number
+8,slide,4,1985,period,,sample period or date
+8,slide,5,2009,period,,sample period or date
+8,slide,6,2010,period,,sample period or date
+8,slide,7,2024,period,,sample period or date
+8,slide,8,2009,period,,sample period or date
+8,slide,9,1.27,result,s08_sharpe_A_x1_1985-2009,
+8,slide,10,2009,period,,sample period or date
+8,slide,11,0.39,result,s08_sharpe_D_x0_2010-2024,
+8,slide,12,0.28,result,s08_sharpe_C_x1_2010-2024,
+8,notes,13,0,parameter,,"multiple of the base cost rates (0 = before costs, 1 = base)"
+8,notes,14,1,parameter,,"multiple of the base cost rates (0 = before costs, 1 = base)"
+8,notes,15,12,parameter,,"months in a year, for annualisation"
+8,notes,16,2,citation,,"page, section, equation, table or figure number of the cited source"
+8,notes,17,5,citation,,"page, section, equation, table or figure number of the cited source"
+9,slide,1,03,label,,section label or slide number
+9,slide,2,5%,parameter,,significance level
+9,slide,3,9,label,,section label or slide number
+9,slide,4,2.12%,result,s09_return_A_x1_2010-2024,
+9,slide,5,0.66,result,s09_t_A_2010-2024,
+9,slide,6,13.43%,result,s09_vol_A_x1_2010-2024,
+9,slide,7,−33.8%,result,s09_maxdd_A_x1_2010-2024,
+9,slide,8,1.84%,result,s09_stress_A_2010-2024,
+9,slide,9,2.54%,result,s09_return_B_x1_2010-2024,
+9,slide,10,1.01,result,s09_t_B_2010-2024,
+9,slide,11,10.95%,result,s09_vol_B_x1_2010-2024,
+9,slide,12,−22.0%,result,s09_maxdd_B_x1_2010-2024,
+9,slide,13,1.04%,result,s09_stress_B_2010-2024,
+9,slide,14,4.23%,result,s09_return_C_x1_2010-2024,
+9,slide,15,1.24,result,s09_t_C_2010-2024,
+9,slide,16,15.29%,result,s09_vol_C_x1_2010-2024,
+9,slide,17,−26.8%,result,s09_maxdd_C_x1_2010-2024,
+9,slide,18,0.94%,result,s09_stress_C_2010-2024,
+9,slide,19,3.67%,result,s09_return_D_x1_2010-2024,
+9,slide,20,1.01,result,s09_t_D_2010-2024,
+9,slide,21,15.05%,result,s09_vol_D_x1_2010-2024,
+9,slide,22,−35.4%,result,s09_maxdd_D_x1_2010-2024,
+9,slide,23,2.77%,result,s09_stress_D_2010-2024,
+9,slide,24,2010,period,,sample period or date
+9,slide,25,2024,period,,sample period or date
+9,slide,26,15,result,s09_stress_months_2010-2024,
+9,slide,27,5.11%,result,s09_stress_loss,
+9,slide,28,1.76%,result,s09_primary_alpha,
+9,slide,29,0.79,result,s09_primary_t,
+9,slide,30,0.43,result,s09_primary_p,
+9,slide,31,95%,parameter,,confidence level of the interval
+9,slide,32,−2.63%,result,s09_primary_ci_low,
+9,slide,33,6.14%,result,s09_primary_ci_high,
+9,slide,34,5%,parameter,,significance level
+9,slide,35,1.96,parameter,,two-sided 5% critical value of the normal distribution
+9,notes,36,1.24,result,s09_t_C_2010-2024,
+9,notes,37,0.51,result,s09_p_A_2010-2024,
+9,notes,38,0.31,result,s09_p_B_2010-2024,
+9,notes,39,0.21,result,s09_p_C_2010-2024,
+9,notes,40,0.31,result,s09_p_D_2010-2024,
+9,notes,41,0.90,result,s09_primary_beta,
+9,notes,42,0.79,result,s09_primary_t,
+9,notes,43,1985,period,,sample period or date
+9,notes,44,2009,period,,sample period or date
+9,notes,45,15,result,s09_stress_months_2010-2024,
+9,notes,46,2010,period,,sample period or date
+9,notes,47,2024,period,,sample period or date
+9,notes,48,1,parameter,,"multiple of the base cost rates (0 = before costs, 1 = base)"
+9,notes,49,12,parameter,,"months in a year, for annualisation"
+9,notes,50,180,result,s09_primary_n,
+9,notes,51,2010,period,,sample period or date
+9,notes,52,2024,period,,sample period or date
+9,notes,53,180,result,s09_n_A_2010-2024,
+10,slide,1,10,label,,section label or slide number
+10,slide,2,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+10,slide,3,1.349,result,s04_sharpe_replication,
+10,slide,4,1.385,result,s04_sharpe_aqr_original,
+10,slide,5,2009,period,,sample period or date
+10,slide,6,0.27,result,s05_sharpe_ours_2010-2024,
+10,slide,7,49.8%,result,n1_decline_commodity,
+10,slide,8,2009,period,,sample period or date
+10,slide,9,0.28,result,s08_sharpe_C_x1_2010-2024,
+10,slide,10,0.16,result,s08_sharpe_A_x1_2010-2024,
+10,slide,11,0.24,result,s08_sharpe_D_x1_2010-2024,
+10,slide,12,0.43,result,s09_primary_p,
+10,notes,13,2009,period,,sample period or date
+11,slide,1,25,parameter,,5 look-back periods x 5 holding periods = 25 rules shown
+11,slide,2,11,label,,section label or slide number
+11,slide,3,1985,period,,sample period or date
+11,slide,4,2009,period,,sample period or date
+11,slide,5,24,result,s11_above_1985-2009,
+11,slide,6,25,parameter,,25 rules in the 5 x 5 grid
+11,slide,7,1.96,parameter,,two-sided 5% critical value of the normal distribution
+11,slide,8,2010,period,,sample period or date
+11,slide,9,2024,period,,sample period or date
+11,slide,10,0,result,s11_above_2010-2024,
+11,slide,11,25,parameter,,25 rules in the 5 x 5 grid
+11,slide,12,1.96,parameter,,two-sided 5% critical value of the normal distribution
+11,slide,13,1.96,parameter,,two-sided 5% critical value of the normal distribution
+11,slide,14,1,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,15,3,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,16,6,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,17,9,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,18,12,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,19,1,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,20,4.04,result,s11_t_1985-2009_1_1,
+11,slide,21,3.52,result,s11_t_1985-2009_1_3,
+11,slide,22,3.12,result,s11_t_1985-2009_1_6,
+11,slide,23,3.79,result,s11_t_1985-2009_1_9,
+11,slide,24,4.85,result,s11_t_1985-2009_1_12,
+11,slide,25,3,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,26,4.25,result,s11_t_1985-2009_3_1,
+11,slide,27,2.62,result,s11_t_1985-2009_3_3,
+11,slide,28,2.38,result,s11_t_1985-2009_3_6,
+11,slide,29,3.49,result,s11_t_1985-2009_3_9,
+11,slide,30,3.22,result,s11_t_1985-2009_3_12,
+11,slide,31,6,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,32,3.59,result,s11_t_1985-2009_6_1,
+11,slide,33,3.14,result,s11_t_1985-2009_6_3,
+11,slide,34,3.74,result,s11_t_1985-2009_6_6,
+11,slide,35,4.11,result,s11_t_1985-2009_6_9,
+11,slide,36,2.98,result,s11_t_1985-2009_6_12,
+11,slide,37,9,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,38,4.83,result,s11_t_1985-2009_9_1,
+11,slide,39,5.07,result,s11_t_1985-2009_9_3,
+11,slide,40,4.71,result,s11_t_1985-2009_9_6,
+11,slide,41,3.67,result,s11_t_1985-2009_9_9,
+11,slide,42,2.56,result,s11_t_1985-2009_9_12,
+11,slide,43,12,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,44,5.81,result,s11_t_1985-2009_12_1,
+11,slide,45,4.84,result,s11_t_1985-2009_12_3,
+11,slide,46,3.56,result,s11_t_1985-2009_12_6,
+11,slide,47,2.63,result,s11_t_1985-2009_12_9,
+11,slide,48,1.69,result,s11_t_1985-2009_12_12,
+11,slide,49,1,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,50,3,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,51,6,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,52,9,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,53,12,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,54,1,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,55,0.20,result,s11_t_2010-2024_1_1,
+11,slide,56,0.84,result,s11_t_2010-2024_1_3,
+11,slide,57,1.39,result,s11_t_2010-2024_1_6,
+11,slide,58,1.81,result,s11_t_2010-2024_1_9,
+11,slide,59,1.38,result,s11_t_2010-2024_1_12,
+11,slide,60,3,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,61,1.01,result,s11_t_2010-2024_3_1,
+11,slide,62,0.88,result,s11_t_2010-2024_3_3,
+11,slide,63,1.35,result,s11_t_2010-2024_3_6,
+11,slide,64,1.61,result,s11_t_2010-2024_3_9,
+11,slide,65,0.87,result,s11_t_2010-2024_3_12,
+11,slide,66,6,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,67,1.16,result,s11_t_2010-2024_6_1,
+11,slide,68,1.47,result,s11_t_2010-2024_6_3,
+11,slide,69,1.40,result,s11_t_2010-2024_6_6,
+11,slide,70,0.78,result,s11_t_2010-2024_6_9,
+11,slide,71,0.69,result,s11_t_2010-2024_6_12,
+11,slide,72,9,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,73,1.82,result,s11_t_2010-2024_9_1,
+11,slide,74,1.39,result,s11_t_2010-2024_9_3,
+11,slide,75,0.70,result,s11_t_2010-2024_9_6,
+11,slide,76,0.69,result,s11_t_2010-2024_9_9,
+11,slide,77,1.00,result,s11_t_2010-2024_9_12,
+11,slide,78,12,parameter,,look-back or holding period in months (axis of the grid)
+11,slide,79,0.66,result,s11_t_2010-2024_12_1,
+11,slide,80,0.64,result,s11_t_2010-2024_12_3,
+11,slide,81,0.86,result,s11_t_2010-2024_12_6,
+11,slide,82,1.14,result,s11_t_2010-2024_12_9,
+11,slide,83,1.34,result,s11_t_2010-2024_12_12,
+11,notes,84,25,parameter,,25 rules in the 5 x 5 grid
+11,notes,85,2012,citation,,year of the cited publication
+11,notes,86,2,citation,,"page, section, equation, table or figure number of the cited source"
+12,slide,1,12,label,,section label or slide number
+12,slide,2,1985,period,,sample period or date
+12,slide,3,2009,period,,sample period or date
+12,slide,4,2010,period,,sample period or date
+12,slide,5,2024,period,,sample period or date
+12,slide,6,2010,period,,sample period or date
+12,slide,7,2024,period,,sample period or date
+12,slide,8,2010,period,,sample period or date
+12,slide,9,2024,period,,sample period or date
+12,slide,10,1.35,result,s02_sharpe_tsmom,
+12,slide,11,0.27,result,s12_sharpe_tsmom_2010-2024,
+12,slide,12,13.44%,result,s12_vol_tsmom_2010-2024,
+12,slide,13,−25.8%,result,s12_maxdd_tsmom_2010-2024,
+12,slide,14,0.83,result,s12_sharpe_xsmom_1985-2009,
+12,slide,15,0.34,result,s12_sharpe_xsmom_2010-2024,
+12,slide,16,32.54%,result,s12_vol_xsmom_2010-2024,
+12,slide,17,−58.4%,result,s12_maxdd_xsmom_2010-2024,
+12,slide,18,0.89,result,s02_sharpe_passive,
+12,slide,19,0.39,result,s12_sharpe_passive_2010-2024,
+12,slide,20,15.79%,result,s12_vol_passive_2010-2024,
+12,slide,21,−28.9%,result,s12_maxdd_passive_2010-2024,
+12,slide,22,2009,period,,sample period or date
+13,slide,1,13,label,,section label or slide number
+13,slide,2,2010,period,,sample period or date
+13,slide,3,2024,period,,sample period or date
+13,slide,4,22.0%,result,s13_fall_B_2010-2024,
+13,slide,5,26.8%,result,s13_fall_C_2010-2024,
+13,slide,6,33.8%,result,s13_fall_A_2010-2024,
+13,slide,7,35.4%,result,s13_fall_D_2010-2024,
+13,notes,8,2016,result (month),s13_peak_A_2010-2024,A and B both peak in January 2016 (B: s13_peak_B_2010-2024)
+13,notes,9,2021,result (month),s13_trough_A_2010-2024,A and B both bottom in November 2021 (B: s13_trough_B_2010-2024)
+13,notes,10,2022,result (month),s13_recovery_B_2010-2024,
+13,notes,11,2024,result (month),s13_recovery_A_2010-2024,
+13,notes,12,2015,result (month),s13_peak_C_2010-2024,
+13,notes,13,2021,result (month),s13_trough_C_2010-2024,
+13,notes,14,2015,result (month),s13_peak_D_2010-2024,
+13,notes,15,2020,result (month),s13_trough_D_2010-2024,
+13,notes,16,2022,result (month),s13_recovery_C_2010-2024,C and D both recover in April 2022 (D: s13_recovery_D_2010-2024)
+13,notes,17,1,parameter,,"multiple of the base cost rates (0 = before costs, 1 = base)"
+14,slide,1,14,label,,section label or slide number
+14,slide,2,2010,period,,sample period or date
+14,slide,3,2024,period,,sample period or date
+14,slide,4,0.27,result,s08_sharpe_A_x0_2010-2024,
+14,slide,5,0.22,result,s08_sharpe_A_x0.5_2010-2024,
+14,slide,6,0.16,result,s08_sharpe_A_x1_2010-2024,
+14,slide,7,0.04,result,s08_sharpe_A_x2_2010-2024,
+14,slide,8,0.34,result,s08_sharpe_B_x0_2010-2024,
+14,slide,9,0.29,result,s08_sharpe_B_x0.5_2010-2024,
+14,slide,10,0.23,result,s08_sharpe_B_x1_2010-2024,
+14,slide,11,0.12,result,s08_sharpe_B_x2_2010-2024,
+14,slide,12,0.38,result,s08_sharpe_C_x0_2010-2024,
+14,slide,13,0.33,result,s08_sharpe_C_x0.5_2010-2024,
+14,slide,14,0.28,result,s08_sharpe_C_x1_2010-2024,
+14,slide,15,0.17,result,s08_sharpe_C_x2_2010-2024,
+14,slide,16,0.39,result,s08_sharpe_D_x0_2010-2024,
+14,slide,17,0.32,result,s08_sharpe_D_x0.5_2010-2024,
+14,slide,18,0.24,result,s08_sharpe_D_x1_2010-2024,
+14,slide,19,0.10,result,s08_sharpe_D_x2_2010-2024,
+14,slide,20,0.33,result,s08_sharpe_C_x0.5_2010-2024,
+14,slide,21,0.32,result,s08_sharpe_D_x0.5_2010-2024,
+14,notes,22,8,result,s07_rate_rollover_currency,
+14,notes,23,3,result,s07_rate_rebalancing_currency,
+14,notes,24,10,result,s07_rate_rollover_equity,
+14,notes,25,5,result,s07_rate_rebalancing_equity,
+14,notes,26,8,result,s07_rate_rollover_bond,
+14,notes,27,4,result,s07_rate_rebalancing_bond,
+14,notes,28,20,result,s07_rate_rollover_commodity,
+14,notes,29,6,result,s07_rate_rebalancing_commodity,
+14,notes,30,4,citation,,"page, section, equation, table or figure number of the cited source"
+15,slide,1,2009,period,,sample period or date
+15,slide,2,15,label,,section label or slide number
+15,slide,3,1985,period,,sample period or date
+15,slide,4,2009,period,,sample period or date
+15,slide,5,14.6%,result,s15_alpha_3A_A_1985-2009,
+15,slide,6,6.61,result,s15_t_3A_A_1985-2009,
+15,slide,7,11.9%,result,s15_alpha_3A_B_1985-2009,
+15,slide,8,6.08,result,s15_t_3A_B_1985-2009,
+15,slide,9,16.5%,result,s15_alpha_3A_C_1985-2009,
+15,slide,10,5.72,result,s15_t_3A_C_1985-2009,
+15,slide,11,16.1%,result,s15_alpha_3A_D_1985-2009,
+15,slide,12,5.65,result,s15_t_3A_D_1985-2009,
+15,slide,13,2010,period,,sample period or date
+15,slide,14,2024,period,,sample period or date
+15,slide,15,2.1%,result,s15_alpha_3A_A_2010-2024,
+15,slide,16,0.72,result,s15_t_3A_A_2010-2024,
+15,slide,17,2.0%,result,s15_alpha_3A_B_2010-2024,
+15,slide,18,0.81,result,s15_t_3A_B_2010-2024,
+15,slide,19,3.1%,result,s15_alpha_3A_C_2010-2024,
+15,slide,20,0.91,result,s15_t_3A_C_2010-2024,
+15,slide,21,6.1%,result,s15_alpha_3A_D_2010-2024,
+15,slide,22,1.58,result,s15_t_3A_D_2010-2024,
+15,slide,23,1985,period,,sample period or date
+15,slide,24,2009,period,,sample period or date
+15,slide,25,8.8%,result,s15_alpha_3B_A_1985-2009,
+15,slide,26,4.05,result,s15_t_3B_A_1985-2009,
+15,slide,27,7.1%,result,s15_alpha_3B_B_1985-2009,
+15,slide,28,3.74,result,s15_t_3B_B_1985-2009,
+15,slide,29,9.7%,result,s15_alpha_3B_C_1985-2009,
+15,slide,30,3.41,result,s15_t_3B_C_1985-2009,
+15,slide,31,10.3%,result,s15_alpha_3B_D_1985-2009,
+15,slide,32,3.63,result,s15_t_3B_D_1985-2009,
+15,slide,33,2010,period,,sample period or date
+15,slide,34,2024,period,,sample period or date
+15,slide,35,1.5%,result,s15_alpha_3B_A_2010-2024,
+15,slide,36,0.62,result,s15_t_3B_A_2010-2024,
+15,slide,37,1.4%,result,s15_alpha_3B_B_2010-2024,
+15,slide,38,0.74,result,s15_t_3B_B_2010-2024,
+15,slide,39,2.2%,result,s15_alpha_3B_C_2010-2024,
+15,slide,40,0.82,result,s15_t_3B_C_2010-2024,
+15,slide,41,5.4%,result,s15_alpha_3B_D_2010-2024,
+15,slide,42,1.48,result,s15_t_3B_D_2010-2024,
+15,slide,43,1985,period,,sample period or date
+15,slide,44,2009,period,,sample period or date
+15,slide,45,8.2%,result,s15_alpha_5A_A_1985-2009,
+15,slide,46,5.57,result,s15_t_5A_A_1985-2009,
+15,slide,47,6.5%,result,s15_alpha_5A_B_1985-2009,
+15,slide,48,5.57,result,s15_t_5A_B_1985-2009,
+15,slide,49,8.7%,result,s15_alpha_5A_C_1985-2009,
+15,slide,50,4.97,result,s15_t_5A_C_1985-2009,
+15,slide,51,9.1%,result,s15_alpha_5A_D_1985-2009,
+15,slide,52,4.13,result,s15_t_5A_D_1985-2009,
+15,slide,53,2010,period,,sample period or date
+15,slide,54,2024,period,,sample period or date
+15,slide,55,0.0%,result,s15_alpha_5A_A_2010-2024,
+15,slide,56,0.01,result,s15_t_5A_A_2010-2024,
+15,slide,57,0.7%,result,s15_alpha_5A_B_2010-2024,
+15,slide,58,0.41,result,s15_t_5A_B_2010-2024,
+15,slide,59,1.6%,result,s15_alpha_5A_C_2010-2024,
+15,slide,60,0.70,result,s15_t_5A_C_2010-2024,
+15,slide,61,3.0%,result,s15_alpha_5A_D_2010-2024,
+15,slide,62,0.89,result,s15_t_5A_D_2010-2024,
+15,slide,63,2010,period,,sample period or date
+15,slide,64,2024,period,,sample period or date
+15,slide,65,1.58,result,s15_max_abs_t,
+15,slide,66,1.96,parameter,,two-sided 5% critical value of the normal distribution
+15,notes,67,12,parameter,,"months in a year, for annualisation"
+15,notes,68,9,citation,,"page, section, equation, table or figure number of the cited source"
+15,notes,69,2012,citation,,year of the cited publication
+15,notes,70,3,citation,,"page, section, equation, table or figure number of the cited source"
+15,notes,71,3,citation,,"page, section, equation, table or figure number of the cited source"
+15,notes,72,5,citation,,"page, section, equation, table or figure number of the cited source"
+16,slide,1,16,label,,section label or slide number
+16,slide,2,1986,result (month),s16_first_1985-2009,
+16,slide,3,2009,period,,sample period or date
+16,slide,4,2010,period,,sample period or date
+16,slide,5,2024,period,,sample period or date
+16,slide,6,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+16,slide,7,0,parameter,,"event month 0, the end of the look-back"
+16,slide,8,28,result,s16_higher_1985-2009,
+16,slide,9,29,result,s16_n_1985-2009,
+16,slide,10,29,result,s16_higher_2010-2024,
+16,notes,11,12,parameter,,"look-back in months (MOP Section 4.1; specification, Section 2)"
+16,notes,12,2012,citation,,year of the cited publication
+16,notes,13,5,citation,,"page, section, equation, table or figure number of the cited source"
+16,notes,14,6,citation,,"page, section, equation, table or figure number of the cited source"
+17,slide,1,17,label,,section label or slide number
+17,slide,2,1985,period,,sample period or date
+17,slide,3,2009,period,,sample period or date
+17,slide,4,2010,period,,sample period or date
+17,slide,5,2024,period,,sample period or date
+17,slide,6,1985,period,,sample period or date
+17,slide,7,2009,period,,sample period or date
+17,slide,8,2010,period,,sample period or date
+17,slide,9,2024,period,,sample period or date
+17,slide,10,7.05%,result,n1_contribution_commodity_1985-2009,
+17,slide,11,0.68%,result,n1_contribution_commodity_2010-2024,
+17,slide,12,−6.37,result,n1_change_commodity,
+17,slide,13,49.8%,result,n1_decline_commodity,
+17,slide,14,42.8%,result,n1_share_commodity_1985-2009,
+17,slide,15,18.5%,result,n1_share_commodity_2010-2024,
+17,slide,16,2.88%,result,n1_contribution_equity_1985-2009,
+17,slide,17,0.07%,result,n1_contribution_equity_2010-2024,
+17,slide,18,−2.81,result,n1_change_equity,
+17,slide,19,22.0%,result,n1_decline_equity,
+17,slide,20,17.5%,result,n1_share_equity_1985-2009,
+17,slide,21,1.9%,result,n1_share_equity_2010-2024,
+17,slide,22,3.99%,result,n1_contribution_bond_1985-2009,
+17,slide,23,3.34%,result,n1_contribution_bond_2010-2024,
+17,slide,24,−0.64,result,n1_change_bond,
+17,slide,25,5.0%,result,n1_decline_bond,
+17,slide,26,24.2%,result,n1_share_bond_1985-2009,
+17,slide,27,90.6%,result,n1_share_bond_2010-2024,
+17,slide,28,2.55%,result,n1_contribution_currency_1985-2009,
+17,slide,29,−0.40%,result,n1_contribution_currency_2010-2024,
+17,slide,30,−2.95,result,n1_change_currency,
+17,slide,31,23.1%,result,n1_decline_currency,
+17,slide,32,15.5%,result,n1_share_currency_1985-2009,
+17,slide,33,−10.9%,result,n1_share_currency_2010-2024,
+17,slide,34,16.47%,result,n1_contribution_total_1985-2009,
+17,slide,35,3.69%,result,n1_contribution_total_2010-2024,
+17,slide,36,−12.78,result,n1_change_total,
+17,slide,37,100.0%,result,n1_decline_total,
+17,slide,38,100.0%,result,n1_share_total_1985-2009,
+17,slide,39,100.0%,result,n1_share_total_2010-2024,
+17,slide,40,49.8%,result,n1_decline_commodity,
+17,slide,41,90.6%,result,n1_share_bond_2010-2024,
+17,slide,42,2010,period,,sample period or date
+17,slide,43,2024,period,,sample period or date
+17,notes,44,9.3,citation,,"page, section, equation, table or figure number of the cited source"

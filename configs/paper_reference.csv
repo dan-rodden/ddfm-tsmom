@@ -1,0 +1,683 @@
+exhibit,panel,page,metric,published_value,units,replication_key,qualification
+Figure 2,top,236-237,instruments in the universe,58.0,count,fig2.n,"Paper: 58 instruments incl. 12 currency pairs, histories back-filled with index, bond-index and spot data; ours: 54 futures-only series"
+Figure 2,top,236,instruments with a positive Sharpe ratio,58.0,count,fig2.positive,"Paper: 58 instruments incl. 12 currency pairs, histories back-filled with index, bond-index and spot data; ours: 54 futures-only series"
+Figure 2,top,236,instruments with a Sharpe ratio significant at 5%,52.0,count,fig2.significant,Ours: t-statistic of the mean above 1.96; 26 of our series start after January 1985
+Figure 2,top,236,share with a positive alpha against the passive long,90.0,% of instruments,fig2.alpha_positive_share,
+Figure 2,top,236,share of those alphas that are significant,26.0,%,fig2.alpha_significant_share,The paper's wording allows either base; ours is the share of the positive alphas with t above 1.96
+Figure 2,top,236,negative alphas that are significant,0.0,count,fig2.alpha_negative_significant,Paper: 'none of the few negative ones are significant'
+Figure 2,bottom,"237, 239",correlation of Sharpe ratio with illiquidity,-0.16,correlation,fig2.illiq_corr,"Paper: June 2010 daily dollar volume from Reuters and broker feeds, 58 instruments; ours: June 2010 Datastream contract volume x settlement x point value in local currency, 51 instruments (the three LME metals have no volume; the Swedish krona has zero recorded volume)"
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 1",4.34,t-statistic,t2.ALL.1.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 3",4.68,t-statistic,t2.ALL.1.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 6",3.83,t-statistic,t2.ALL.1.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 9",4.29,t-statistic,t2.ALL.1.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 12",5.12,t-statistic,t2.ALL.1.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 24",3.02,t-statistic,t2.ALL.1.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 36",2.74,t-statistic,t2.ALL.1.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 1, holding 48",1.9,t-statistic,t2.ALL.1.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 1",5.35,t-statistic,t2.ALL.3.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 3",4.42,t-statistic,t2.ALL.3.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 6",3.54,t-statistic,t2.ALL.3.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 9",4.73,t-statistic,t2.ALL.3.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 12",4.5,t-statistic,t2.ALL.3.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 24",2.6,t-statistic,t2.ALL.3.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 36",1.97,t-statistic,t2.ALL.3.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 3, holding 48",1.52,t-statistic,t2.ALL.3.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 1",5.03,t-statistic,t2.ALL.6.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 3",4.54,t-statistic,t2.ALL.6.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 6",4.93,t-statistic,t2.ALL.6.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 9",5.32,t-statistic,t2.ALL.6.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 12",4.43,t-statistic,t2.ALL.6.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 24",2.79,t-statistic,t2.ALL.6.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 36",1.89,t-statistic,t2.ALL.6.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 6, holding 48",1.42,t-statistic,t2.ALL.6.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 1",6.06,t-statistic,t2.ALL.9.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 3",6.13,t-statistic,t2.ALL.9.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 6",5.78,t-statistic,t2.ALL.9.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 9",5.07,t-statistic,t2.ALL.9.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 12",4.1,t-statistic,t2.ALL.9.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 24",2.57,t-statistic,t2.ALL.9.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 36",1.45,t-statistic,t2.ALL.9.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 9, holding 48",1.19,t-statistic,t2.ALL.9.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 1",6.61,t-statistic,t2.ALL.12.1,"Alpha on MSCI World, bond index, GSCI, SMB, HML, UMD; ours uses AQR's global market and the CRSP 10-year Treasury return as stand-ins for the first two"
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 3",5.6,t-statistic,t2.ALL.12.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 6",4.44,t-statistic,t2.ALL.12.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 9",3.69,t-statistic,t2.ALL.12.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 12",2.85,t-statistic,t2.ALL.12.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 24",1.68,t-statistic,t2.ALL.12.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 36",0.66,t-statistic,t2.ALL.12.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 12, holding 48",0.46,t-statistic,t2.ALL.12.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 1",3.95,t-statistic,t2.ALL.24.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 3",3.19,t-statistic,t2.ALL.24.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 6",2.44,t-statistic,t2.ALL.24.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 9",1.95,t-statistic,t2.ALL.24.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 12",1.5,t-statistic,t2.ALL.24.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 24",0.2,t-statistic,t2.ALL.24.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 36",-0.09,t-statistic,t2.ALL.24.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 24, holding 48",-0.33,t-statistic,t2.ALL.24.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 1",2.7,t-statistic,t2.ALL.36.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 3",2.2,t-statistic,t2.ALL.36.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 6",1.44,t-statistic,t2.ALL.36.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 9",0.96,t-statistic,t2.ALL.36.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 12",0.62,t-statistic,t2.ALL.36.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 24",0.28,t-statistic,t2.ALL.36.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 36",0.07,t-statistic,t2.ALL.36.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 36, holding 48",0.2,t-statistic,t2.ALL.36.48,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 1",1.84,t-statistic,t2.ALL.48.1,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 3",1.55,t-statistic,t2.ALL.48.3,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 6",1.16,t-statistic,t2.ALL.48.6,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 9",1.0,t-statistic,t2.ALL.48.9,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 12",0.86,t-statistic,t2.ALL.48.12,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 24",0.38,t-statistic,t2.ALL.48.24,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 36",0.46,t-statistic,t2.ALL.48.36,
+Table 2,A: all assets,235,"alpha t-statistic, lookback 48, holding 48",0.74,t-statistic,t2.ALL.48.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 1",2.44,t-statistic,t2.commodity.1.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 3",2.89,t-statistic,t2.commodity.1.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 6",2.81,t-statistic,t2.commodity.1.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 9",2.16,t-statistic,t2.commodity.1.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 12",3.26,t-statistic,t2.commodity.1.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 24",1.81,t-statistic,t2.commodity.1.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 36",1.56,t-statistic,t2.commodity.1.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 1, holding 48",1.94,t-statistic,t2.commodity.1.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 1",4.54,t-statistic,t2.commodity.3.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 3",3.79,t-statistic,t2.commodity.3.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 6",3.2,t-statistic,t2.commodity.3.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 9",3.12,t-statistic,t2.commodity.3.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 12",3.29,t-statistic,t2.commodity.3.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 24",1.51,t-statistic,t2.commodity.3.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 36",1.28,t-statistic,t2.commodity.3.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 3, holding 48",1.62,t-statistic,t2.commodity.3.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 1",3.86,t-statistic,t2.commodity.6.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 3",3.53,t-statistic,t2.commodity.6.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 6",3.34,t-statistic,t2.commodity.6.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 9",3.43,t-statistic,t2.commodity.6.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 12",2.74,t-statistic,t2.commodity.6.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 24",1.59,t-statistic,t2.commodity.6.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 36",1.25,t-statistic,t2.commodity.6.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 6, holding 48",1.48,t-statistic,t2.commodity.6.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 1",3.77,t-statistic,t2.commodity.9.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 3",4.05,t-statistic,t2.commodity.9.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 6",3.89,t-statistic,t2.commodity.9.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 9",3.06,t-statistic,t2.commodity.9.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 12",2.31,t-statistic,t2.commodity.9.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 24",1.27,t-statistic,t2.commodity.9.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 36",0.71,t-statistic,t2.commodity.9.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 9, holding 48",1.04,t-statistic,t2.commodity.9.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 1",4.66,t-statistic,t2.commodity.12.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 3",4.08,t-statistic,t2.commodity.12.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 6",2.64,t-statistic,t2.commodity.12.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 9",1.85,t-statistic,t2.commodity.12.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 12",1.46,t-statistic,t2.commodity.12.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 24",0.58,t-statistic,t2.commodity.12.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 36",0.14,t-statistic,t2.commodity.12.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 12, holding 48",0.57,t-statistic,t2.commodity.12.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 1",2.83,t-statistic,t2.commodity.24.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 3",2.15,t-statistic,t2.commodity.24.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 6",1.24,t-statistic,t2.commodity.24.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 9",0.58,t-statistic,t2.commodity.24.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 12",0.18,t-statistic,t2.commodity.24.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 24",-0.6,t-statistic,t2.commodity.24.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 36",-0.33,t-statistic,t2.commodity.24.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 24, holding 48",-0.14,t-statistic,t2.commodity.24.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 1",1.28,t-statistic,t2.commodity.36.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 3",0.74,t-statistic,t2.commodity.36.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 6",0.07,t-statistic,t2.commodity.36.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 9",-0.25,t-statistic,t2.commodity.36.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 12",-0.34,t-statistic,t2.commodity.36.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 24",-0.03,t-statistic,t2.commodity.36.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 36",0.34,t-statistic,t2.commodity.36.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 36, holding 48",0.65,t-statistic,t2.commodity.36.48,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 1",1.19,t-statistic,t2.commodity.48.1,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 3",1.17,t-statistic,t2.commodity.48.3,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 6",1.04,t-statistic,t2.commodity.48.6,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 9",1.01,t-statistic,t2.commodity.48.9,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 12",0.92,t-statistic,t2.commodity.48.12,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 24",0.75,t-statistic,t2.commodity.48.24,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 36",1.16,t-statistic,t2.commodity.48.36,
+Table 2,B: commodity futures,235,"alpha t-statistic, lookback 48, holding 48",1.29,t-statistic,t2.commodity.48.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 1",1.05,t-statistic,t2.equity.1.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 3",2.36,t-statistic,t2.equity.1.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 6",2.89,t-statistic,t2.equity.1.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 9",3.08,t-statistic,t2.equity.1.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 12",3.24,t-statistic,t2.equity.1.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 24",2.28,t-statistic,t2.equity.1.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 36",1.93,t-statistic,t2.equity.1.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 1, holding 48",1.28,t-statistic,t2.equity.1.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 1",1.48,t-statistic,t2.equity.3.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 3",2.23,t-statistic,t2.equity.3.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 6",2.21,t-statistic,t2.equity.3.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 9",2.81,t-statistic,t2.equity.3.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 12",2.78,t-statistic,t2.equity.3.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 24",2.0,t-statistic,t2.equity.3.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 36",1.57,t-statistic,t2.equity.3.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 3, holding 48",1.14,t-statistic,t2.equity.3.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 1",3.5,t-statistic,t2.equity.6.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 3",3.18,t-statistic,t2.equity.6.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 6",3.49,t-statistic,t2.equity.6.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 9",3.52,t-statistic,t2.equity.6.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 12",3.03,t-statistic,t2.equity.6.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 24",2.08,t-statistic,t2.equity.6.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 36",1.36,t-statistic,t2.equity.6.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 6, holding 48",0.88,t-statistic,t2.equity.6.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 1",4.21,t-statistic,t2.equity.9.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 3",3.94,t-statistic,t2.equity.9.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 6",3.79,t-statistic,t2.equity.9.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 9",3.3,t-statistic,t2.equity.9.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 12",2.64,t-statistic,t2.equity.9.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 24",1.96,t-statistic,t2.equity.9.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 36",1.21,t-statistic,t2.equity.9.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 9, holding 48",0.75,t-statistic,t2.equity.9.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 1",3.77,t-statistic,t2.equity.12.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 3",3.55,t-statistic,t2.equity.12.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 6",3.03,t-statistic,t2.equity.12.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 9",2.58,t-statistic,t2.equity.12.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 12",2.02,t-statistic,t2.equity.12.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 24",1.57,t-statistic,t2.equity.12.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 36",0.78,t-statistic,t2.equity.12.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 12, holding 48",0.33,t-statistic,t2.equity.12.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 1",2.04,t-statistic,t2.equity.24.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 3",2.22,t-statistic,t2.equity.24.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 6",1.96,t-statistic,t2.equity.24.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 9",1.7,t-statistic,t2.equity.24.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 12",1.49,t-statistic,t2.equity.24.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 24",0.87,t-statistic,t2.equity.24.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 36",0.43,t-statistic,t2.equity.24.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 24, holding 48",0.13,t-statistic,t2.equity.24.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 1",1.86,t-statistic,t2.equity.36.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 3",1.66,t-statistic,t2.equity.36.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 6",1.26,t-statistic,t2.equity.36.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 9",0.9,t-statistic,t2.equity.36.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 12",0.66,t-statistic,t2.equity.36.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 24",0.34,t-statistic,t2.equity.36.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 36",0.02,t-statistic,t2.equity.36.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 36, holding 48",0.08,t-statistic,t2.equity.36.48,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 1",0.81,t-statistic,t2.equity.48.1,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 3",0.84,t-statistic,t2.equity.48.3,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 6",0.58,t-statistic,t2.equity.48.6,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 9",0.44,t-statistic,t2.equity.48.9,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 12",0.36,t-statistic,t2.equity.48.12,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 24",0.12,t-statistic,t2.equity.48.24,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 36",0.01,t-statistic,t2.equity.48.36,
+Table 2,C: equity index futures,235,"alpha t-statistic, lookback 48, holding 48",0.23,t-statistic,t2.equity.48.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 1",3.31,t-statistic,t2.bond.1.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 3",2.66,t-statistic,t2.bond.1.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 6",1.84,t-statistic,t2.bond.1.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 9",2.65,t-statistic,t2.bond.1.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 12",2.88,t-statistic,t2.bond.1.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 24",1.76,t-statistic,t2.bond.1.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 36",1.6,t-statistic,t2.bond.1.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 1, holding 48",1.4,t-statistic,t2.bond.1.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 1",2.45,t-statistic,t2.bond.3.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 3",1.52,t-statistic,t2.bond.3.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 6",1.1,t-statistic,t2.bond.3.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 9",1.99,t-statistic,t2.bond.3.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 12",1.8,t-statistic,t2.bond.3.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 24",1.27,t-statistic,t2.bond.3.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 36",1.05,t-statistic,t2.bond.3.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 3, holding 48",1.0,t-statistic,t2.bond.3.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 1",2.16,t-statistic,t2.bond.6.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 3",2.04,t-statistic,t2.bond.6.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 6",2.18,t-statistic,t2.bond.6.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 9",2.53,t-statistic,t2.bond.6.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 12",2.24,t-statistic,t2.bond.6.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 24",1.71,t-statistic,t2.bond.6.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 36",1.36,t-statistic,t2.bond.6.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 6, holding 48",1.37,t-statistic,t2.bond.6.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 1",2.93,t-statistic,t2.bond.9.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 3",2.61,t-statistic,t2.bond.9.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 6",2.68,t-statistic,t2.bond.9.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 9",2.55,t-statistic,t2.bond.9.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 12",2.43,t-statistic,t2.bond.9.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 24",1.83,t-statistic,t2.bond.9.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 36",1.17,t-statistic,t2.bond.9.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 9, holding 48",1.4,t-statistic,t2.bond.9.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 1",3.53,t-statistic,t2.bond.12.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 3",2.82,t-statistic,t2.bond.12.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 6",2.57,t-statistic,t2.bond.12.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 9",2.42,t-statistic,t2.bond.12.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 12",2.18,t-statistic,t2.bond.12.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 24",1.47,t-statistic,t2.bond.12.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 36",1.12,t-statistic,t2.bond.12.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 12, holding 48",0.96,t-statistic,t2.bond.12.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 1",1.87,t-statistic,t2.bond.24.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 3",1.55,t-statistic,t2.bond.24.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 6",1.62,t-statistic,t2.bond.24.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 9",1.66,t-statistic,t2.bond.24.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 12",1.58,t-statistic,t2.bond.24.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 24",1.01,t-statistic,t2.bond.24.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 36",0.9,t-statistic,t2.bond.24.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 24, holding 48",0.64,t-statistic,t2.bond.24.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 1",1.97,t-statistic,t2.bond.36.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 3",1.83,t-statistic,t2.bond.36.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 6",1.7,t-statistic,t2.bond.36.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 9",1.62,t-statistic,t2.bond.36.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 12",1.73,t-statistic,t2.bond.36.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 24",1.13,t-statistic,t2.bond.36.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 36",0.75,t-statistic,t2.bond.36.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 36, holding 48",0.91,t-statistic,t2.bond.36.48,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 1",2.21,t-statistic,t2.bond.48.1,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 3",1.8,t-statistic,t2.bond.48.3,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 6",1.53,t-statistic,t2.bond.48.6,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 9",1.43,t-statistic,t2.bond.48.9,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 12",1.26,t-statistic,t2.bond.48.12,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 24",0.72,t-statistic,t2.bond.48.24,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 36",0.73,t-statistic,t2.bond.48.36,
+Table 2,D: bond futures,235,"alpha t-statistic, lookback 48, holding 48",1.22,t-statistic,t2.bond.48.48,
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 1",3.16,t-statistic,t2.currency.1.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 3",3.2,t-statistic,t2.currency.1.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 6",1.46,t-statistic,t2.currency.1.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 9",2.43,t-statistic,t2.currency.1.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 12",2.77,t-statistic,t2.currency.1.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 24",1.22,t-statistic,t2.currency.1.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 36",0.83,t-statistic,t2.currency.1.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 1, holding 48",-0.42,t-statistic,t2.currency.1.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 1",3.9,t-statistic,t2.currency.3.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 3",2.75,t-statistic,t2.currency.3.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 6",1.54,t-statistic,t2.currency.3.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 9",3.05,t-statistic,t2.currency.3.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 12",2.55,t-statistic,t2.currency.3.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 24",1.02,t-statistic,t2.currency.3.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 36",0.1,t-statistic,t2.currency.3.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 3, holding 48",-0.84,t-statistic,t2.currency.3.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 1",2.59,t-statistic,t2.currency.6.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 3",1.86,t-statistic,t2.currency.6.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 6",2.32,t-statistic,t2.currency.6.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 9",2.82,t-statistic,t2.currency.6.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 12",2.08,t-statistic,t2.currency.6.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 24",0.62,t-statistic,t2.currency.6.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 36",-0.16,t-statistic,t2.currency.6.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 6, holding 48",-1.14,t-statistic,t2.currency.6.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 1",3.4,t-statistic,t2.currency.9.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 3",3.16,t-statistic,t2.currency.9.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 6",2.65,t-statistic,t2.currency.9.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 9",2.35,t-statistic,t2.currency.9.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 12",1.72,t-statistic,t2.currency.9.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 24",0.2,t-statistic,t2.currency.9.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 36",-0.38,t-statistic,t2.currency.9.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 9, holding 48",-1.17,t-statistic,t2.currency.9.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 1",3.41,t-statistic,t2.currency.12.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 3",2.4,t-statistic,t2.currency.12.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 6",1.65,t-statistic,t2.currency.12.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 9",1.25,t-statistic,t2.currency.12.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 12",0.71,t-statistic,t2.currency.12.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 24",-0.29,t-statistic,t2.currency.12.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 36",-1.01,t-statistic,t2.currency.12.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 12, holding 48",-1.67,t-statistic,t2.currency.12.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 1",1.78,t-statistic,t2.currency.24.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 3",0.99,t-statistic,t2.currency.24.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 6",0.53,t-statistic,t2.currency.24.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 9",0.27,t-statistic,t2.currency.24.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 12",-0.05,t-statistic,t2.currency.24.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 24",-1.15,t-statistic,t2.currency.24.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 36",-1.88,t-statistic,t2.currency.24.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 24, holding 48",-2.27,t-statistic,t2.currency.24.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 1",0.73,t-statistic,t2.currency.36.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 3",0.42,t-statistic,t2.currency.36.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 6",-0.04,t-statistic,t2.currency.36.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 9",-0.42,t-statistic,t2.currency.36.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 12",-0.96,t-statistic,t2.currency.36.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 24",-1.67,t-statistic,t2.currency.36.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 36",-2.04,t-statistic,t2.currency.36.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 36, holding 48",-2.42,t-statistic,t2.currency.36.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 1",-0.55,t-statistic,t2.currency.48.1,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 3",-1.05,t-statistic,t2.currency.48.3,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 6",-1.41,t-statistic,t2.currency.48.6,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 9",-1.62,t-statistic,t2.currency.48.9,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 12",-1.79,t-statistic,t2.currency.48.12,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 24",-2.02,t-statistic,t2.currency.48.24,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 36",-2.34,t-statistic,t2.currency.48.36,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 2,E: currency forwards,235,"alpha t-statistic, lookback 48, holding 48",-2.32,t-statistic,t2.currency.48.48,Paper: 12 currency pairs from forwards; ours: 8 currency futures
+Table 3,A: Fama-French factors,238,monthly: intercept (alpha),1.58,% per month,t3A.m.alpha,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,A: Fama-French factors,238,monthly: intercept t-statistic,7.99,t-statistic,t3A.m.t_alpha,
+Table 3,A: Fama-French factors,238,monthly: loading on MSCI World,0.09,coefficient,t3A.m.b_MKT,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,A: Fama-French factors,238,monthly: t-statistic on MSCI World,1.89,t-statistic,t3A.m.t_MKT,
+Table 3,A: Fama-French factors,238,monthly: loading on SMB,-0.05,coefficient,t3A.m.b_SMB,
+Table 3,A: Fama-French factors,238,monthly: t-statistic on SMB,-0.84,t-statistic,t3A.m.t_SMB,
+Table 3,A: Fama-French factors,238,monthly: loading on HML,-0.01,coefficient,t3A.m.b_HML,
+Table 3,A: Fama-French factors,238,monthly: t-statistic on HML,-0.21,t-statistic,t3A.m.t_HML,
+Table 3,A: Fama-French factors,238,monthly: loading on UMD,0.28,coefficient,t3A.m.b_UMD,
+Table 3,A: Fama-French factors,238,monthly: t-statistic on UMD,6.78,t-statistic,t3A.m.t_UMD,
+Table 3,A: Fama-French factors,238,monthly: R-squared,14.0,%,t3A.m.r2,
+Table 3,A: Fama-French factors,238,quarterly: intercept (alpha),4.75,% per quarter,t3A.q.alpha,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,A: Fama-French factors,238,quarterly: intercept t-statistic,7.73,t-statistic,t3A.q.t_alpha,
+Table 3,A: Fama-French factors,238,quarterly: loading on MSCI World,0.07,coefficient,t3A.q.b_MKT,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,A: Fama-French factors,238,quarterly: t-statistic on MSCI World,1.0,t-statistic,t3A.q.t_MKT,
+Table 3,A: Fama-French factors,238,quarterly: loading on SMB,-0.18,coefficient,t3A.q.b_SMB,
+Table 3,A: Fama-French factors,238,quarterly: t-statistic on SMB,-1.44,t-statistic,t3A.q.t_SMB,
+Table 3,A: Fama-French factors,238,quarterly: loading on HML,0.01,coefficient,t3A.q.b_HML,
+Table 3,A: Fama-French factors,238,quarterly: t-statistic on HML,0.11,t-statistic,t3A.q.t_HML,
+Table 3,A: Fama-French factors,238,quarterly: loading on UMD,0.32,coefficient,t3A.q.b_UMD,
+Table 3,A: Fama-French factors,238,quarterly: t-statistic on UMD,4.44,t-statistic,t3A.q.t_UMD,
+Table 3,A: Fama-French factors,238,quarterly: R-squared,23.0,%,t3A.q.r2,
+Table 3,B: value and momentum everywhere,238,monthly: intercept (alpha),1.09,% per month,t3B.m.alpha,"Paper: Asness, Moskowitz and Pedersen (2010) working-paper factors; ours: AQR's value and momentum everywhere factor file as currently distributed"
+Table 3,B: value and momentum everywhere,238,monthly: intercept t-statistic,5.4,t-statistic,t3B.m.t_alpha,
+Table 3,B: value and momentum everywhere,238,monthly: loading on MSCI World,0.11,coefficient,t3B.m.b_MKT,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,B: value and momentum everywhere,238,monthly: t-statistic on MSCI World,2.67,t-statistic,t3B.m.t_MKT,
+Table 3,B: value and momentum everywhere,238,monthly: loading on VAL everywhere,0.14,coefficient,t3B.m.b_VAL_EVERYWHERE,"Paper: Asness, Moskowitz and Pedersen (2010) working-paper factors; ours: AQR's value and momentum everywhere factor file as currently distributed"
+Table 3,B: value and momentum everywhere,238,monthly: t-statistic on VAL everywhere,2.02,t-statistic,t3B.m.t_VAL_EVERYWHERE,
+Table 3,B: value and momentum everywhere,238,monthly: loading on MOM everywhere,0.66,coefficient,t3B.m.b_MOM_EVERYWHERE,"Paper: Asness, Moskowitz and Pedersen (2010) working-paper factors; ours: AQR's value and momentum everywhere factor file as currently distributed"
+Table 3,B: value and momentum everywhere,238,monthly: t-statistic on MOM everywhere,9.74,t-statistic,t3B.m.t_MOM_EVERYWHERE,
+Table 3,B: value and momentum everywhere,238,monthly: R-squared,30.0,%,t3B.m.r2,
+Table 3,B: value and momentum everywhere,238,quarterly: intercept (alpha),2.93,% per quarter,t3B.q.alpha,"Paper: Asness, Moskowitz and Pedersen (2010) working-paper factors; ours: AQR's value and momentum everywhere factor file as currently distributed"
+Table 3,B: value and momentum everywhere,238,quarterly: intercept t-statistic,4.12,t-statistic,t3B.q.t_alpha,
+Table 3,B: value and momentum everywhere,238,quarterly: loading on MSCI World,0.12,coefficient,t3B.q.b_MKT,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,B: value and momentum everywhere,238,quarterly: t-statistic on MSCI World,1.81,t-statistic,t3B.q.t_MKT,
+Table 3,B: value and momentum everywhere,238,quarterly: loading on VAL everywhere,0.26,coefficient,t3B.q.b_VAL_EVERYWHERE,"Paper: Asness, Moskowitz and Pedersen (2010) working-paper factors; ours: AQR's value and momentum everywhere factor file as currently distributed"
+Table 3,B: value and momentum everywhere,238,quarterly: t-statistic on VAL everywhere,2.45,t-statistic,t3B.q.t_VAL_EVERYWHERE,
+Table 3,B: value and momentum everywhere,238,quarterly: loading on MOM everywhere,0.71,coefficient,t3B.q.b_MOM_EVERYWHERE,"Paper: Asness, Moskowitz and Pedersen (2010) working-paper factors; ours: AQR's value and momentum everywhere factor file as currently distributed"
+Table 3,B: value and momentum everywhere,238,quarterly: t-statistic on MOM everywhere,6.47,t-statistic,t3B.q.t_MOM_EVERYWHERE,
+Table 3,B: value and momentum everywhere,238,quarterly: R-squared,34.0,%,t3B.q.r2,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on MSCI World,-0.01,coefficient,t3C.smile.b_mkt,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on MSCI World,-0.17,t-statistic,t3C.smile.t_mkt,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on MSCI World squared,1.99,coefficient,t3C.smile.b_mkt2,MKT is MSCI World in the paper and AQR's global equity market factor in ours
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on MSCI World squared,3.88,t-statistic,t3C.smile.t_mkt2,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on TED spread,-0.001,coefficient,t3C.TED.b_TED,"Coefficient depends on the units of the state variable, which the paper does not state; compare the t-statistics; ours: FRED TEDRATE from 1986 (96 quarters)"
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on TED spread,-0.06,t-statistic,t3C.TED.t_TED,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on TED spread top 20%,-0.008,coefficient,t3C.TED.b_TED_top,
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on TED spread top 20%,-0.29,t-statistic,t3C.TED.t_TED_top,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on VIX,0.001,coefficient,t3C.VIX.b_VIX,"Coefficient depends on the units of the state variable, which the paper does not state; compare the t-statistics; ours: FRED VIXCLS from 1990 (80 quarters)"
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on VIX,0.92,t-statistic,t3C.VIX.t_VIX,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on VIX top 20%,-0.003,coefficient,t3C.VIX.b_VIX_top,
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on VIX top 20%,-0.1,t-statistic,t3C.VIX.t_VIX_top,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on sentiment,0.03,coefficient,t3C.SENT.b_SENT,"Ours: Baker-Wurgler orthogonalised index, 2019 vintage, quarterly mean"
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on sentiment,0.73,t-statistic,t3C.SENT.t_SENT,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on sentiment top 20%,-0.01,coefficient,t3C.SENT.b_SENT_top,
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on sentiment top 20%,-0.27,t-statistic,t3C.SENT.t_SENT_top,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on sentiment bottom 20%,-0.01,coefficient,t3C.SENT.b_SENT_bottom,
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on sentiment bottom 20%,-0.12,t-statistic,t3C.SENT.t_SENT_bottom,
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on change in sentiment,-0.01,coefficient,,"Not replicated: the Baker-Wurgler file states its level series must not be differenced, and their changes index is not in our data"
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on change in sentiment,-1.08,t-statistic,,"Not replicated: the Baker-Wurgler file states its level series must not be differenced, and their changes index is not in our data"
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on change in sentiment top 20%,0.02,coefficient,,"Not replicated: the Baker-Wurgler file states its level series must not be differenced, and their changes index is not in our data"
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on change in sentiment top 20%,1.25,t-statistic,,"Not replicated: the Baker-Wurgler file states its level series must not be differenced, and their changes index is not in our data"
+Table 3,"C: market, volatility, liquidity, sentiment",238,loading on change in sentiment bottom 20%,0.01,coefficient,,"Not replicated: the Baker-Wurgler file states its level series must not be differenced, and their changes index is not in our data"
+Table 3,"C: market, volatility, liquidity, sentiment",238,t-statistic on change in sentiment bottom 20%,0.66,t-statistic,,"Not replicated: the Baker-Wurgler file states its level series must not be differenced, and their changes index is not in our data"
+Table 4,A: average pairwise correlation within asset class,240,TSMOM strategies: commodity,0.07,correlation,t4A.tsmom.commodity,
+Table 4,A: average pairwise correlation within asset class,240,TSMOM strategies: equity,0.37,correlation,t4A.tsmom.equity,
+Table 4,A: average pairwise correlation within asset class,240,TSMOM strategies: bond,0.38,correlation,t4A.tsmom.bond,
+Table 4,A: average pairwise correlation within asset class,240,TSMOM strategies: currency,0.1,correlation,t4A.tsmom.currency,Paper: 12 currency pairs; ours: 8 currencies against the dollar
+Table 4,A: average pairwise correlation within asset class,240,passive long positions: commodity,0.19,correlation,t4A.passive.commodity,
+Table 4,A: average pairwise correlation within asset class,240,passive long positions: equity,0.6,correlation,t4A.passive.equity,
+Table 4,A: average pairwise correlation within asset class,240,passive long positions: bond,0.63,correlation,t4A.passive.bond,
+Table 4,A: average pairwise correlation within asset class,240,passive long positions: currency,-0.04,correlation,t4A.passive.currency,Paper: 12 currency pairs; ours: 8 currencies against the dollar
+Table 4,B: correlation across asset classes,240,TSMOM strategies: equities and commodities,0.2,correlation,t4B.tsmom.EQ.CM,
+Table 4,B: correlation across asset classes,240,TSMOM strategies: fixed income and commodities,0.07,correlation,t4B.tsmom.FI.CM,
+Table 4,B: correlation across asset classes,240,TSMOM strategies: fixed income and equities,0.21,correlation,t4B.tsmom.FI.EQ,
+Table 4,B: correlation across asset classes,240,TSMOM strategies: currencies and commodities,0.13,correlation,t4B.tsmom.FX.CM,
+Table 4,B: correlation across asset classes,240,TSMOM strategies: currencies and equities,0.2,correlation,t4B.tsmom.FX.EQ,
+Table 4,B: correlation across asset classes,240,TSMOM strategies: currencies and fixed income,0.05,correlation,t4B.tsmom.FX.FI,
+Table 4,B: correlation across asset classes,240,passive long positions: equities and commodities,0.17,correlation,t4B.passive.EQ.CM,
+Table 4,B: correlation across asset classes,240,passive long positions: fixed income and commodities,-0.12,correlation,t4B.passive.FI.CM,
+Table 4,B: correlation across asset classes,240,passive long positions: fixed income and equities,-0.03,correlation,t4B.passive.FI.EQ,
+Table 4,B: correlation across asset classes,240,passive long positions: currencies and commodities,-0.12,correlation,t4B.passive.FX.CM,"Paper: 12 cross-currency pairs; ours: 8 currencies, each long against the US dollar"
+Table 4,B: correlation across asset classes,240,passive long positions: currencies and equities,-0.2,correlation,t4B.passive.FX.EQ,"Paper: 12 cross-currency pairs; ours: 8 currencies, each long against the US dollar"
+Table 4,B: correlation across asset classes,240,passive long positions: currencies and fixed income,0.02,correlation,t4B.passive.FX.FI,"Paper: 12 cross-currency pairs; ours: 8 currencies, each long against the US dollar"
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on XSMOM ALL: loading,0.66,coefficient,t5A.ALL.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on XSMOM ALL: t-statistic,15.17,t-statistic,t5A.ALL.t,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on XSMOM ALL: intercept,0.76,% per month,t5A.ALL.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on XSMOM ALL: intercept t-statistic,5.9,t-statistic,t5A.ALL.t_alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on XSMOM ALL: R-squared,44.0,%,t5A.ALL.r2,
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on XSMOM COM: loading,0.65,coefficient,t5A.CM.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on XSMOM COM: t-statistic,14.61,t-statistic,t5A.CM.t,
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on XSMOM COM: intercept,0.57,% per month,t5A.CM.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on XSMOM COM: intercept t-statistic,4.43,t-statistic,t5A.CM.t_alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on XSMOM COM: R-squared,42.0,%,t5A.CM.r2,
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on XSMOM EQ: loading,0.39,coefficient,t5A.EQ.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on XSMOM EQ: t-statistic,7.32,t-statistic,t5A.EQ.t,
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on XSMOM EQ: intercept,0.47,% per month,t5A.EQ.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on XSMOM EQ: intercept t-statistic,3.0,t-statistic,t5A.EQ.t_alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on XSMOM EQ: R-squared,15.0,%,t5A.EQ.r2,
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on XSMOM FI: loading,0.37,coefficient,t5A.FI.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on XSMOM FI: t-statistic,6.83,t-statistic,t5A.FI.t,
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on XSMOM FI: intercept,0.59,% per month,t5A.FI.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on XSMOM FI: intercept t-statistic,3.77,t-statistic,t5A.FI.t_alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on XSMOM FI: R-squared,14.0,%,t5A.FI.r2,
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on XSMOM FX: loading,0.75,coefficient,t5A.FX.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on XSMOM FX: t-statistic,19.52,t-statistic,t5A.FX.t,
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on XSMOM FX: intercept,0.42,% per month,t5A.FX.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on XSMOM FX: intercept t-statistic,3.75,t-statistic,t5A.FX.t_alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on XSMOM FX: R-squared,56.0,%,t5A.FX.r2,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: loading on XSMOM COM,0.31,coefficient,t5A.multi.b_XSMOM_CM,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: t-statistic on XSMOM COM,7.09,t-statistic,t5A.multi.t_XSMOM_CM,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: loading on XSMOM EQ,0.2,coefficient,t5A.multi.b_XSMOM_EQ,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: t-statistic on XSMOM EQ,4.25,t-statistic,t5A.multi.t_XSMOM_EQ,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: loading on XSMOM FI,0.17,coefficient,t5A.multi.b_XSMOM_FI,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: t-statistic on XSMOM FI,3.84,t-statistic,t5A.multi.t_XSMOM_FI,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: loading on XSMOM FX,0.37,coefficient,t5A.multi.b_XSMOM_FX,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: t-statistic on XSMOM FX,8.11,t-statistic,t5A.multi.t_XSMOM_FX,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: loading on XSMOM US stocks,0.12,coefficient,t5A.multi.b_XSMOM_STOCKS,Ours: US stock momentum is AQR's stock-selection momentum factor
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: t-statistic on XSMOM US stocks,2.66,t-statistic,t5A.multi.t_XSMOM_STOCKS,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: intercept,0.73,% per month,t5A.multi.alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: intercept t-statistic,5.74,t-statistic,t5A.multi.t_alpha,
+Table 5,A: TSMOM on XSMOM,242,TSMOM ALL on all five XSMOM: R-squared,46.0,%,t5A.multi.r2,
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: loading on XSMOM COM,0.62,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: t-statistic on XSMOM COM,13.84,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: loading on XSMOM EQ,0.05,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: t-statistic on XSMOM EQ,1.01,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: loading on XSMOM FI,0.02,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: t-statistic on XSMOM FI,0.5,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: loading on XSMOM FX,0.14,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: t-statistic on XSMOM FX,3.08,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: loading on XSMOM US stocks,0.05,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: t-statistic on XSMOM US stocks,1.06,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: intercept,0.51,% per month,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: intercept t-statistic,3.96,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM COM on all five XSMOM: R-squared,45.0,%,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: loading on XSMOM COM,0.07,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: t-statistic on XSMOM COM,1.29,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: loading on XSMOM EQ,0.28,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: t-statistic on XSMOM EQ,5.07,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: loading on XSMOM FI,0.04,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: t-statistic on XSMOM FI,0.67,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: loading on XSMOM FX,0.06,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: t-statistic on XSMOM FX,1.11,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: loading on XSMOM US stocks,0.24,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: t-statistic on XSMOM US stocks,4.26,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: intercept,0.43,% per month,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: intercept t-statistic,2.79,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM EQ on all five XSMOM: R-squared,22.0,%,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: loading on XSMOM COM,-0.03,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: t-statistic on XSMOM COM,-0.62,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: loading on XSMOM EQ,0.18,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: t-statistic on XSMOM EQ,3.05,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: loading on XSMOM FI,0.34,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: t-statistic on XSMOM FI,6.19,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: loading on XSMOM FX,0.01,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: t-statistic on XSMOM FX,0.2,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: loading on XSMOM US stocks,0.03,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: t-statistic on XSMOM US stocks,0.48,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: intercept,0.5,% per month,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: intercept t-statistic,3.15,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FI on all five XSMOM: R-squared,17.0,%,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: loading on XSMOM COM,0.04,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: t-statistic on XSMOM COM,1.07,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: loading on XSMOM EQ,0.0,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: t-statistic on XSMOM EQ,-0.04,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: loading on XSMOM FI,-0.01,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: t-statistic on XSMOM FI,-0.17,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: loading on XSMOM FX,0.75,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: t-statistic on XSMOM FX,18.89,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: loading on XSMOM US stocks,-0.01,coefficient,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: t-statistic on XSMOM US stocks,-0.24,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: intercept,0.4,% per month,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: intercept t-statistic,3.49,t-statistic,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,A: TSMOM on XSMOM,242,TSMOM FX on all five XSMOM: R-squared,56.0,%,,"Not replicated: the frozen replication computes the five single-factor regressions and the diversified strategy on all five XSMOM factors, not the four asset-class strategies on all five"
+Table 5,B: decomposition,243,ALL: XSMOM auto-covariance,0.53,% per month,t5B.ALL.xs_auto,"Eqs. (6)-(7) with weights linear in the past 12-month return; the paper does not state the return scaling, ours uses returns scaled to 40% volatility"
+Table 5,B: decomposition,243,ALL: XSMOM cross-serial covariance,-0.03,% per month,t5B.ALL.xs_cross,
+Table 5,B: decomposition,243,ALL: XSMOM mean,0.12,% per month,t5B.ALL.xs_mean,
+Table 5,B: decomposition,243,ALL: XSMOM total,0.61,% per month,t5B.ALL.xs_total,
+Table 5,B: decomposition,243,ALL: TSMOM auto-covariance,0.54,% per month,t5B.ALL.ts_auto,
+Table 5,B: decomposition,243,ALL: TSMOM mean squared,0.29,% per month,t5B.ALL.ts_mean2,
+Table 5,B: decomposition,243,ALL: TSMOM total,0.83,% per month,t5B.ALL.ts_total,
+Table 5,B: decomposition,243,COM: XSMOM auto-covariance,0.41,% per month,t5B.CM.xs_auto,
+Table 5,B: decomposition,243,COM: XSMOM cross-serial covariance,-0.13,% per month,t5B.CM.xs_cross,
+Table 5,B: decomposition,243,COM: XSMOM mean,0.11,% per month,t5B.CM.xs_mean,
+Table 5,B: decomposition,243,COM: XSMOM total,0.39,% per month,t5B.CM.xs_total,
+Table 5,B: decomposition,243,COM: TSMOM auto-covariance,0.43,% per month,t5B.CM.ts_auto,
+Table 5,B: decomposition,243,COM: TSMOM mean squared,0.17,% per month,t5B.CM.ts_mean2,
+Table 5,B: decomposition,243,COM: TSMOM total,0.59,% per month,t5B.CM.ts_total,
+Table 5,B: decomposition,243,EQ: XSMOM auto-covariance,0.74,% per month,t5B.EQ.xs_auto,
+Table 5,B: decomposition,243,EQ: XSMOM cross-serial covariance,-0.62,% per month,t5B.EQ.xs_cross,
+Table 5,B: decomposition,243,EQ: XSMOM mean,0.02,% per month,t5B.EQ.xs_mean,
+Table 5,B: decomposition,243,EQ: XSMOM total,0.14,% per month,t5B.EQ.xs_total,
+Table 5,B: decomposition,243,EQ: TSMOM auto-covariance,0.83,% per month,t5B.EQ.ts_auto,
+Table 5,B: decomposition,243,EQ: TSMOM mean squared,0.17,% per month,t5B.EQ.ts_mean2,
+Table 5,B: decomposition,243,EQ: TSMOM total,1.0,% per month,t5B.EQ.ts_total,
+Table 5,B: decomposition,243,FI: XSMOM auto-covariance,0.32,% per month,t5B.FI.xs_auto,
+Table 5,B: decomposition,243,FI: XSMOM cross-serial covariance,-0.1,% per month,t5B.FI.xs_cross,
+Table 5,B: decomposition,243,FI: XSMOM mean,0.05,% per month,t5B.FI.xs_mean,
+Table 5,B: decomposition,243,FI: XSMOM total,0.27,% per month,t5B.FI.xs_total,
+Table 5,B: decomposition,243,FI: TSMOM auto-covariance,0.35,% per month,t5B.FI.ts_auto,
+Table 5,B: decomposition,243,FI: TSMOM mean squared,0.7,% per month,t5B.FI.ts_mean2,
+Table 5,B: decomposition,243,FI: TSMOM total,1.05,% per month,t5B.FI.ts_total,
+Table 5,B: decomposition,243,FX: XSMOM auto-covariance,0.71,% per month,t5B.FX.xs_auto,
+Table 5,B: decomposition,243,FX: XSMOM cross-serial covariance,-0.55,% per month,t5B.FX.xs_cross,
+Table 5,B: decomposition,243,FX: XSMOM mean,0.02,% per month,t5B.FX.xs_mean,
+Table 5,B: decomposition,243,FX: XSMOM total,0.18,% per month,t5B.FX.xs_total,
+Table 5,B: decomposition,243,FX: TSMOM auto-covariance,0.8,% per month,t5B.FX.ts_auto,
+Table 5,B: decomposition,243,FX: TSMOM mean squared,0.17,% per month,t5B.FX.ts_mean2,
+Table 5,B: decomposition,243,FX: TSMOM total,0.96,% per month,t5B.FX.ts_total,
+Table 5,C: factors on TSMOM,243,XSMOM ALL on TSMOM ALL: loading,0.66,coefficient,t5C.XSMOM_ALL.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM ALL on TSMOM ALL: t-statistic,15.17,t-statistic,t5C.XSMOM_ALL.t,
+Table 5,C: factors on TSMOM,243,XSMOM ALL on TSMOM ALL: intercept,-0.16,% per month,t5C.XSMOM_ALL.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM ALL on TSMOM ALL: intercept t-statistic,-1.17,t-statistic,t5C.XSMOM_ALL.t_alpha,
+Table 5,C: factors on TSMOM,243,XSMOM ALL on TSMOM ALL: R-squared,44.0,%,t5C.XSMOM_ALL.r2,
+Table 5,C: factors on TSMOM,243,XSMOM COM on TSMOM ALL: loading,0.65,coefficient,t5C.XSMOM_CM.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM COM on TSMOM ALL: t-statistic,14.61,t-statistic,t5C.XSMOM_CM.t,
+Table 5,C: factors on TSMOM,243,XSMOM COM on TSMOM ALL: intercept,-0.09,% per month,t5C.XSMOM_CM.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM COM on TSMOM ALL: intercept t-statistic,-0.66,t-statistic,t5C.XSMOM_CM.t_alpha,
+Table 5,C: factors on TSMOM,243,XSMOM COM on TSMOM ALL: R-squared,42.0,%,t5C.XSMOM_CM.r2,
+Table 5,C: factors on TSMOM,243,XSMOM EQ on TSMOM ALL: loading,0.39,coefficient,t5C.XSMOM_EQ.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM EQ on TSMOM ALL: t-statistic,7.32,t-statistic,t5C.XSMOM_EQ.t,
+Table 5,C: factors on TSMOM,243,XSMOM EQ on TSMOM ALL: intercept,0.29,% per month,t5C.XSMOM_EQ.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM EQ on TSMOM ALL: intercept t-statistic,1.86,t-statistic,t5C.XSMOM_EQ.t_alpha,
+Table 5,C: factors on TSMOM,243,XSMOM EQ on TSMOM ALL: R-squared,15.0,%,t5C.XSMOM_EQ.r2,
+Table 5,C: factors on TSMOM,243,XSMOM FI on TSMOM ALL: loading,0.37,coefficient,t5C.XSMOM_FI.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM FI on TSMOM ALL: t-statistic,6.83,t-statistic,t5C.XSMOM_FI.t,
+Table 5,C: factors on TSMOM,243,XSMOM FI on TSMOM ALL: intercept,-0.14,% per month,t5C.XSMOM_FI.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM FI on TSMOM ALL: intercept t-statistic,-0.87,t-statistic,t5C.XSMOM_FI.t_alpha,
+Table 5,C: factors on TSMOM,243,XSMOM FI on TSMOM ALL: R-squared,14.0,%,t5C.XSMOM_FI.r2,
+Table 5,C: factors on TSMOM,243,XSMOM FX on TSMOM ALL: loading,0.75,coefficient,t5C.XSMOM_FX.b,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM FX on TSMOM ALL: t-statistic,19.52,t-statistic,t5C.XSMOM_FX.t,
+Table 5,C: factors on TSMOM,243,XSMOM FX on TSMOM ALL: intercept,-0.19,% per month,t5C.XSMOM_FX.alpha,"Paper: XSMOM of Asness, Moskowitz and Pedersen on the paper's 58 instruments; ours: rank-weighted XSMOM on our 54 instruments, one dollar long and one dollar short, so the scale of the XSMOM return, and with it loadings and intercepts, differs; t-statistics and R-squared do not depend on that scale"
+Table 5,C: factors on TSMOM,243,XSMOM FX on TSMOM ALL: intercept t-statistic,-1.71,t-statistic,t5C.XSMOM_FX.t_alpha,
+Table 5,C: factors on TSMOM,243,XSMOM FX on TSMOM ALL: R-squared,56.0,%,t5C.XSMOM_FX.r2,
+Table 5,C: factors on TSMOM,243,UMD on TSMOM ALL: loading,0.49,coefficient,t5C.UMD.b,
+Table 5,C: factors on TSMOM,243,UMD on TSMOM ALL: t-statistic,6.56,t-statistic,t5C.UMD.t,
+Table 5,C: factors on TSMOM,243,UMD on TSMOM ALL: intercept,-0.28,% per month,t5C.UMD.alpha,
+Table 5,C: factors on TSMOM,243,UMD on TSMOM ALL: intercept t-statistic,-0.93,t-statistic,t5C.UMD.t_alpha,
+Table 5,C: factors on TSMOM,243,UMD on TSMOM ALL: R-squared,13.0,%,t5C.UMD.r2,
+Table 5,C: factors on TSMOM,243,HML on TSMOM ALL: loading,-0.07,coefficient,t5C.HML.b,
+Table 5,C: factors on TSMOM,243,HML on TSMOM ALL: t-statistic,-1.46,t-statistic,t5C.HML.t,
+Table 5,C: factors on TSMOM,243,HML on TSMOM ALL: intercept,0.43,% per month,t5C.HML.alpha,
+Table 5,C: factors on TSMOM,243,HML on TSMOM ALL: intercept t-statistic,2.08,t-statistic,t5C.HML.t_alpha,
+Table 5,C: factors on TSMOM,243,HML on TSMOM ALL: R-squared,1.0,%,t5C.HML.r2,
+Table 5,C: factors on TSMOM,243,SMB on TSMOM ALL: loading,-0.01,coefficient,t5C.SMB.b,
+Table 5,C: factors on TSMOM,243,SMB on TSMOM ALL: t-statistic,-0.26,t-statistic,t5C.SMB.t,
+Table 5,C: factors on TSMOM,243,SMB on TSMOM ALL: intercept,0.1,% per month,t5C.SMB.alpha,
+Table 5,C: factors on TSMOM,243,SMB on TSMOM ALL: intercept t-statistic,0.49,t-statistic,t5C.SMB.t_alpha,
+Table 5,C: factors on TSMOM,243,SMB on TSMOM ALL: R-squared,0.0,%,t5C.SMB.r2,
+Table 5,C: factors on TSMOM,243,DJCS Managed Futures on TSMOM ALL: loading,0.55,coefficient,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Managed Futures on TSMOM ALL: t-statistic,9.6,t-statistic,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Managed Futures on TSMOM ALL: intercept,-0.3,% per month,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Managed Futures on TSMOM ALL: intercept t-statistic,-1.37,t-statistic,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Managed Futures on TSMOM ALL: R-squared,33.0,%,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Global Macro on TSMOM ALL: loading,0.32,coefficient,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Global Macro on TSMOM ALL: t-statistic,5.64,t-statistic,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Global Macro on TSMOM ALL: intercept,0.52,% per month,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Global Macro on TSMOM ALL: intercept t-statistic,2.38,t-statistic,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 5,C: factors on TSMOM,243,DJCS Global Macro on TSMOM ALL: R-squared,14.0,%,,Not replicated: the Dow Jones/Credit Suisse hedge fund indexes are not available to us
+Table 6,raw returns (the published specification as we read it),248,row 1 (full_tsmom): coefficient on past 12-month futures return,0.019,coefficient,t6.raw.1.b_full_tsmom,"Pooled regression of the monthly futures return on the listed predictors, standard errors clustered by month, on the 29 contracts with CFTC positions (the same 29 as the paper's Table 1)"
+Table 6,raw returns (the published specification as we read it),248,row 1 (full_tsmom): t-statistic on past 12-month futures return,3.57,t-statistic,t6.raw.1.t_full_tsmom,
+Table 6,raw returns (the published specification as we read it),248,row 1 (full_tsmom): R-squared,0.6,%,t6.raw.1.r2,
+Table 6,raw returns (the published specification as we read it),248,row 2 (spot_mom): coefficient on past 12-month spot price change,0.014,coefficient,t6.raw.2.b_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 2 (spot_mom): t-statistic on past 12-month spot price change,2.29,t-statistic,t6.raw.2.t_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 2 (spot_mom): R-squared,0.3,%,t6.raw.2.r2,
+Table 6,raw returns (the published specification as we read it),248,row 3 (roll_mom): coefficient on past 12-month roll return,0.024,coefficient,t6.raw.3.b_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 3 (roll_mom): t-statistic on past 12-month roll return,3.22,t-statistic,t6.raw.3.t_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 3 (roll_mom): R-squared,0.3,%,t6.raw.3.r2,
+Table 6,raw returns (the published specification as we read it),248,row 4 (chg_net_spec): coefficient on 12-month change in net speculator position,0.007,coefficient,t6.raw.4.b_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 4 (chg_net_spec): t-statistic on 12-month change in net speculator position,2.67,t-statistic,t6.raw.4.t_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 4 (chg_net_spec): R-squared,0.2,%,t6.raw.4.r2,
+Table 6,raw returns (the published specification as we read it),248,row 5 (net_spec): coefficient on net speculator position,0.007,coefficient,t6.raw.5.b_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 5 (net_spec): t-statistic on net speculator position,2.33,t-statistic,t6.raw.5.t_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 5 (net_spec): R-squared,0.2,%,t6.raw.5.r2,
+Table 6,raw returns (the published specification as we read it),248,row 6 (full_tsmom + chg_net_spec): coefficient on past 12-month futures return,0.017,coefficient,t6.raw.6.b_full_tsmom,
+Table 6,raw returns (the published specification as we read it),248,row 6 (full_tsmom + chg_net_spec): t-statistic on past 12-month futures return,3.13,t-statistic,t6.raw.6.t_full_tsmom,
+Table 6,raw returns (the published specification as we read it),248,row 6 (full_tsmom + chg_net_spec): coefficient on 12-month change in net speculator position,0.004,coefficient,t6.raw.6.b_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 6 (full_tsmom + chg_net_spec): t-statistic on 12-month change in net speculator position,1.65,t-statistic,t6.raw.6.t_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 6 (full_tsmom + chg_net_spec): R-squared,0.7,%,t6.raw.6.r2,
+Table 6,raw returns (the published specification as we read it),248,row 7 (full_tsmom + net_spec): coefficient on past 12-month futures return,0.018,coefficient,t6.raw.7.b_full_tsmom,
+Table 6,raw returns (the published specification as we read it),248,row 7 (full_tsmom + net_spec): t-statistic on past 12-month futures return,3.31,t-statistic,t6.raw.7.t_full_tsmom,
+Table 6,raw returns (the published specification as we read it),248,row 7 (full_tsmom + net_spec): coefficient on net speculator position,0.002,coefficient,t6.raw.7.b_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 7 (full_tsmom + net_spec): t-statistic on net speculator position,0.76,t-statistic,t6.raw.7.t_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 7 (full_tsmom + net_spec): R-squared,0.6,%,t6.raw.7.r2,
+Table 6,raw returns (the published specification as we read it),248,row 8 (spot_mom + roll_mom): coefficient on past 12-month spot price change,0.017,coefficient,t6.raw.8.b_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 8 (spot_mom + roll_mom): t-statistic on past 12-month spot price change,2.74,t-statistic,t6.raw.8.t_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 8 (spot_mom + roll_mom): coefficient on past 12-month roll return,0.03,coefficient,t6.raw.8.b_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 8 (spot_mom + roll_mom): t-statistic on past 12-month roll return,3.9,t-statistic,t6.raw.8.t_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 8 (spot_mom + roll_mom): R-squared,0.6,%,t6.raw.8.r2,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): coefficient on past 12-month spot price change,0.014,coefficient,t6.raw.9.b_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): t-statistic on past 12-month spot price change,2.12,t-statistic,t6.raw.9.t_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): coefficient on past 12-month roll return,0.03,coefficient,t6.raw.9.b_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): t-statistic on past 12-month roll return,3.94,t-statistic,t6.raw.9.t_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): coefficient on 12-month change in net speculator position,0.005,coefficient,t6.raw.9.b_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): t-statistic on 12-month change in net speculator position,1.89,t-statistic,t6.raw.9.t_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 9 (spot_mom + roll_mom + chg_net_spec): R-squared,0.8,%,t6.raw.9.r2,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on past 12-month spot price change,0.014,coefficient,t6.raw.10.b_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on past 12-month spot price change,2.17,t-statistic,t6.raw.10.t_spot_mom,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on past 12-month roll return,0.03,coefficient,t6.raw.10.b_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on past 12-month roll return,3.94,t-statistic,t6.raw.10.t_roll_mom,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on 12-month change in net speculator position,0.005,coefficient,t6.raw.10.b_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on 12-month change in net speculator position,1.78,t-statistic,t6.raw.10.t_chg_net_spec,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on spot change x change in position,0.023,coefficient,t6.raw.10.b_spot_x_chg,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on spot change x change in position,1.38,t-statistic,t6.raw.10.t_spot_x_chg,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on roll return x change in position,0.015,coefficient,t6.raw.10.b_roll_x_chg,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on roll return x change in position,0.49,t-statistic,t6.raw.10.t_roll_x_chg,
+Table 6,raw returns (the published specification as we read it),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): R-squared,0.8,%,t6.raw.10.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 1 (full_tsmom): coefficient on past 12-month futures return,0.019,coefficient,t6.scaled.1.b_full_tsmom,"Returns on both sides divided by ex ante volatility: instruments are weighted differently from the published regression, and position coefficients and intercepts are in volatility units"
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 1 (full_tsmom): t-statistic on past 12-month futures return,3.57,t-statistic,t6.scaled.1.t_full_tsmom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 1 (full_tsmom): R-squared,0.6,%,t6.scaled.1.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 2 (spot_mom): coefficient on past 12-month spot price change,0.014,coefficient,t6.scaled.2.b_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 2 (spot_mom): t-statistic on past 12-month spot price change,2.29,t-statistic,t6.scaled.2.t_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 2 (spot_mom): R-squared,0.3,%,t6.scaled.2.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 3 (roll_mom): coefficient on past 12-month roll return,0.024,coefficient,t6.scaled.3.b_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 3 (roll_mom): t-statistic on past 12-month roll return,3.22,t-statistic,t6.scaled.3.t_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 3 (roll_mom): R-squared,0.3,%,t6.scaled.3.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 4 (chg_net_spec): coefficient on 12-month change in net speculator position,0.007,coefficient,t6.scaled.4.b_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 4 (chg_net_spec): t-statistic on 12-month change in net speculator position,2.67,t-statistic,t6.scaled.4.t_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 4 (chg_net_spec): R-squared,0.2,%,t6.scaled.4.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 5 (net_spec): coefficient on net speculator position,0.007,coefficient,t6.scaled.5.b_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 5 (net_spec): t-statistic on net speculator position,2.33,t-statistic,t6.scaled.5.t_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 5 (net_spec): R-squared,0.2,%,t6.scaled.5.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 6 (full_tsmom + chg_net_spec): coefficient on past 12-month futures return,0.017,coefficient,t6.scaled.6.b_full_tsmom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 6 (full_tsmom + chg_net_spec): t-statistic on past 12-month futures return,3.13,t-statistic,t6.scaled.6.t_full_tsmom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 6 (full_tsmom + chg_net_spec): coefficient on 12-month change in net speculator position,0.004,coefficient,t6.scaled.6.b_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 6 (full_tsmom + chg_net_spec): t-statistic on 12-month change in net speculator position,1.65,t-statistic,t6.scaled.6.t_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 6 (full_tsmom + chg_net_spec): R-squared,0.7,%,t6.scaled.6.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 7 (full_tsmom + net_spec): coefficient on past 12-month futures return,0.018,coefficient,t6.scaled.7.b_full_tsmom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 7 (full_tsmom + net_spec): t-statistic on past 12-month futures return,3.31,t-statistic,t6.scaled.7.t_full_tsmom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 7 (full_tsmom + net_spec): coefficient on net speculator position,0.002,coefficient,t6.scaled.7.b_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 7 (full_tsmom + net_spec): t-statistic on net speculator position,0.76,t-statistic,t6.scaled.7.t_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 7 (full_tsmom + net_spec): R-squared,0.6,%,t6.scaled.7.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 8 (spot_mom + roll_mom): coefficient on past 12-month spot price change,0.017,coefficient,t6.scaled.8.b_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 8 (spot_mom + roll_mom): t-statistic on past 12-month spot price change,2.74,t-statistic,t6.scaled.8.t_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 8 (spot_mom + roll_mom): coefficient on past 12-month roll return,0.03,coefficient,t6.scaled.8.b_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 8 (spot_mom + roll_mom): t-statistic on past 12-month roll return,3.9,t-statistic,t6.scaled.8.t_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 8 (spot_mom + roll_mom): R-squared,0.6,%,t6.scaled.8.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): coefficient on past 12-month spot price change,0.014,coefficient,t6.scaled.9.b_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): t-statistic on past 12-month spot price change,2.12,t-statistic,t6.scaled.9.t_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): coefficient on past 12-month roll return,0.03,coefficient,t6.scaled.9.b_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): t-statistic on past 12-month roll return,3.94,t-statistic,t6.scaled.9.t_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): coefficient on 12-month change in net speculator position,0.005,coefficient,t6.scaled.9.b_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): t-statistic on 12-month change in net speculator position,1.89,t-statistic,t6.scaled.9.t_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 9 (spot_mom + roll_mom + chg_net_spec): R-squared,0.8,%,t6.scaled.9.r2,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on past 12-month spot price change,0.014,coefficient,t6.scaled.10.b_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on past 12-month spot price change,2.17,t-statistic,t6.scaled.10.t_spot_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on past 12-month roll return,0.03,coefficient,t6.scaled.10.b_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on past 12-month roll return,3.94,t-statistic,t6.scaled.10.t_roll_mom,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on 12-month change in net speculator position,0.005,coefficient,t6.scaled.10.b_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on 12-month change in net speculator position,1.78,t-statistic,t6.scaled.10.t_chg_net_spec,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on spot change x change in position,0.023,coefficient,t6.scaled.10.b_spot_x_chg,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on spot change x change in position,1.38,t-statistic,t6.scaled.10.t_spot_x_chg,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): coefficient on roll return x change in position,0.015,coefficient,t6.scaled.10.b_roll_x_chg,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): t-statistic on roll return x change in position,0.49,t-statistic,t6.scaled.10.t_roll_x_chg,
+Table 6,returns scaled by ex ante volatility (ours; NOT the published specification),248,row 10 (spot_mom + roll_mom + chg_net_spec + spot_x_chg + roll_x_chg): R-squared,0.8,%,t6.scaled.10.r2,

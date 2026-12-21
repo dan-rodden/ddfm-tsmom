@@ -1,0 +1,56 @@
+Instrument,Description,PaperName,AssetClass,Exchange,Currency,Pointsize,PaperStart,DurationTarget,Status
+ALUMINIUM_LME,LME Aluminium (kept only if Datastream has individual LME contracts),ALUMINUM,commodity,LME,USD,25,1979-01,,if_available
+BRENT,ICE Brent crude,BRENTOIL,commodity,ICE,USD,1000,1989-04,,core
+LIVECOW,CME live cattle,CATTLE,commodity,CME,USD,400,1965-01,,core
+COCOA,ICE US cocoa,COCOA,commodity,ICE,USD,10,1965-01,,core
+COFFEE,ICE US coffee C,COFFEE,commodity,ICE,USD,375,1974-03,,core
+COPPER,COMEX high grade copper (paper: LME),COPPER,commodity,COMEX,USD,25000,1977-01,,core
+CORN,CBOT corn,CORN,commodity,CBOT,USD,50,1965-01,,core
+COTTON,ICE US cotton no.2,COTTON,commodity,ICE,USD,500,1967-08,,core
+CRUDE_W,NYMEX WTI light sweet crude,CRUDE,commodity,NYMEX,USD,1000,1983-03,,core
+GASOIL,ICE gasoil (spliced with low sulphur gasoil 2015),GASOIL,commodity,ICE,USD,100,1984-10,,core
+GOLD,COMEX gold,GOLD,commodity,COMEX,USD,100,1969-12,,core
+HEATOIL,NYMEX NY harbor heating oil (spliced with ULSD 2013),HEATOIL,commodity,NYMEX,USD,42000,1978-12,,core
+LEANHOG,CME lean hogs (spliced with live hogs),HOGS,commodity,CME,USD,400,1966-02,,core
+GAS_US,NYMEX Henry Hub natural gas,NATGAS,commodity,NYMEX,USD,10000,1990-04,,core
+NICKEL_LME,LME nickel (kept only if Datastream has individual LME contracts),NICKEL,commodity,LME,USD,6,1993-01,,if_available
+PLAT,NYMEX platinum (paper: TOCOM),PLATINUM,commodity,NYMEX,USD,50,1992-01,,core
+SILVER,COMEX silver,SILVER,commodity,COMEX,USD,5000,1965-01,,core
+SOYBEAN,CBOT soybeans,SOYBEANS,commodity,CBOT,USD,50,1965-01,,core
+SOYMEAL,CBOT soybean meal,SOYMEAL,commodity,CBOT,USD,100,1983-09,,core
+SOYOIL,CBOT soybean oil,SOYOIL,commodity,CBOT,USD,600,1990-10,,core
+SUGAR11,ICE US sugar no.11,SUGAR,commodity,ICE,USD,1120,1965-01,,core
+GASOILINE,NYMEX RBOB gasoline (spliced with unleaded HU),UNLEADED,commodity,NYMEX,USD,42000,1984-12,,core
+WHEAT,CBOT soft red winter wheat,WHEAT,commodity,CBOT,USD,50,1965-01,,core
+ZINC_LME,LME zinc (kept only if Datastream has individual LME contracts),ZINC,commodity,LME,USD,25,1991-01,,if_available
+SPI200,ASX SPI 200 (spliced with All Ordinaries SPI),ASX SPI 200 (AUS),equity,ASX,AUD,25,1977-01,,core
+CAC,Euronext CAC 40,CAC 40 10 (FR),equity,EURONEXT,EUR,10,1975-01,,core
+DAX,Eurex DAX,DAX (GER),equity,EUREX,EUR,25,1975-01,,core
+MIB,Borsa Italiana FTSE MIB (spliced MIB30 -> S&P/MIB -> FTSE MIB),FTSE/MIB (IT),equity,IDEM,EUR,5,1978-06,,core
+TOPIX,OSE TOPIX (spliced TSE -> OSE),TOPIX (JP),equity,OSE,JPY,10000,1976-07,,core
+AEX,Euronext AEX,AEX (NL),equity,EURONEXT,EUR,200,1975-01,,core
+IBEX,MEFF IBEX 35,IBEX 35 (ESP),equity,MEFF,EUR,10,1980-01,,core
+FTSE100,ICE Europe FTSE 100,FTSE 100 (UK),equity,ICE_EU,GBP,10,1975-01,,core
+SP500,CME S&P 500 (big contract),S&P 500 (US),equity,CME,USD,250,1965-01,,core
+AUS3,ASX 3-year treasury bond,3-year AUS,bond,ASX,AUD,100000,1992-01,2,core
+AUS10,ASX 10-year treasury bond,10-year AUS,bond,ASX,AUD,100000,1985-12,7,core
+SHATZ,Eurex Euro-Schatz 2y,2-year EURO,bond,EUREX,EUR,1000,1997-03,2,core
+BOBL,Eurex Euro-Bobl 5y,5-year EURO,bond,EUREX,EUR,1000,1993-01,4,core
+BUND,Eurex Euro-Bund 10y,10-year EURO,bond,EUREX,EUR,1000,1979-12,7,core
+BUXL,Eurex Euro-Buxl 30y,30-year EURO,bond,EUREX,EUR,1000,1998-12,20,core
+CAD10,MX 10-year Canada bond (CGB),10-year CAN,bond,MX,CAD,1000,1984-12,7,core
+JGB,OSE 10-year JGB (spliced TSE -> OSE),10-year JP,bond,OSE,JPY,1000000,1981-12,7,core
+GILT,ICE Europe long gilt,10-year UK,bond,ICE_EU,GBP,1000,1979-12,7,core
+US2,CBOT 2-year T-note,2-year US,bond,CBOT,USD,2000,1996-04,2,core
+US5,CBOT 5-year T-note,5-year US,bond,CBOT,USD,1000,1990-01,4,core
+US10,CBOT 10-year T-note,10-year US,bond,CBOT,USD,1000,1979-12,7,core
+US30,CBOT US T-bond,30-year US,bond,CBOT,USD,1000,1990-01,20,core
+AUD,CME Australian dollar,AUD/USD,currency,CME,USD,100000,1972-03,,core
+EUR,CME euro FX (no Deutsche mark splice; starts 1999),EUR/USD,currency,CME,USD,125000,1971-09,,core
+CAD,CME Canadian dollar,CAD/USD,currency,CME,USD,100000,1972-03,,core
+JPY,CME Japanese yen,JPY/USD,currency,CME,USD,12500000,1971-09,,core
+NOK,CME Norwegian krone (excluded: unreliable history; raw data kept),NOK/USD,currency,CME,USD,2000000,1978-02,,excluded
+NZD,CME New Zealand dollar (WRDS series ends 2015-07; in-sample only),NZD/USD,currency,CME,USD,100000,1978-02,,to_decide
+SEK,CME Swedish krona (kept: settlements pass the data checks; no volume reported before 2019),SEK/USD,currency,CME,USD,2000000,1978-02,,core
+CHF,CME Swiss franc,CHF/USD,currency,CME,USD,125000,1971-09,,core
+GBP,CME British pound,GBP/USD,currency,CME,USD,62500,1971-09,,core

@@ -1,0 +1,64 @@
+Instrument,Segment,ContrCode,SwitchMonth,LastMonth,SearchKeyword,Note
+ALUMINIUM_LME,1,1441,,,aluminium|aluminum,LME monthly prompts 1993-2037 (3126 is the other candidate; confirm exchange with 00b)
+BRENT,1,2640,,199806,brent,"IPE Brent, old vendor code; used up to the Jun 1998 contract (prices end 1998-05-14). After that the code holds only two contracts (Jan 2003 and Oct 2003 delivery), each the only price for a year, so they are not used"
+BRENT,2,1575,200311,,brent,"ICE Brent 2003-2039; same contract under a new vendor code (identical settlements where both exist); the series resumes with its first contract, Nov 2003 delivery (prices from 2003-09-08)"
+LIVECOW,1,2675,,,live cattle,CME composite 1978-
+COCOA,1,1980,,,cocoa,ICE US vs London ambiguous: 1980 or 1471; confirm currency USD with 00b
+COFFEE,1,2038,,,coffee,ICE US coffee C 1976-
+COPPER,1,2026,,,copper,COMEX HG; prices start 1988-07-29 in WRDS (not 1985 as the contract list suggests)
+CORN,1,3247,,,corn,CBOT 1973- (composite)
+COTTON,1,1992,,,cotton,ICE US cotton no.2 1976-
+CRUDE_W,1,1986,,,crude,NYMEX WTI; code from HW2 (CONTRCODE = 1986)
+GASOIL,1,1582,,,gas oil|gasoil,IPE gasoil dead series 1979-2007
+GASOIL,2,1576,200505,,gas oil|gasoil,ICE gasoil; used from the first delivery month after the old feed ends on 2005-04-07 (IPE floor closed); same code carried through the 2015 low-sulphur spec change
+GOLD,1,2020,,,gold,COMEX GC (exchtickersymb GC) 1976-; confirmed by resolve
+HEATOIL,1,2029,,,heating oil,NYMEX NY harbor heating oil 1978-2029; same code carried through the 2013 ULSD rename
+LEANHOG,1,2676,,,lean hog|live hog,CME composite starts 1973 so it already spans live hogs -> lean hogs
+GAS_US,1,2060,,,natural gas,NYMEX Henry Hub 1990-2038
+NICKEL_LME,1,1614,,,nickel,LME 1993-2032
+PLAT,1,2074,,,platinum,NYMEX 1973- (2976 1984- may be TOCOM; confirm currency USD with 00b)
+SILVER,1,2108,,,silver,COMEX 5000 oz 1972-
+SOYBEAN,1,3376,,,soybean|soya,CBOT soybean composite 1969-
+SOYMEAL,1,3256,,,soybean meal|soya meal|soymeal,CBOT 1973-
+SOYOIL,1,3269,,,soybean oil|soya oil|soyoil,CBOT soyabean oil composite 1974-
+SUGAR11,1,2104,,,sugar,ICE US sugar no.11 1971-
+GASOILINE,1,2032,,,unleaded,NYMEX unleaded HU 1984-2006
+GASOILINE,2,2091,200702,,rbob,"NYMEX RBOB; replaces unleaded (HU), whose last delivery month is 2007-01"
+WHEAT,1,3272,,,wheat,CBOT wheat composite 1974- (3623 is KC hard red winter)
+ZINC_LME,1,1753,,,zinc,LME 1993-2032
+SPI200,1,4,,,spi 200|share price index|all ordinaries,SFE/ASX SPI 200 (AP); prices start 2000-05-02; no All Ords SPI series found
+CAC,1,647,,,cac,Euronext CAC 40 1997-
+DAX,1,775,,,dax,Eurex DAX 1990-
+MIB,1,1926,,,s&p/mib|s&p mib|ftse mib,S&P/MIB -> FTSE MIB under one code (FIB) from 2004-03; MIB30 1994-2004 is not in WRDS
+TOPIX,1,1405,,,topix,TSE/OSE TOPIX 1988- under one code
+AEX,1,630,,,aex,Euronext AEX 1988-
+IBEX,1,1790,,,ibex,MEFF IBEX 35 Plus 1992-
+FTSE100,1,1691,,,ftse 100,LIFFE/ICE Europe FTSE 100 1984-
+SP500,1,3251,,,s&p 500,CME big contract (SP) 1982-07 .. 2021-09-17 (delisted); e-mini continues as seg 2
+SP500,2,1381,200103,,s&p 500,"CME e-mini S&P 500 (ES) 1997-09-; used from the first delivery month after 2000, the first full year its dollar volume (contracts / 5) exceeded the big contract's"
+AUS3,1,108,,,3 year|3yr,SFE/ASX 3-year (YT); prices start 1988-05
+AUS10,1,42,,,10 year|10yr,SFE/ASX 10-year treasury bond 1984-
+SHATZ,1,779,,,schatz,Eurex 1998-
+BOBL,1,704,,,bobl,Eurex 1998-
+BUND,1,834,,,bund|german government bond,Eurex 1998- (paper 1979 via backfill; LIFFE Bund pre-1998 not found)
+BUXL,1,723,,,buxl,Eurex 2005- (paper Dec-98; relaunch gap documented)
+CAD10,1,301,,,canad,MX 10-year government of Canada bond 1989-
+JGB,1,1568,,,jgb|japanese government bond,TSE 10-year JGB 1987-2015
+JGB,2,2359,201406,,jgb|japanese government bond,OSE 10-year JGB; used from the first delivery month after JGB futures moved from the TSE to the OSE (March 2014)
+GILT,1,1559,,,gilt,LIFFE/ICE Europe long gilt 1982-
+US2,1,3377,,,2 year us treasury|2 year t-note,CBOT 2-year composite 1990-2027 (148 contracts = quarterly over 37 yrs); 414/463 are the pit/electronic halves
+US5,1,334,,,5 year us treasury|5 year t-note,CBOT 5-year pit 1988-2016 (no composite found)
+US5,2,452,201509,,5 year us treasury,CBOT 5-year electronic 1998-2025; same contract as the pit code (identical settlements); used once the pit feed ends on 2015-07-10
+US10,1,417,,,10 year us treasury,CBOT 10-year note pit 1982-2016
+US10,2,458,201509,,10 year us treasury,CBOT 10-year note electronic 1998-; same contract as the pit code (identical settlements); used once the pit feed ends on 2015-07-10
+US30,1,3271,,,us treasury bond|t-bond,CBOT T-bond composite 1976-2027; 420/448 are the pit/electronic halves
+AUD,1,1321,,,australian dollar,"CME pit AUD (AD), prices 1987-01 .. 2015-07-10 (WRDS stops pit feeds mid-2015)"
+AUD,2,130,201509,,australian dollar,USD/AUD series (dsmnem BAU); thin before 2015; used once the CME pit feed ends on 2015-07-10
+EUR,1,2683,,,euro fx|euro comp,CME euro FX composite 1998-
+CAD,1,2776,,,canadian dollar,CME composite 1973-
+JPY,1,2846,,,japanese yen,CME composite 1973-
+NOK,1,1367,,,norwegian krone,"CME NOK (CFC feed), prices 1995-10-; thin"
+NZD,1,1366,,,new zealand dollar,CME pit NZD (NE) 1997-05 .. 2015-07-06; nothing after; in-sample 1997-2009 only
+SEK,1,1377,,,swedish krona,"CME SEK (CFC feed), prices 2002-05-; thin"
+CHF,1,2807,,,swiss franc,CME composite 1973-
+GBP,1,2759,,,british pound|sterling,CME sterling composite 1975-

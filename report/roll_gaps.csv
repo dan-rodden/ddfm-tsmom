@@ -1,0 +1,75 @@
+Instrument,sample,last_price_counted,next_price_counted,first_return_after,business_days_not_covered,move_not_captured,move_measured_on,cause
+LEANHOG,1985-2009,1986-07-14,1986-08-08,1986-08-11,19,0.0347,incoming contract,the 1986-08 contract in between has no prices
+JGB,1985-2009,1988-03-07,1988-03-09,1988-03-10,2,-0.0042,incoming contract,the outgoing contract's prices end before the scheduled roll day (7 days before its WRDS last trading day)
+AEX,1985-2009,1989-10-04,1989-10-05,1989-10-06,1,-0.0069,other contracts,the incoming contract's first price comes after the outgoing contract's last
+GAS_US,1985-2009,1990-05-21,1990-05-22,1990-05-23,1,-0.0043,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+GAS_US,1985-2009,1990-06-20,1990-06-21,1990-06-22,1,-0.0199,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+GAS_US,1985-2009,1990-09-19,1990-09-21,1990-09-24,2,0.0274,incoming contract,the outgoing contract's prices end before the scheduled roll day (7 days before its WRDS last trading day)
+IBEX,1985-2009,1992-04-15,1992-04-20,1992-04-22,3,,no contract has both days,the incoming contract's first price comes after the outgoing contract's last
+ALUMINIUM_LME,1985-2009,1993-07-30,1993-12-08,1993-12-09,93,-0.1186,incoming contract,"the 1993-11, 1993-12 contracts in between have no prices"
+NICKEL_LME,1985-2009,1993-07-30,1993-12-08,1993-12-09,93,0.0016,incoming contract,"the 1993-11, 1993-12 contracts in between have no prices"
+ZINC_LME,1985-2009,1993-07-30,1993-12-08,1993-12-09,93,0.0382,incoming contract,"the 1993-11, 1993-12 contracts in between have no prices"
+ALUMINIUM_LME,1985-2009,1994-05-16,1994-06-10,1994-06-13,19,0.0308,incoming contract,the outgoing contract's prices end before the scheduled roll day (30 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1995-04-12,1995-04-13,1995-04-18,1,-0.0174,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1995-04-12,1995-04-13,1995-04-18,1,0.0012,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1995-04-12,1995-04-13,1995-04-18,1,-0.0115,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1998-04-09,1998-04-14,1998-04-15,3,0.0091,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1998-04-09,1998-04-14,1998-04-15,3,0.0197,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1998-04-09,1998-04-14,1998-04-15,3,-0.0128,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+BRENT,1985-2009,1998-05-14,2003-09-08,2003-09-09,1387,,no contract has both days,the incoming contract's first price comes after the outgoing contract's last
+CAC,1985-2009,1998-12-21,1999-01-08,1999-01-11,14,0.1173,other contracts,the incoming contract's first price comes after the outgoing contract's last
+ALUMINIUM_LME,1985-2009,1999-03-11,1999-03-12,1999-03-15,1,-0.0055,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-03-11,1999-03-12,1999-03-15,1,0.0058,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-03-11,1999-03-12,1999-03-15,1,0.0063,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-04-15,1999-04-16,1999-04-19,1,0.0015,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-04-15,1999-04-16,1999-04-19,1,0.0241,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-04-15,1999-04-16,1999-04-19,1,0.0141,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-05-13,1999-05-14,1999-05-17,1,-0.0042,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-05-13,1999-05-14,1999-05-17,1,0.0013,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-05-13,1999-05-14,1999-05-17,1,0.0023,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+JGB,1985-2009,1999-06-09,1999-06-14,1999-06-15,3,,no contract has both days,the incoming contract's first price comes after the outgoing contract's last
+ALUMINIUM_LME,1985-2009,1999-06-10,1999-06-11,1999-06-14,1,0.0025,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-06-10,1999-06-11,1999-06-14,1,0.0048,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-06-10,1999-06-11,1999-06-14,1,-0.0113,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-07-15,1999-07-16,1999-07-19,1,0.0000,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-07-15,1999-07-16,1999-07-19,1,0.0085,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-07-15,1999-07-16,1999-07-19,1,-0.0027,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-08-12,1999-08-13,1999-08-16,1,-0.0045,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-08-12,1999-08-13,1999-08-16,1,-0.0071,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-08-12,1999-08-13,1999-08-16,1,-0.0113,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-09-09,1999-09-13,1999-09-14,2,-0.0025,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-09-09,1999-09-10,1999-09-13,1,-0.0188,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-09-09,1999-09-10,1999-09-13,1,-0.0057,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-10-14,1999-10-15,1999-10-18,1,0.0022,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-10-14,1999-10-15,1999-10-18,1,0.0087,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-10-14,1999-10-15,1999-10-18,1,0.0046,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-11-11,1999-11-12,1999-11-15,1,-0.0089,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-11-11,1999-11-12,1999-11-15,1,-0.0298,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-11-11,1999-11-12,1999-11-15,1,-0.0145,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,1999-12-09,1999-12-10,1999-12-13,1,-0.0024,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,1999-12-09,1999-12-10,1999-12-13,1,-0.0087,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,1999-12-09,1999-12-10,1999-12-13,1,-0.0082,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2000-02-10,2000-02-11,2000-02-14,1,0.0188,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2000-02-10,2000-02-11,2000-02-14,1,0.0057,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2000-03-09,2000-03-10,2000-03-13,1,0.0030,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2000-03-09,2000-03-10,2000-03-13,1,-0.0110,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2000-08-10,2000-08-11,2000-08-14,1,0.0205,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2000-08-10,2000-08-11,2000-08-14,1,0.0065,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2000-09-14,2000-09-15,2000-09-18,1,-0.0017,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2000-09-14,2000-09-15,2000-09-18,1,-0.0155,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2000-11-09,2000-11-10,2000-11-13,1,-0.0077,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2000-11-09,2000-11-10,2000-11-13,1,-0.0125,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2001-01-11,2001-01-12,2001-01-15,1,0.0266,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2001-01-11,2001-01-12,2001-01-15,1,0.0135,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+CAD,1985-2009,2001-09-11,2001-09-13,2001-09-14,2,-0.0011,incoming contract,the outgoing contract has no price on the day of the roll
+JPY,1985-2009,2001-09-11,2001-09-13,2001-09-14,2,0.0131,incoming contract,the outgoing contract has no price on the day of the roll
+SEK,1985-2009,2004-03-15,2004-04-15,2004-04-16,23,,no contract has both days,the incoming contract's first price comes after the outgoing contract's last
+ALUMINIUM_LME,1985-2009,2006-04-13,2006-04-18,2006-04-19,3,0.0467,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+NICKEL_LME,1985-2009,2006-04-13,2006-04-18,2006-04-19,3,0.0270,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ZINC_LME,1985-2009,2006-04-13,2006-04-18,2006-04-19,3,0.0379,incoming contract,the outgoing contract's prices end before the scheduled roll day (6 days before its WRDS last trading day)
+ALUMINIUM_LME,1985-2009,2007-12-13,2007-12-14,2007-12-17,1,-0.0004,incoming contract,the outgoing contract has no price on the day of the roll
+SOYMEAL,1985-2009,2008-09-19,2008-09-24,2008-09-25,3,0.0539,incoming contract,the outgoing contract has no price on the day of the roll
+SOYOIL,1985-2009,2008-09-19,2008-09-24,2008-09-25,3,0.0169,incoming contract,the outgoing contract has no price on the day of the roll
+SPI200,2010-2024,2009-12-31,2010-06-11,2010-06-15,116,-0.0804,incoming contract,the 2010-06 contract in between has no prices
+GILT,2010-2024,2013-05-24,2013-05-27,2013-05-28,1,0.0000,incoming contract,the outgoing contract has no price on the day of the roll
+SPI200,2010-2024,2016-12-30,2017-03-10,2017-03-13,50,0.0260,incoming contract,the outgoing contract's prices end before the scheduled roll day (76 days before its WRDS last trading day)

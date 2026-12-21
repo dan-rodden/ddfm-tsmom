@@ -1,0 +1,60 @@
+# Project-wide parameters.  Every script reads this file through tsmom.config.load_config();
+# nothing below is hard-coded anywhere else.  Dates are ISO strings.
+
+sample:
+  replication_start: "1985-01-01"   # paper's main sample (Section 2, Table 2)
+  replication_end:   "2009-12-31"
+  extension_start:   "2010-01-01"   # post-publication out-of-sample test
+  extension_end:     "2024-12-31"   # primary out-of-sample period: Jan 2010 - Dec 2024 (52-54 instruments every month)
+  download_start:    "1980-01-01"   # proposal: Jan-1985 positions need returns from mid-1983; Fig. 1 lags out to h=60 need ~1980
+
+wrds:
+  username: "YOUR_WRDS_USERNAME"    # optional. If left as YOUR_WRDS_USERNAME or empty, `make data` uses ~/.pgpass, or asks once
+  library: "trdstrm"                # the professor's HW uses trdstrm.wrds_fut_contract; tr_ds_fut is the same data
+  contract_info_table: "wrds_contract_info"
+  prices_table: "wrds_fut_contract"
+
+universe:
+  instrument_config: "configs/instrumentconfig.csv"
+  roll_config:       "configs/rollconfig.csv"
+  contrcodes:        "configs/contrcodes.csv"
+
+roll:
+  default_offset_days: 5            # roll N calendar days before last trading day (HW2/HW3 rule; proposal 3.4 baseline)
+                                    # physically delivered contracts override this in rollconfig.csv so the roll
+                                    # lands before first notice day (proposal Section 2); WRDS has no FND field
+  sensitivity_shift_days: 5         # proposal Section 6: rerun with every roll 5 trading days earlier and later
+  first_notice_buffer_days: 3       # where WRDS has a first notice day: roll no later than this many business days before it
+
+universe_rules:                     # proposal Section 2 "Filtering rules" / "Missing data"
+  min_monthly_returns: 12           # an instrument enters S_t once it has 12 monthly returns ...
+  min_daily_returns: 60             # ... and 60 daily returns for the volatility estimate
+  outlier_sigma_flag: 10            # flag |daily move| > 10 x prior-day daily vol for manual review; never auto-dropped
+  gap_log_days: 5                   # log gaps longer than 5 trading days; returns are never forward-filled
+
+volatility:                         # Section 2.4, eq. (1)
+  ewma_com_days: 60                 # centre of mass of the exponential weights
+  trading_days_per_year: 261
+  target_annual_vol: 0.40           # position = sign(r_{t-12,t}) * 0.40 / sigma_{t-1}
+
+signal:
+  lookback_months: 12
+  holding_months: 1
+  lookback_grid: [1, 3, 6, 9, 12, 24, 36, 48]   # Table 2 / Fig. 2 (k, h) grid
+  holding_grid:  [1, 3, 6, 9, 12, 24, 36, 48]
+
+benchmarks:                         # proposal Section 2 "Sources" rows 2-4 (plain file downloads)
+  aqr_tsmom_original_url: "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Time-Series-Momentum-Original-Paper-Data.xlsx"
+  aqr_tsmom_monthly_url: "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Time-Series-Momentum-Factors-Monthly.xlsx"
+  aqr_vme_url: "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Value-and-Momentum-Everywhere-Factors-Monthly.xlsx"
+  ff3_url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"       # SMB, HML, RF
+  umd_url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip"
+
+datastream_indices:                 # regressors from Datastream on WRDS (not traded, so the futures-only rule does not apply)
+  # Pulled in step 03 once the WRDS table is confirmed; mnemonics below are from memory and UNVERIFIED.
+  msci_world: "MSWRLD$"             # MSCI World, USD, total return -> excess over RF
+  sp500: "S&PCOMP"
+  gsci_excess: "GSCIEXR"            # S&P GSCI excess-return index (proposal appendix: excess-return version)
+  us_aggregate: "LHAGGBD"           # Bloomberg (ex-Barclays) US Aggregate (proposal appendix: US, not Global)
+
+random_seed: 4576

@@ -1,0 +1,56 @@
+Instrument,HoldRollCycle,RollOffsetDays,Note
+ALUMINIUM_LME,FGHJKMNQUVXZ,,LME monthly prompts; check how Datastream stores LME contracts before trusting the cycle
+BRENT,FGHJKMNQUVXZ,,cash settled; LTD precedes delivery month
+LIVECOW,GJMQVZ,30,physical delivery; first notice day is early in the delivery month
+COCOA,HKNUZ,30,physical delivery; FND ~10 business days before the delivery month
+COFFEE,HKNUZ,30,physical delivery; FND ~7 business days before the delivery month
+COPPER,HKNUZ,30,COMEX physical delivery; FND is the last business day before the delivery month
+CORN,HKNUZ,20,physical delivery; FND is the last business day before the delivery month
+COTTON,HKNVZ,25,physical delivery; FND 5 business days before the delivery month
+CRUDE_W,FGHJKMNQUVXZ,,LTD ~3 business days before the 25th of the month preceding delivery
+GASOIL,FGHJKMNQUVXZ,,LTD 2 business days before the 14th of the delivery month
+GOLD,GJMQVZ,30,physical delivery; FND is the last business day before the delivery month
+HEATOIL,FGHJKMNQUVXZ,,LTD last business day of the month preceding delivery
+LEANHOG,GJKMNQVZ,,cash settled
+GAS_US,FGHJKMNQUVXZ,,LTD 3 business days before the delivery month
+NICKEL_LME,FGHJKMNQUVXZ,,LME monthly prompts
+PLAT,FJNV,30,physical delivery; FND is the last business day before the delivery month
+SILVER,HKNUZ,30,physical delivery; FND is the last business day before the delivery month
+SOYBEAN,FHKNQUX,20,physical delivery; FND is the last business day before the delivery month
+SOYMEAL,FHKNQUVZ,20,physical delivery
+SOYOIL,FHKNQUVZ,20,physical delivery
+SUGAR11,HKNV,,LTD is the last business day of the month preceding delivery; FND comes after LTD
+GASOILINE,FGHJKMNQUVXZ,,LTD last business day of the month preceding delivery
+WHEAT,HKNUZ,20,physical delivery; FND is the last business day before the delivery month
+ZINC_LME,FGHJKMNQUVXZ,,LME monthly prompts
+SPI200,HMUZ,,cash settled
+CAC,FGHJKMNQUVXZ,,cash settled; monthly contracts; front month is the liquid one
+DAX,HMUZ,,cash settled
+MIB,HMUZ,,cash settled
+TOPIX,HMUZ,,cash settled
+AEX,FGHJKMNQUVXZ,,cash settled; monthly contracts
+IBEX,FGHJKMNQUVXZ,,cash settled; monthly contracts
+FTSE100,HMUZ,,cash settled
+SP500,HMUZ,,cash settled
+AUS3,HMUZ,,cash settled
+AUS10,HMUZ,,cash settled
+SHATZ,HMUZ,,physical delivery on the 10th; notice day is the LTD so no early FND issue
+BOBL,HMUZ,,as SHATZ
+BUND,HMUZ,,as SHATZ
+BUXL,HMUZ,,as SHATZ
+CAD10,HMUZ,30,physical delivery; FND 2 business days before the delivery month
+JGB,HMUZ,,physical delivery on the 20th; LTD 7 business days earlier
+GILT,HMUZ,30,physical delivery; FND 2 business days before the delivery month
+US2,HMUZ,30,physical delivery; FND is the last business day before the delivery month
+US5,HMUZ,30,as US2
+US10,HMUZ,30,as US2
+US30,HMUZ,30,as US2
+AUD,HMUZ,,physical delivery on the 3rd Wednesday; LTD 2 business days earlier
+EUR,HMUZ,,as AUD
+CAD,HMUZ,,as AUD
+JPY,HMUZ,,as AUD
+NOK,HMUZ,,as AUD; thin
+NZD,HMUZ,,as AUD
+SEK,HMUZ,,as AUD; thin
+CHF,HMUZ,,as AUD
+GBP,HMUZ,,as AUD

@@ -1,0 +1,23 @@
+# data and generated results are rebuilt by the pipeline, never committed
+data/raw/*
+data/interim/*
+data/processed/*
+results/**/*
+!data/**/.gitkeep
+!results/**/.gitkeep
+
+# credentials
+.env
+.pgpass
+s3_credentials.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/

@@ -1,0 +1,432 @@
+path,group,status,ignored_by_gitignore,checkpoint1_bytes,checkpoint1_git_blob_sha1
+.gitignore,repository root,unchanged,False,326,1ef5bd9ce9f7101cadc3d2f631195bdf0c8aa004
+Makefile,repository root,modified,False,1646,46f240926752814e0d40e3988c8ce0588e1dda35
+README.md,repository root,modified,False,3519,5ea2187bb214162f02f174f79ccb7a92adc91650
+configs/cftc_codes.csv,settings and reference data,unchanged,False,1869,818b349906661fcd98e92950aab29fa97367fcd1
+configs/chart_inventory.csv,settings and reference data,added,False,,
+configs/checkpoint1_baseline_archives.csv,settings and reference data,added,False,,
+configs/checkpoint1_baseline_files.csv,settings and reference data,added,False,,
+configs/checkpoint1_changes.csv,settings and reference data,added,False,,
+configs/checkpoint1_intermediate_builds.csv,settings and reference data,added,False,,
+configs/checkpoint1_reference.csv,settings and reference data,added,False,,
+configs/config.defaults.yaml,settings and reference data,modified,False,5836,54cb4ebf7a3a5be5946e085c3e8d990be77a0517
+configs/config.yaml,settings and reference data,modified,False,3700,a0f7d411396d95d3b222f2223191c9c26b950aee
+configs/contrcodes.csv,settings and reference data,modified,False,4637,757987bb95913c73f2076ac8aabdf8f29a67ff3d
+configs/deck_number_map.csv,settings and reference data,added,False,,
+configs/instrumentconfig.csv,settings and reference data,modified,False,4556,5d21ebaf831fdd7e05e4830c68548ad4d606d1d6
+configs/lasttrddate_overrides.csv,settings and reference data,added,False,,
+configs/paper_reference.csv,settings and reference data,added,False,,
+configs/presentation_deck_values.csv,settings and reference data,added,False,,
+configs/rollconfig.csv,settings and reference data,unchanged,False,2991,74533305b1cbce35fe887b64341ddf59d61d7d1b
+configs/step_runtimes.csv,settings and reference data,added,False,,
+datastream_indices.txt,repository root,unchanged,False,31738,95c0704c4046996d7f01f4772402375d71d92860
+notebooks/.gitkeep,other,unchanged,False,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+pyproject.toml,repository root,unchanged,False,1432,2b1cab62511f81a6ca047edb5a8f68aab099ca26
+report/.gitkeep,documents,added,False,,
+report/2026-11-01_ddfm-tsmom-step1_v0.md,documents,added,False,,
+report/2026-11-01_ddfm-tsmom-step1_v1.md,documents,added,False,,
+report/2026-11-01_ddfm-tsmom-step2_v0.md,documents,added,False,,
+report/2026-11-01_ddfm-tsmom-step3_v0.md,documents,added,False,,
+report/2026-11-01_ddfm-tsmom-step3_v1.md,documents,added,False,,
+report/2026-11-01_ddfm-tsmom-step3_v2.md,documents,added,False,,
+report/2026-11-02_ddfm-tsmom-step3_v3.md,documents,added,False,,
+report/2026-11-02_ddfm-tsmom-step3_v4.md,documents,added,False,,
+report/2026-12-14_ddfm-tsmom-step12_v1.md,documents,added,False,,
+report/2026-12-14_ddfm-tsmom-step13_v0.md,documents,added,False,,
+report/2026-12-15_ddfm-tsmom-step14_v0.md,documents,added,False,,
+report/2026-12-15_ddfm-tsmom-step15_v0.md,documents,added,False,,
+report/2026-12-15_ddfm-tsmom-step16_v0.md,documents,added,False,,
+report/2026-12-15_ddfm-tsmom-step17_v0.md,documents,added,False,,
+report/2026-12-21_ddfm-tsmom-step18_v0.md,documents,added,False,,
+report/TSMOM_Repository_Guide.pdf,documents,added,False,,
+report/TSMOM_Repository_Guide_Appendix.pdf,documents,added,False,,
+report/Time_Series_Momentum_Replication_and_Extension.pptx,documents,added,False,,
+report/chart_inventory.csv,documents,added,False,,
+report/checkpoint1_evolution.md,documents,added,False,,
+report/checkpoint1_file_inventory.csv,documents,added,False,,
+report/checkpoint1_response.md,documents,added,False,,
+report/code_walkthrough.pdf,documents,added,False,,
+report/code_walkthrough.tex,documents,added,False,,
+report/dashboard.html,documents,added,False,,
+report/deck_chart_data.csv,documents,added,False,,
+report/deck_number_trace.csv,documents,added,False,,
+report/extension_manifest_through_2009-12.txt,documents,added,False,,
+report/extension_manifest_through_2009-12_pre-gate2.txt,documents,added,False,,
+report/extension_manifest_through_2024-12.txt,documents,added,False,,
+report/extension_runlog.md,documents,added,False,,
+report/extension_specification.md,documents,added,False,,
+report/final_submission_manifest.txt,documents,added,False,,
+report/final_verification_report.txt,documents,added,False,,
+report/paper_vs_replication.csv,documents,added,False,,
+report/paper_vs_replication.md,documents,added,False,,
+report/presentation_equations.pdf,documents,added,False,,
+report/presentation_equations.tex,documents,added,False,,
+report/presentation_sources.md,documents,added,False,,
+report/roll_gaps.csv,documents,added,False,,
+report/slide_values.csv,documents,added,False,,
+report/slides/slide-01.jpg,documents,added,False,,
+report/slides/slide-02.jpg,documents,added,False,,
+report/slides/slide-03.jpg,documents,added,False,,
+report/slides/slide-04.jpg,documents,added,False,,
+report/slides/slide-05.jpg,documents,added,False,,
+report/slides/slide-06.jpg,documents,added,False,,
+report/slides/slide-07.jpg,documents,added,False,,
+report/slides/slide-08.jpg,documents,added,False,,
+report/slides/slide-09.jpg,documents,added,False,,
+report/slides/slide-10.jpg,documents,added,False,,
+report/slides/slide-11.jpg,documents,added,False,,
+report/slides/slide-12.jpg,documents,added,False,,
+report/slides/slide-13.jpg,documents,added,False,,
+report/slides/slide-14.jpg,documents,added,False,,
+report/slides/slide-15.jpg,documents,added,False,,
+report/slides/slide-16.jpg,documents,added,False,,
+report/slides/slide-17.jpg,documents,added,False,,
+results/extension/dashboard.html,generated results,added,True,,
+results/extension/exhibits/data/fig01_return_predictability.csv,generated results,added,True,,
+results/extension/exhibits/data/fig02_instrument_sharpe.csv,generated results,added,True,,
+results/extension/exhibits/data/fig03_lookback_holding_tstats.csv,generated results,added,True,,
+results/extension/exhibits/data/fig04_tsmom_xsmom_passive.csv,generated results,added,True,,
+results/extension/exhibits/data/fig05_sharpe_gross_net.csv,generated results,added,True,,
+results/extension/exhibits/data/fig06_cumulative_net_1985-2009.csv,generated results,added,True,,
+results/extension/exhibits/data/fig06_cumulative_net_2010-2024.csv,generated results,added,True,,
+results/extension/exhibits/data/fig07_cost_decomposition.csv,generated results,added,True,,
+results/extension/exhibits/data/fig08_cost_sensitivity.csv,generated results,added,True,,
+results/extension/exhibits/data/fig09_factor_alphas.csv,generated results,added,True,,
+results/extension/exhibits/data/fig10_asset_class_sharpe.csv,generated results,added,True,,
+results/extension/exhibits/data/figS1_cost_by_asset_class.csv,generated results,added,True,,
+results/extension/exhibits/data/figS2_rolling_sharpe_aqr.csv,generated results,added,True,,
+results/extension/exhibits/fig01_return_predictability.pdf,generated results,added,True,,
+results/extension/exhibits/fig01_return_predictability.png,generated results,added,True,,
+results/extension/exhibits/fig02_instrument_sharpe.pdf,generated results,added,True,,
+results/extension/exhibits/fig02_instrument_sharpe.png,generated results,added,True,,
+results/extension/exhibits/fig03_lookback_holding_tstats.pdf,generated results,added,True,,
+results/extension/exhibits/fig03_lookback_holding_tstats.png,generated results,added,True,,
+results/extension/exhibits/fig04_tsmom_xsmom_passive.pdf,generated results,added,True,,
+results/extension/exhibits/fig04_tsmom_xsmom_passive.png,generated results,added,True,,
+results/extension/exhibits/fig05_sharpe_gross_net.pdf,generated results,added,True,,
+results/extension/exhibits/fig05_sharpe_gross_net.png,generated results,added,True,,
+results/extension/exhibits/fig06_cumulative_net_1985-2009.pdf,generated results,added,True,,
+results/extension/exhibits/fig06_cumulative_net_1985-2009.png,generated results,added,True,,
+results/extension/exhibits/fig06_cumulative_net_2010-2024.pdf,generated results,added,True,,
+results/extension/exhibits/fig06_cumulative_net_2010-2024.png,generated results,added,True,,
+results/extension/exhibits/fig07_cost_decomposition.pdf,generated results,added,True,,
+results/extension/exhibits/fig07_cost_decomposition.png,generated results,added,True,,
+results/extension/exhibits/fig08_cost_sensitivity.pdf,generated results,added,True,,
+results/extension/exhibits/fig08_cost_sensitivity.png,generated results,added,True,,
+results/extension/exhibits/fig09_factor_alphas.pdf,generated results,added,True,,
+results/extension/exhibits/fig09_factor_alphas.png,generated results,added,True,,
+results/extension/exhibits/fig10_asset_class_sharpe.pdf,generated results,added,True,,
+results/extension/exhibits/fig10_asset_class_sharpe.png,generated results,added,True,,
+results/extension/exhibits/figS1_cost_by_asset_class.pdf,generated results,added,True,,
+results/extension/exhibits/figS1_cost_by_asset_class.png,generated results,added,True,,
+results/extension/exhibits/figS2_rolling_sharpe_aqr.pdf,generated results,added,True,,
+results/extension/exhibits/figS2_rolling_sharpe_aqr.png,generated results,added,True,,
+results/extension/figures/.gitkeep,generated results,deleted,False,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+results/extension/figures/fig1_lag_tstats.png,generated results,added,True,,
+results/extension/figures/fig2_illiquidity.png,generated results,added,True,,
+results/extension/figures/fig2_sharpe_by_instrument.png,generated results,added,True,,
+results/extension/figures/fig3_cumulative.png,generated results,added,True,,
+results/extension/figures/fig3_cumulative_10pct.png,generated results,added,True,,
+results/extension/figures/fig4_smile.png,generated results,added,True,,
+results/extension/figures/fig5_positions.png,generated results,added,True,,
+results/extension/figures/fig6_event_study.png,generated results,added,True,,
+results/extension/figures/fig7_impulse_responses.png,generated results,added,True,,
+results/extension/robustness/aqr_benchmark_by_period.csv,generated results,added,True,,
+results/extension/robustness/aqr_rolling_sharpe.csv,generated results,added,True,,
+results/extension/robustness/benchmark_coverage.csv,generated results,added,True,,
+results/extension/robustness/factor_exposures.csv,generated results,added,True,,
+results/extension/robustness/market_conditions.csv,generated results,added,True,,
+results/extension/robustness/paper_findings.csv,generated results,added,True,,
+results/extension/robustness/reverse_regressions.csv,generated results,added,True,,
+results/extension/robustness/summary_by_period.csv,generated results,added,True,,
+results/extension/robustness/table1_by_period.csv,generated results,added,True,,
+results/extension/robustness/tsmom_vs_xsmom.csv,generated results,added,True,,
+results/extension/strategies/series/allocated_weight_A.csv,generated results,added,True,,
+results/extension/strategies/series/allocated_weight_B.csv,generated results,added,True,,
+results/extension/strategies/series/allocated_weight_C.csv,generated results,added,True,,
+results/extension/strategies/series/allocated_weight_D.csv,generated results,added,True,,
+results/extension/strategies/series/costs_monthly.csv,generated results,added,True,,
+results/extension/strategies/series/eligibility.csv,generated results,added,True,,
+results/extension/strategies/series/forecast_A.csv,generated results,added,True,,
+results/extension/strategies/series/forecast_B.csv,generated results,added,True,,
+results/extension/strategies/series/forecast_C.csv,generated results,added,True,,
+results/extension/strategies/series/forecast_D.csv,generated results,added,True,,
+results/extension/strategies/series/positions_decided.csv,generated results,added,True,,
+results/extension/strategies/series/returns.csv,generated results,added,True,,
+results/extension/strategies/tables/baseline_check.csv,generated results,added,True,,
+results/extension/strategies/tables/baseline_check_months.csv,generated results,added,True,,
+results/extension/strategies/tables/by_asset_class.csv,generated results,added,True,,
+results/extension/strategies/tables/comparison.csv,generated results,added,True,,
+results/extension/strategies/tables/cost_australian_bonds.csv,generated results,added,True,,
+results/extension/strategies/tables/cost_by_class.csv,generated results,added,True,,
+results/extension/strategies/tables/cost_by_instrument.csv,generated results,added,True,,
+results/extension/strategies/tables/costs.csv,generated results,added,True,,
+results/extension/strategies/tables/diagnostics.csv,generated results,added,True,,
+results/extension/strategies/tables/example_brent_1998.csv,generated results,added,True,,
+results/extension/strategies/tables/forecast_distribution.csv,generated results,added,True,,
+results/extension/strategies/tables/position_events.csv,generated results,added,True,,
+results/extension/strategies/tables/regressions.csv,generated results,added,True,,
+results/extension/strategies/tables/strategy_correlations.csv,generated results,added,True,,
+results/extension/strategies/tables/stress.csv,generated results,added,True,,
+results/extension/strategies/tables/trend_scores.csv,generated results,added,True,,
+results/extension/supplementary/asset_class_contributions.csv,generated results,added,True,,
+results/extension/supplementary/asset_class_contributions_monthly.csv,generated results,added,True,,
+results/extension/supplementary/asset_class_contributions_reconciliation.csv,generated results,added,True,,
+results/extension/supplementary/drawdown_summary.csv,generated results,added,True,,
+results/extension/supplementary/drawdowns_net_1985-2009.csv,generated results,added,True,,
+results/extension/supplementary/drawdowns_net_2010-2024.csv,generated results,added,True,,
+results/extension/supplementary/figS3_asset_class_contributions.pdf,generated results,added,True,,
+results/extension/supplementary/figS3_asset_class_contributions.png,generated results,added,True,,
+results/extension/supplementary/figS4_drawdowns_net_1985-2009.pdf,generated results,added,True,,
+results/extension/supplementary/figS4_drawdowns_net_1985-2009.png,generated results,added,True,,
+results/extension/supplementary/figS4_drawdowns_net_2010-2024.pdf,generated results,added,True,,
+results/extension/supplementary/figS4_drawdowns_net_2010-2024.png,generated results,added,True,,
+results/extension/supplementary/figS5_growth_of_1_1985-2009.pdf,generated results,added,True,,
+results/extension/supplementary/figS5_growth_of_1_1985-2009.png,generated results,added,True,,
+results/extension/supplementary/figS6_speculator_positions.pdf,generated results,added,True,,
+results/extension/supplementary/figS6_speculator_positions.png,generated results,added,True,,
+results/extension/supplementary/mean_return_tests.csv,generated results,added,True,,
+results/extension/supplementary/replication_cumulative_wealth.csv,generated results,added,True,,
+results/extension/supplementary/replication_cumulative_wealth_vol_matched.csv,generated results,added,True,,
+results/extension/supplementary/speculator_positions_summary.csv,generated results,added,True,,
+results/extension/tables/.gitkeep,generated results,deleted,False,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+results/extension/tables/aqr_comparison.csv,generated results,added,True,,
+results/extension/tables/fig1_lag_tstats.csv,generated results,added,True,,
+results/extension/tables/fig2_illiquidity.csv,generated results,added,True,,
+results/extension/tables/fig2_instrument_tests.csv,generated results,added,True,,
+results/extension/tables/fig2_sharpe_by_instrument.csv,generated results,added,True,,
+results/extension/tables/fig5_positions_by_sign.csv,generated results,added,True,,
+results/extension/tables/fig6a_event_returns.csv,generated results,added,True,,
+results/extension/tables/fig6a_event_returns_raw.csv,generated results,added,True,,
+results/extension/tables/fig6b_event_positions.csv,generated results,added,True,,
+results/extension/tables/fig7_irf_futures.csv,generated results,added,True,,
+results/extension/tables/fig7_irf_roll.csv,generated results,added,True,,
+results/extension/tables/fig7_irf_spot.csv,generated results,added,True,,
+results/extension/tables/performance_summary.csv,generated results,added,True,,
+results/extension/tables/table1_instruments.csv,generated results,added,True,,
+results/extension/tables/table2_ALL_long.csv,generated results,added,True,,
+results/extension/tables/table2_ALL_sharpe.csv,generated results,added,True,,
+results/extension/tables/table2_ALL_t_alpha.csv,generated results,added,True,,
+results/extension/tables/table2_ALL_t_alpha_nw.csv,generated results,added,True,,
+results/extension/tables/table2_ALL_t_mean.csv,generated results,added,True,,
+results/extension/tables/table2_bond_long.csv,generated results,added,True,,
+results/extension/tables/table2_bond_sharpe.csv,generated results,added,True,,
+results/extension/tables/table2_bond_t_alpha.csv,generated results,added,True,,
+results/extension/tables/table2_bond_t_alpha_nw.csv,generated results,added,True,,
+results/extension/tables/table2_bond_t_mean.csv,generated results,added,True,,
+results/extension/tables/table2_commodity_long.csv,generated results,added,True,,
+results/extension/tables/table2_commodity_sharpe.csv,generated results,added,True,,
+results/extension/tables/table2_commodity_t_alpha.csv,generated results,added,True,,
+results/extension/tables/table2_commodity_t_alpha_nw.csv,generated results,added,True,,
+results/extension/tables/table2_commodity_t_mean.csv,generated results,added,True,,
+results/extension/tables/table2_currency_long.csv,generated results,added,True,,
+results/extension/tables/table2_currency_sharpe.csv,generated results,added,True,,
+results/extension/tables/table2_currency_t_alpha.csv,generated results,added,True,,
+results/extension/tables/table2_currency_t_alpha_nw.csv,generated results,added,True,,
+results/extension/tables/table2_currency_t_mean.csv,generated results,added,True,,
+results/extension/tables/table2_equity_long.csv,generated results,added,True,,
+results/extension/tables/table2_equity_sharpe.csv,generated results,added,True,,
+results/extension/tables/table2_equity_t_alpha.csv,generated results,added,True,,
+results/extension/tables/table2_equity_t_alpha_nw.csv,generated results,added,True,,
+results/extension/tables/table2_equity_t_mean.csv,generated results,added,True,,
+results/extension/tables/table3_factor_regressions.csv,generated results,added,True,,
+results/extension/tables/table4_corr_passive.csv,generated results,added,True,,
+results/extension/tables/table4_corr_tsmom.csv,generated results,added,True,,
+results/extension/tables/table4_within_class.csv,generated results,added,True,,
+results/extension/tables/table5a_tsmom_on_xsmom.csv,generated results,added,True,,
+results/extension/tables/table5b_decomposition.csv,generated results,added,True,,
+results/extension/tables/table5c_factors_on_tsmom.csv,generated results,added,True,,
+results/extension/tables/table6_predictors.csv,generated results,added,True,,
+results/extension/tables/table6_predictors_scaled.csv,generated results,added,True,,
+results/extension/tables/tsmom_returns.csv,generated results,added,True,,
+results/presentation/checkpoint1_before_after.csv,generated results,added,True,,
+results/presentation/equations.csv,generated results,added,True,,
+results/presentation/figure_map.csv,generated results,added,True,,
+results/presentation/slide_values.csv,generated results,added,True,,
+results/presentation/table_index.csv,generated results,added,True,,
+results/presentation/tables/new_asset_class_contributions.csv,generated results,added,True,,
+results/presentation/tables/new_asset_class_contributions_unrounded.csv,generated results,added,True,,
+results/presentation/tables/new_checkpoint1_before_after.csv,generated results,added,True,,
+results/presentation/tables/new_checkpoint1_before_after_unrounded.csv,generated results,added,True,,
+results/presentation/tables/new_moskowitz_vs_replication.csv,generated results,added,True,,
+results/presentation/tables/new_moskowitz_vs_replication_unrounded.csv,generated results,added,True,,
+results/presentation/tables/performance_gross_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/performance_gross_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/performance_gross_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/performance_gross_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/performance_net_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/performance_net_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/performance_net_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/performance_net_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide02_tsmom_vs_passive.csv,generated results,added,True,,
+results/presentation/tables/slide02_tsmom_vs_passive_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide04_aqr_original.csv,generated results,added,True,,
+results/presentation/tables/slide04_aqr_original_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide04_paper_vs_replication.csv,generated results,added,True,,
+results/presentation/tables/slide04_paper_vs_replication_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide05_aqr_updated.csv,generated results,added,True,,
+results/presentation/tables/slide05_aqr_updated_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide05_correlation.csv,generated results,added,True,,
+results/presentation/tables/slide05_correlation_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide07_cost_rates.csv,generated results,added,True,,
+results/presentation/tables/slide07_cost_rates_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide07_costs_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/slide07_costs_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide07_costs_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/slide07_costs_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide08_14_sharpe_by_cost_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/slide08_14_sharpe_by_cost_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide08_14_sharpe_by_cost_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/slide08_14_sharpe_by_cost_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide09_net_performance_and_tests_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/slide09_net_performance_and_tests_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide09_net_performance_and_tests_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/slide09_net_performance_and_tests_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide09_primary_test.csv,generated results,added,True,,
+results/presentation/tables/slide09_primary_test_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide11_counts.csv,generated results,added,True,,
+results/presentation/tables/slide11_counts_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide11_lookback_holding_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/slide11_lookback_holding_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide11_lookback_holding_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/slide11_lookback_holding_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide12_benchmarks.csv,generated results,added,True,,
+results/presentation/tables/slide12_benchmarks_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide13_drawdowns_1985-2009.csv,generated results,added,True,,
+results/presentation/tables/slide13_drawdowns_1985-2009_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide13_drawdowns_2010-2024.csv,generated results,added,True,,
+results/presentation/tables/slide13_drawdowns_2010-2024_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide15_factor_alpha.csv,generated results,added,True,,
+results/presentation/tables/slide15_factor_alpha_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide15_factor_p.csv,generated results,added,True,,
+results/presentation/tables/slide15_factor_p_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide15_factor_t.csv,generated results,added,True,,
+results/presentation/tables/slide15_factor_t_unrounded.csv,generated results,added,True,,
+results/presentation/tables/slide16_speculators.csv,generated results,added,True,,
+results/presentation/tables/slide16_speculators_unrounded.csv,generated results,added,True,,
+results/replication/figures/.gitkeep,generated results,deleted,False,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+results/replication/figures/fig1_lag_tstats.png,generated results,modified,True,112087,f6e90ecd7e20dcd99ab4405051a69ce2f24db788
+results/replication/figures/fig2_illiquidity.png,generated results,modified,True,71990,4ae05b7e802b6f584505642da7f91d4204e6a761
+results/replication/figures/fig2_sharpe_by_instrument.png,generated results,modified,True,67121,24513c88602425c68f6d3843eb9466340626f6a9
+results/replication/figures/fig3_cumulative.png,generated results,modified,True,82221,91264c7e6b36ee3047f4b4e64025709a739753a8
+results/replication/figures/fig3_cumulative_10pct.png,generated results,modified,True,78702,825f1fca77b924697c0e64a70ca2da236c347241
+results/replication/figures/fig4_smile.png,generated results,modified,True,52638,afe05de09d0cfa635440aa82e1424c6ebb89661b
+results/replication/figures/fig5_positions.png,generated results,modified,True,62059,96bb3d52ae0f6dbd8f8fbf3e9e7e06dcb99cdbdc
+results/replication/figures/fig6_event_study.png,generated results,modified,True,101659,e900b3d7885fbf0a5512e12f588c839a33dac206
+results/replication/figures/fig7_impulse_responses.png,generated results,modified,True,172139,e76118d5b9cfb5f49badb51570638e7f0435c1d1
+results/replication/tables/.gitkeep,generated results,deleted,False,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+results/replication/tables/aqr_comparison.csv,generated results,modified,True,878,a33125271d5c79e2df846c5c7c4e227d81c868f8
+results/replication/tables/fig1_lag_tstats.csv,generated results,modified,True,49039,a9706d371edb26846adf71547bb6cf24ad7a03fa
+results/replication/tables/fig2_illiquidity.csv,generated results,modified,True,2904,001f24c898f3d591d02ee179b58a3c199d956c16
+results/replication/tables/fig2_instrument_tests.csv,generated results,modified,True,6110,5bd3000c2b227bddcd4465ff6f609c88002e7cdd
+results/replication/tables/fig2_sharpe_by_instrument.csv,generated results,modified,True,1867,c6b0c91168dbaea4ab31e0f5c86303b743854192
+results/replication/tables/fig5_positions_by_sign.csv,generated results,modified,True,1581,0911d3d1c30928bceff9da41dd72b4da95fbab5b
+results/replication/tables/fig6a_event_returns.csv,generated results,modified,True,1973,df93caaac61c983c4f68f8d3e3cdbd7d6a143397
+results/replication/tables/fig6a_event_returns_raw.csv,generated results,modified,True,1974,226b8c0e6466164a4b85247984efe2b66a915b57
+results/replication/tables/fig6b_event_positions.csv,generated results,modified,True,2161,114ff3f42244c6d161b75cb6f74d082c07845196
+results/replication/tables/fig7_irf_futures.csv,generated results,added,True,,
+results/replication/tables/fig7_irf_panel.csv,generated results,deleted,True,1693,eb583b104f214f09ac983f9b4cce97910d3956f1
+results/replication/tables/fig7_irf_roll.csv,generated results,added,True,,
+results/replication/tables/fig7_irf_spot.csv,generated results,added,True,,
+results/replication/tables/performance_summary.csv,generated results,modified,True,2910,5dce45019a38d1d06ae9c77a5b610b03444d5beb
+results/replication/tables/table1_instruments.csv,generated results,modified,True,6812,938ed78d1e6f8a5a16367c95c75f7e4542d44f10
+results/replication/tables/table2_ALL_long.csv,generated results,modified,True,6695,41f43bbffc7acfc55a5d27c11922451b89310be3
+results/replication/tables/table2_ALL_sharpe.csv,generated results,modified,True,1265,a00a9d9849385e23e849be6843afb71785f62af8
+results/replication/tables/table2_ALL_t_alpha.csv,generated results,modified,True,1270,32cb1ce3c8054624914f7a2555707e3aeecb44d8
+results/replication/tables/table2_ALL_t_alpha_nw.csv,generated results,modified,True,1126,de757918dc825cc44234d01c5869e53c84432f07
+results/replication/tables/table2_ALL_t_mean.csv,generated results,modified,True,1224,b4e780b608025c9aa5b932f32658dd6a3fa1d64c
+results/replication/tables/table2_bond_long.csv,generated results,modified,True,6742,68d2fb582141ff4f22df54005fecb0d41743cca7
+results/replication/tables/table2_bond_sharpe.csv,generated results,modified,True,1278,f8b359f687a6b53c9271ab55b5b26d93827efc04
+results/replication/tables/table2_bond_t_alpha.csv,generated results,modified,True,1283,df34b77196a6b8d42378ea72c6a64529b1918d28
+results/replication/tables/table2_bond_t_alpha_nw.csv,generated results,modified,True,1140,f54b8533863480ed3c6d97ea19427ccf2dc410ed
+results/replication/tables/table2_bond_t_mean.csv,generated results,modified,True,1234,99f115a522c9d5a9cb25b60dcf89a345e250d933
+results/replication/tables/table2_commodity_long.csv,generated results,modified,True,6718,2390b1a0c22bc3c343ad69b58b431bd11708d403
+results/replication/tables/table2_commodity_sharpe.csv,generated results,modified,True,1287,48c82665ed94faac92d5b5123dbd6b576995e3c8
+results/replication/tables/table2_commodity_t_alpha.csv,generated results,modified,True,1273,1ae5d9e4e73c34a1d7886f095f13bd72cb58cda1
+results/replication/tables/table2_commodity_t_alpha_nw.csv,generated results,modified,True,1132,ec4af1d5db3392abb539036a6364ec6b6ca5e052
+results/replication/tables/table2_commodity_t_mean.csv,generated results,modified,True,1240,550449373e2ce7e5a7874e5ac83fc5e43cf72df4
+results/replication/tables/table2_currency_long.csv,generated results,modified,True,6805,ea2f60238d07bada1a5825d0e807adac21ac187b
+results/replication/tables/table2_currency_sharpe.csv,generated results,modified,True,1328,7b7b7ba5db7c48cd3c0ddf3ff0ba0a2158a485d0
+results/replication/tables/table2_currency_t_alpha.csv,generated results,modified,True,1284,83671e4c11df91a767c8e07940109bd3069276d9
+results/replication/tables/table2_currency_t_alpha_nw.csv,generated results,modified,True,1134,d2f7bff0c4ed1098d58086c3c7b5a0b7c9bcfa7f
+results/replication/tables/table2_currency_t_mean.csv,generated results,modified,True,1278,684e8f44859fcba0c9b8ad6954ebddd1d8bf673f
+results/replication/tables/table2_equity_long.csv,generated results,modified,True,6740,5d9c4b321564ec4652bf183b16b2a83f610021f5
+results/replication/tables/table2_equity_sharpe.csv,generated results,modified,True,1289,407f70342511a95942c557f3718c9a3288fc56ee
+results/replication/tables/table2_equity_t_alpha.csv,generated results,modified,True,1282,d2ba6b591a9bc8fabb6e8fa69544c5bad03664d2
+results/replication/tables/table2_equity_t_alpha_nw.csv,generated results,modified,True,1141,7a43af9a5583f7bc1a9a24c8a01b8911f76a5d2d
+results/replication/tables/table2_equity_t_mean.csv,generated results,modified,True,1254,dc2e35b9fbe7fa0ac981ea82f1f5d9722e626c04
+results/replication/tables/table2_kh_long.csv,generated results,deleted,True,6632,88922f9d13cefebb6b4d5b792bb794f964d39367
+results/replication/tables/table2_kh_sharpe.csv,generated results,deleted,True,1265,a00a9d9849385e23e849be6843afb71785f62af8
+results/replication/tables/table2_kh_t_alpha.csv,generated results,deleted,True,1253,63297b4450998feeed79ff82239de909aa635c82
+results/replication/tables/table2_kh_t_alpha_nw.csv,generated results,deleted,True,1110,1dd8b1f3f440e7ee3f32484cf5fe493216a9d0b8
+results/replication/tables/table2_kh_t_mean.csv,generated results,deleted,True,1224,b4e780b608025c9aa5b932f32658dd6a3fa1d64c
+results/replication/tables/table3_factor_regressions.csv,generated results,modified,True,5999,c281bc46d132f3e20e2d3d480f7e419450bdefe6
+results/replication/tables/table4_corr_passive.csv,generated results,modified,True,323,734f22327ff9ef3abf7dee39c3cc242c7d15cdc1
+results/replication/tables/table4_corr_tsmom.csv,generated results,modified,True,329,7f0874c5f71bcdc1fc7eb113101f87235b4a08f3
+results/replication/tables/table4_within_class.csv,generated results,modified,True,222,823e46a9e6d158cb20c5839821e415f597fe5f0a
+results/replication/tables/table5a_tsmom_on_xsmom.csv,generated results,modified,True,1157,9af6119d2377b319e3ca2b6a091b50332adf9403
+results/replication/tables/table5b_decomposition.csv,generated results,modified,True,847,d6f0a35cb9d76f38620980958f11daf90c364f43
+results/replication/tables/table5c_factors_on_tsmom.csv,generated results,modified,True,933,d93a5f55f87639bc95d2b970c2fc161f2117b218
+results/replication/tables/table6_predictors.csv,generated results,modified,True,1947,d1b8aff4377197826738eba93a50b9d3a91f6485
+results/replication/tables/table6_predictors_scaled.csv,generated results,modified,True,1925,2a7fb03f4624bfe0af4e75a9643c1bc13f9e203b
+results/replication/tables/tsmom_returns.csv,generated results,modified,True,96398,6bb28dbbf71e944a99e84e64d9ad31355d70adc3
+scripts/00_resolve_universe.py,scripts,unchanged,False,2566,99b5a5c9642d7dace42ed589282d0bad63fd4c48
+scripts/00b_inspect_contrcodes.py,scripts,unchanged,False,2669,606152ce7ec631f81b1bf17b6f70fa86854f0181
+scripts/00c_find_datastream_indices.py,scripts,unchanged,False,1709,da2074768665394cc0926125007432c8ce462b04
+scripts/00d_inspect_cftc.py,scripts,unchanged,False,1558,c63c119cad42c4a0e807d3da4d79c388370c6a5a
+scripts/00e_find_index_series.py,scripts,unchanged,False,4191,ec4cf5b8a953c5b292be172520bd29cba29389b4
+scripts/00f_check_index_series.py,scripts,unchanged,False,4089,c5e29d67fcf4ff29fe54e77a62d31f0198ced196
+scripts/01_get_data.py,scripts,modified,False,1969,d45c128d9e64db62eb1af9b94135b8d8424fd8f9
+scripts/02_build_dataset.py,scripts,modified,False,4945,a7b3c3240992e577c9855122988a8cbc663aa8cc
+scripts/02a_diagnose_bars.py,scripts,unchanged,False,2106,8c612b378e71fc337613277234e1d2f9d011d249
+scripts/03_replicate.py,scripts,modified,False,799,847fdfa75880042411c47ce707c7d04dafd7f54b
+scripts/04_extend.py,scripts,modified,False,913,3d6cfe3eb39658549afd33b7280678cd45a6f0fb
+scripts/05_verify.py,scripts,modified,False,1977,c32484745e061270379b407dc46c8f3ae5b08cd2
+scripts/06_spec_hash.py,scripts,added,False,,
+scripts/07_final_manifest.py,scripts,added,False,,
+scripts/08_presentation.py,scripts,added,False,,
+scripts/09_checkpoint1_audit.py,scripts,added,False,,
+scripts/10_guide.py,scripts,added,False,,
+src/tsmom/__init__.py,source code,unchanged,False,247,4d376e0dc90e2713d17dbcf142ccea2a0d0d4559
+src/tsmom/audit.py,source code,added,False,,
+src/tsmom/comparison.py,source code,added,False,,
+src/tsmom/config.py,source code,modified,False,2731,2ad5243bb6f8b76c5058f287f54ab8fa28b00419
+src/tsmom/costs.py,source code,added,False,,
+src/tsmom/data.py,source code,modified,False,17081,ef46d0baea886e88999da67819c807fcd8eac608
+src/tsmom/deck.py,source code,added,False,,
+src/tsmom/evaluation.py,source code,modified,False,15723,1e258d5fc864307b436b4b6b8c7881592921ee6f
+src/tsmom/exhibits.py,source code,added,False,,
+src/tsmom/extension.py,source code,added,False,,
+src/tsmom/features.py,source code,modified,False,9310,4b2dbbb4ba8dcc42a7bed6f367529308e16dc1a1
+src/tsmom/forecasts.py,source code,added,False,,
+src/tsmom/futures.py,source code,modified,False,10125,4c1fc6f5ae00e65d7e4d792dae25478d4168ff19
+src/tsmom/guide.py,source code,added,False,,
+src/tsmom/guide_html.py,source code,added,False,,
+src/tsmom/models.py,source code,modified,False,7329,2c372484b5e802026d1154320157d7724398e2d7
+src/tsmom/paths.py,source code,unchanged,False,1402,69543b912e9cab289405056c1b42a011774c8715
+src/tsmom/pipeline.py,source code,modified,False,29571,f42ee5bf31486bc132ee6ce955aced62df3a1736
+src/tsmom/plotting.py,source code,unchanged,False,8698,c972e8b8489e12eae7f4324e443ec8c249c0f40a
+src/tsmom/positions.py,source code,unchanged,False,8867,4966243eb0488b83c9d591daefc2ccdc14d5b261
+src/tsmom/presentation.py,source code,added,False,,
+src/tsmom/robustness.py,source code,added,False,,
+src/tsmom/supplementary.py,source code,added,False,,
+tests/reference/step11_tsmom_returns.csv,tests,added,False,,
+tests/test_build.py,tests,added,False,,
+tests/test_comparison.py,tests,added,False,,
+tests/test_config.py,tests,added,False,,
+tests/test_costs.py,tests,added,False,,
+tests/test_data.py,tests,added,False,,
+tests/test_evaluation.py,tests,added,False,,
+tests/test_exhibits.py,tests,added,False,,
+tests/test_extension.py,tests,added,False,,
+tests/test_fail_loudly.py,tests,added,False,,
+tests/test_features.py,tests,added,False,,
+tests/test_forecasts.py,tests,added,False,,
+tests/test_futures.py,tests,added,False,,
+tests/test_guide.py,tests,added,False,,
+tests/test_models.py,tests,added,False,,
+tests/test_presentation.py,tests,added,False,,
+tests/test_robustness.py,tests,added,False,,
+tests/test_stretch.py,tests,added,False,,
+tests/test_supplementary.py,tests,added,False,,
+uv.lock,repository root,unchanged,False,265869,9dbe8b96a3e3436e693579c84b54d719792c86ff

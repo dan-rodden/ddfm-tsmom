@@ -1,0 +1,202 @@
+Loading library list...
+Done
+73 candidate libraries: ['boardsmp', 'bvdsamp', 'cddsamp', 'crsp_q_mutualfunds', 'fisdsamp', 'fisdsamp_all', 'insdsamp', 'markit_cds', 'mrktsamp_cds', 'tr_13f', 'tr_common', 'tr_dealscan', 'tr_ds_comds', 'tr_ds_econ', 'tr_ds_equities', 'tr_ds_fut', 'tr_ibes', 'tr_ibes_guidance', 'tr_insiders', 'tr_mutualfunds', 'tr_sdc_samples', 'tr_tass', 'trdssamp', 'trdstrm', 'trsamp_ds_eq', 'trsamp_dscom', 'trsamp_dsecon', 'trsamp_dsfut', 'trsamp_worldscope', 'wrds_abs_samp', 'wrds_environmental_samp', 'wrds_insiders_samp', 'wrds_mutualfund_samp', 'wrds_sec_search', 'wrds_shortvolume_samp', 'wrdsapps', 'wrdsapps_backtest_basic', 'wrdsapps_backtest_plus', 'wrdsapps_bondret', 'wrdsapps_eushort', 'wrdsapps_evtstudy_int', 'wrdsapps_evtstudy_int_ginsight', 'wrdsapps_evtstudy_lr', 'wrdsapps_evtstudy_lr_ciq', 'wrdsapps_evtstudy_us', 'wrdsapps_finratio', 'wrdsapps_finratio_ccm', 'wrdsapps_finratio_ibes', 'wrdsapps_finratio_ibes_ccm', 'wrdsapps_link_comp_eushort', 'wrdsapps_link_crsp_bond', 'wrdsapps_link_crsp_comp_bdx', 'wrdsapps_link_crsp_factset', 'wrdsapps_link_crsp_ibes', 'wrdsapps_link_crsp_optionm', 'wrdsapps_link_crsp_taq', 'wrdsapps_link_crsp_taqm', 'wrdsapps_link_supplychain', 'wrdsapps_link_trinsider_bdx', 'wrdsapps_patents', 'wrdsapps_plink_boardex_trinsider', 'wrdsapps_plink_exec_boardex', 'wrdsapps_plink_exec_trinsider', 'wrdsapps_subsidiary', 'wrdsapps_windices', 'wrdsappssamp_all', 'wrdssec', 'wrdssec_all', 'wrdssec_bow', 'wrdssec_common', 'wrdssec_insiders', 'wrdssec_midas', 'wrdssec_secsa']
+
+--- boardsmp: 40 tables
+    jr_board_characteristics, jr_board_dir_announcements, jr_board_dir_committees, jr_board_education_assoc, jr_board_listed_assoc, jr_board_nfp_assoc, jr_board_other_assoc, jr_board_unlisted_assoc, jr_company_profile_advisors, jr_company_profile_details, jr_company_profile_market_cap, jr_company_profile_sr_mgrs, jr_company_profile_stocks, jr_dir_characteristics, jr_dir_education_assoc, jr_dir_listed_assoc, jr_dir_nfp_assoc, jr_dir_other_assoc, jr_dir_profile_achievements, jr_dir_profile_details, jr_dir_profile_education, jr_dir_profile_emp, jr_dir_profile_other_activ, jr_dir_standard_remun, jr_dir_unlisted_assoc, jr_ltip_compensation, jr_ltip_wealth, jr_options_compensation, jr_options_wealth, jr_wrds_company_dir_names, jr_wrds_company_names, jr_wrds_company_networks, jr_wrds_company_profile, jr_wrds_company_region, jr_wrds_dir_profile_all, jr_wrds_dir_profile_emp, jr_wrds_individual_networks, jr_wrds_org_composition, jr_wrds_org_summary, jr_wrds_org_summary_all
+--- bvdsamp: 18 tables
+    amadeus_qvards, bvdbankf_bank, bvdbankf_financials, bvdbankf_ish_guo_duo, bvdbankf_qvards, bvdbankf_stock_annual, bvdbankf_subsidiaries, ob_all_cur_shh_1st_level_lms, ob_all_subs_first_level_lms, ob_banks_g_fins_usd_int_lms, ob_banks_g_fins_usd_lms, ob_ins_g_fins_usd_lms, ob_w_company_id_table_lms, ob_w_ind_g_fins_cfl_usd_int_lms, ob_w_ind_g_fins_cfl_usd_lms, orbis_qvards, trial_amadeus_financials_v, trial_amadeus_v
+--- cddsamp: 1 tables
+    candid_3_year
+--- crsp_q_mutualfunds: 29 tables
+    contact_info, crsp_cik_map, crsp_portno_map, daily_nav, daily_nav_ret, daily_returns, dividends, front_load, front_load_det, front_load_grp, fund_fees, fund_flows, fund_hdr, fund_hdr_hist, fund_names, fund_style, fund_summary, fund_summary2, holdings, holdings_co_info, mfdbname, monthly_nav, monthly_returns, monthly_tna, monthly_tna_ret_nav, portnomap, rear_load, rear_load_det, rear_load_grp
+--- fisdsamp: 9 tables
+    fisd_issue_samp, fisd_issuer_samp, fisd_mergedissue_samp, fisd_mergedissuer_samp, fisd_mergedredemption_samp, fisd_ratings_samp, fisd_tsales_samp, issue_issuer_samp, naic_bond_transactions_samp
+--- fisdsamp_all: 9 tables
+    fisd_issue_samp, fisd_issuer_samp, fisd_mergedissue_samp, fisd_mergedissuer_samp, fisd_mergedredemption_samp, fisd_ratings_samp, fisd_tsales_samp, issue_issuer_samp, naic_bond_transactions_samp
+--- insdsamp: 17 tables
+    fdic_derivatives, fdic_document_info, fdic_footnotes, fdic_nonderivatives, fdic_reporting_owners, fdic_signatures, sec_derivatives, sec_document_info, sec_footnotes, sec_nonderivatives, sec_reporting_owners, sec_signatures, secbert_footnotes, wrds_nara_filings, wrds_table_1, wrds_table_2, wrds_table_3
+--- markit_cds: 28 tables
+    cds2001, cds2002, cds2003, cds2004, cds2005, cds2006, cds2007, cds2008, cds2009, cds2010, cds2011, cds2012, cds2013, cds2014, cds2015, cds2016, cds2017, cds2018, cds2019, cds2020, cds2021, cds2022, cds2023, cds2024, cds2025, cds2026, cdslookup, chars
+--- mrktsamp_cds: 1 tables
+    cds2011
+--- tr_13f: 7 tables
+    s34, s34names, s34type1, s34type2, s34type3, s34type4, s34type6
+--- tr_common: 30 tables
+    gsecmapx, gsecmstrx, gsecsdlchg, permcincusipdata, permcode, permcusipdata, perminstrinfo, perminstrref, permisindata, permorginfo, permorgref, permquoteinfo, permquoteref, permricdata, permsecmapx, permsedoldata, prcisr, sddates_v, sdexchinfo_v, sdinfo_v, seccspchgx, secmapx, secmstrx, secsdl2chgx, secsdlchgx, secventype, tmccode, tmcregncntrymap, vw_securitymappingx, vw_securitymasterx
+--- tr_dealscan: 31 tables
+    borrowerbase, chars, company, currfacpricing, dealamendment, dealpurposecomment, dealscan, facility, facilityamendment, facilitydates, facilityguarantor, facilitypaymentschedule, facilityrepaymentcomment, facilitysecurity, facilitysponsor, financialcovenant, financialratios, lendershares, lins, lpc_loanconnector_company_id_map, marketsegment, networthcovenant, organizationtype, package, packageassignmentcomment, packageprepaymentcomment, performancepricing, performancepricingcomments, sublimits, wrds_financial_covenants, wrds_loanconnector_ids
+--- tr_ds_comds: 11 tables
+    dscmcode, dscmdesc, dscmextval, dscminfo, dscmitem, dscmlicflagcode, dscmloc, dscmreg, dscmval, wrds_cmdy_data, wrds_cmdy_info
+--- tr_ds_econ: 8 tables
+    ecoattrdata, ecoclscode, ecoclslvlmap, ecocode, ecodata, ecoinfo, ecolanguagedesc, wrds_ecoinfo
+--- tr_ds_equities: 43 tables
+    ds2adj, ds2capevent, ds2company, ds2constdatadly, ds2constdatamth, ds2constdly, ds2constmth, ds2ctryqtinfo, ds2cusipchg, ds2datatype, ds2div, ds2dps, ds2equityindex, ds2exchange, ds2exchqtinfo, ds2fxcode, ds2fxrate, ds2indexaddldata, ds2indexdata, ds2indexdatatype, ds2indexlist, ds2isinchg, ds2localcodechg, ds2mktval, ds2mnemchg, ds2numshares, ds2primexchqtchg, ds2primqtprc, ds2primqtri, ds2qtnamechg, ds2region, ds2scdqtprc, ds2scdqtri, ds2security, ds2sedolchg, ds2sharehldgs, ds2xref, wrds_ds2dsf, wrds_ds_indexconstmerged_dly, wrds_ds_indexconstmerged_mth, wrds_ds_indexmerged, wrds_ds_names, wrds_ds_names_full
+Approximately 139105 rows in tr_ds_equities.ds2equityindex.
+    tr_ds_equities.ds2equityindex: ['dsindexcode', 'dsindexmnem', 'region', 'regcodetypeid', 'indexdesc', 'ldb', 'sourcecode', 'indexlistcode', 'basedate', 'isocurrcode', 'islocalcurrency', 'indexstatuscode', 'licflag']
+Approximately 1624386665 rows in tr_ds_equities.ds2indexaddldata.
+    tr_ds_equities.ds2indexaddldata: ['datatypemnem', 'dsindexcode', 'valuedate', 'datatypevalue', 'licflag']
+Approximately 432382428 rows in tr_ds_equities.ds2indexdata.
+    tr_ds_equities.ds2indexdata: ['dsindexcode', 'valuedate', 'pi_', 'ri', 'mv', 'licflag']
+Approximately 521146 rows in tr_ds_equities.ds2indexdatatype.
+    tr_ds_equities.ds2indexdatatype: ['datatypemnem', 'dsindexcode', 'entitytypeid', 'isocurrcode', 'frequency', 'licflag']
+Approximately 7264 rows in tr_ds_equities.ds2indexlist.
+    tr_ds_equities.ds2indexlist: ['indexlistintcode', 'permitlevelcode', 'indexlistmnem', 'indexlistdesc', 'liststatuscode', 'ldb']
+Approximately 1286227 rows in tr_ds_equities.wrds_ds_indexconstmerged_dly.
+    tr_ds_equities.wrds_ds_indexconstmerged_dly: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 18904976 rows in tr_ds_equities.wrds_ds_indexconstmerged_mth.
+    tr_ds_equities.wrds_ds_indexconstmerged_mth: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'partfffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 432406454 rows in tr_ds_equities.wrds_ds_indexmerged.
+    tr_ds_equities.wrds_ds_indexmerged: ['dsindexcode', 'dsindexmnem', 'indexdesc', 'region', 'regcodetypeid', 'indexstatuscode', 'ldb', 'sourcecode', 'indexlistcode', 'basedate', 'isocurrcode', 'islocalcurrency', 'valuedate', 'pi_', 'ri', 'mv', 'licflag']
+--- tr_ds_fut: 20 tables
+    dsfutcalcserextval, dsfutcalcserinfo, dsfutcalcsermth, dsfutcalcserval, dsfutclass, dsfutcode, dsfutcontr, dsfutcontrchg, dsfutcontrextval, dsfutcontrinfo, dsfutcontrval, dsfutcotrepval, dsfutdesc, dsfutitem, dsfuttrdcycle, dsfutundrmap, wrds_contract_info, wrds_cseries_info, wrds_fut_contract, wrds_fut_series
+--- tr_ibes: 166 tables
+    act_epsint, act_epsus, act_xepsint, act_xepsus, actg, actgu, actpsum_epsint, actpsum_epsus, actpsum_xepsint, actpsum_xepsus, actpsumu_epsint, actpsumu_epsus, actpsumu_xepsint, actpsumu_xepsus, actu_epsint, actu_epsus, actu_xepsint, actu_xepsus, adj, adjsum, cfnsum, curr, currnew, det_epsint, det_epsus, det_xepsint, det_xepsus, detsecd_sepint, detsecd_xsepint, detu_epsint, detu_epsus, detu_xepsint, detu_xepsus, detusecd_sepint, detusecd_xsepint, eurx, exc_epsint, exc_epsus, exc_xepsint, exc_xepsus, excsecd_sepint, excsecd_xsepint, excu_epsint, excu_epsus, excu_xepsint, excu_xepsus, excusecd_sepint, excusecd_xsepint, hdxrati, hsxrat, id, idsum, nact_epsint, nact_epsus, nact_xepsint, nact_xepsus, nactg, nactgu, nactpsum_epsint, nactpsum_epsus, nactpsum_xepsint, nactpsum_xepsus, nactpsumu_epsint, nactpsumu_epsus, nactpsumu_xepsint, nactpsumu_xepsus, nactu_epsint, nactu_epsus, nactu_xepsint, nactu_xepsus, ncurr, ndet_epsint, ndet_epsus, ndet_xepsint, ndet_xepsus, ndetsecd_sepint, ndetsecd_xsepint, ndetu_epsint, ndetu_epsus, ndetu_xepsint, ndetu_xepsus, ndetusecd_sepint, ndetusecd_xsepint, newact, newactu, newnact, newnactu, nexc_epsint, nexc_epsus, nexc_xepsint, nexc_xepsus, nexcsecd_sepint, nexcsecd_xsepint, nexcu_epsint, nexcu_epsus, nexcu_xepsint, nexcu_xepsus, nexcusecd_sepint, nexcusecd_xsepint, nptgdet, nptgdetu, nptgsum, nptgsumu, nract_epsint, nract_epsus, nract_xepsint, nract_xepsus, nractu_epsint, nractu_epsus, nractu_xepsint, nractu_xepsus, nsecdssum, nsecdssumu, nstatsum_epsint, nstatsum_epsus, nstatsum_xepsint, nstatsum_xepsus, nstatsumu_epsint, nstatsumu_epsus, nstatsumu_xepsint, nstatsumu_xepsus, nsurpsum, nsurpsumu, pansum, ptgdet, ptgdetu, ptgsum, ptgsumu, ract_epsint, ract_epsus, ract_xepsint, ract_xepsus, ractu_epsint, ractu_epsus, ractu_xepsint, ractu_xepsus, recddet, recdid, recdidsum, recdstp, recdsum, secdrevm, secdssum, secdssumu, statsum_epsint, statsum_epsus, statsum_xepsint, statsum_xepsus, statsumu_epsint, statsumu_epsus, statsumu_xepsint, statsumu_xepsus, stop_epsint, stop_epsus, stop_xepsint, stop_xepsus, stopptg, stopsecd_sepint, stopsecd_xsepint, stopu_epsint, stopu_epsus, stopu_xepsint, stopu_xepsus, surpsum, surpsumu, trbc
+--- tr_ibes_guidance: 13 tables
+    det_guidance, det_guidance_ext, glacct, glaction, glcode, glcountry, gldiff, glperiod, glrange, glunit, id_guidance, id_guidance_ext, split_guidance
+--- tr_insiders: 10 tables
+    amend, avgreturns, company, form144, header, idfhist, idfnames, rule10b5, table1, table2
+--- tr_mutualfunds: 10 tables
+    s12, s12names, s12type1, s12type2, s12type3, s12type4, s12type5, s12type6, s12type7, s12type8
+--- tr_sdc_samples: 12 tables
+    calldata, deals_data, maturity, ratings, sdc_joint_ventures, wrds_bo_fund_firm, wrds_bo_fundra_fund, wrds_bo_invdtl_compn_fund, wrds_managers, wrds_vc_fund_firm, wrds_vc_fundra_fund, wrds_vc_invdtl_compn_fund
+--- tr_tass: 16 tables
+    assetsinstrumentsdetails, companydetails, focusdetails, indexdetails, indexperformance, peopledetails, productdetails, productdetailsadddate, productdropdetails, productperformance, serviceproviderdetails, stockexchanges, stockexchangexref, tradingexchange, tradingexchangexref, wrds_productdetails
+Approximately 534 rows in tr_tass.indexdetails.
+    tr_tass.indexdetails: ['indexreference', 'indexname', 'abbreviation', 'startdate', 'enddate', 'initialnav']
+Approximately 202708 rows in tr_tass.indexperformance.
+    tr_tass.indexperformance: ['indexreference', 'monthenddate', 'nav', 'rateofreturn']
+--- trdssamp: 19 tables
+    ds2mktval, ds2primqtprc, ds2primqtri, dscminfo, dsfutcontrinfo, ecodata, ecoinfo, wrds_cmdy_data, wrds_cmdy_info, wrds_contract_info, wrds_cseries_info, wrds_ds2dsf, wrds_ds_indexconstmerged_dly, wrds_ds_indexconstmerged_mth, wrds_ds_indexmerged, wrds_ds_names, wrds_ecoinfo, wrds_fut_contract, wrds_fut_series
+Approximately 12167 rows in trdssamp.wrds_ds_indexconstmerged_dly.
+    trdssamp.wrds_ds_indexconstmerged_dly: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 11443 rows in trdssamp.wrds_ds_indexconstmerged_mth.
+    trdssamp.wrds_ds_indexconstmerged_mth: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'partfffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 100 rows in trdssamp.wrds_ds_indexmerged.
+    trdssamp.wrds_ds_indexmerged: ['dsindexcode', 'dsindexmnem', 'indexdesc', 'region', 'regcodetypeid', 'indexstatuscode', 'ldb', 'sourcecode', 'indexlistcode', 'basedate', 'isocurrcode', 'islocalcurrency', 'valuedate', 'pi_', 'ri', 'mv', 'licflag']
+--- trdstrm: 82 tables
+    ds2adj, ds2capevent, ds2company, ds2constdatadly, ds2constdatamth, ds2constdly, ds2constmth, ds2ctryqtinfo, ds2cusipchg, ds2datatype, ds2div, ds2dps, ds2equityindex, ds2exchange, ds2exchqtinfo, ds2fxcode, ds2fxrate, ds2indexaddldata, ds2indexdata, ds2indexdatatype, ds2indexlist, ds2isinchg, ds2localcodechg, ds2mktval, ds2mnemchg, ds2numshares, ds2primexchqtchg, ds2primqtprc, ds2primqtri, ds2qtnamechg, ds2region, ds2scdqtprc, ds2scdqtri, ds2security, ds2sedolchg, ds2sharehldgs, ds2xref, dscmcode, dscmdesc, dscmextval, dscminfo, dscmitem, dscmlicflagcode, dscmloc, dscmreg, dscmval, dsfutcalcserextval, dsfutcalcserinfo, dsfutcalcsermth, dsfutcalcserval, dsfutclass, dsfutcode, dsfutcontr, dsfutcontrchg, dsfutcontrextval, dsfutcontrinfo, dsfutcontrval, dsfutcotrepval, dsfutdesc, dsfutitem, dsfuttrdcycle, dsfutundrmap, ecoattrdata, ecoclscode, ecoclslvlmap, ecocode, ecodata, ecoinfo, ecolanguagedesc, wrds_cmdy_data, wrds_cmdy_info, wrds_contract_info, wrds_cseries_info, wrds_ds2dsf, wrds_ds_indexconstmerged_dly, wrds_ds_indexconstmerged_mth, wrds_ds_indexmerged, wrds_ds_names, wrds_ds_names_full, wrds_ecoinfo, wrds_fut_contract, wrds_fut_series
+Approximately 139105 rows in trdstrm.ds2equityindex.
+    trdstrm.ds2equityindex: ['dsindexcode', 'dsindexmnem', 'region', 'regcodetypeid', 'indexdesc', 'ldb', 'sourcecode', 'indexlistcode', 'basedate', 'isocurrcode', 'islocalcurrency', 'indexstatuscode', 'licflag']
+Approximately 1624386665 rows in trdstrm.ds2indexaddldata.
+    trdstrm.ds2indexaddldata: ['datatypemnem', 'dsindexcode', 'valuedate', 'datatypevalue', 'licflag']
+Approximately 432382428 rows in trdstrm.ds2indexdata.
+    trdstrm.ds2indexdata: ['dsindexcode', 'valuedate', 'pi_', 'ri', 'mv', 'licflag']
+Approximately 521146 rows in trdstrm.ds2indexdatatype.
+    trdstrm.ds2indexdatatype: ['datatypemnem', 'dsindexcode', 'entitytypeid', 'isocurrcode', 'frequency', 'licflag']
+Approximately 7264 rows in trdstrm.ds2indexlist.
+    trdstrm.ds2indexlist: ['indexlistintcode', 'permitlevelcode', 'indexlistmnem', 'indexlistdesc', 'liststatuscode', 'ldb']
+Approximately 1286227 rows in trdstrm.wrds_ds_indexconstmerged_dly.
+    trdstrm.wrds_ds_indexconstmerged_dly: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 18904976 rows in trdstrm.wrds_ds_indexconstmerged_mth.
+    trdstrm.wrds_ds_indexconstmerged_mth: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'partfffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 432406454 rows in trdstrm.wrds_ds_indexmerged.
+    trdstrm.wrds_ds_indexmerged: ['dsindexcode', 'dsindexmnem', 'indexdesc', 'region', 'regcodetypeid', 'indexstatuscode', 'ldb', 'sourcecode', 'indexlistcode', 'basedate', 'isocurrcode', 'islocalcurrency', 'valuedate', 'pi_', 'ri', 'mv', 'licflag']
+--- trsamp_ds_eq: 8 tables
+    ds2mktval, ds2primqtprc, ds2primqtri, wrds_ds2dsf, wrds_ds_indexconstmerged_dly, wrds_ds_indexconstmerged_mth, wrds_ds_indexmerged, wrds_ds_names
+Approximately 12167 rows in trsamp_ds_eq.wrds_ds_indexconstmerged_dly.
+    trsamp_ds_eq.wrds_ds_indexconstmerged_dly: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 11443 rows in trsamp_ds_eq.wrds_ds_indexconstmerged_mth.
+    trsamp_ds_eq.wrds_ds_indexconstmerged_mth: ['indexlistintcode', 'indexlistmnem', 'indexlistdesc', 'constintcode', 'date_', 'close_', 'weight', 'fffactor', 'partfffactor', 'shares', 'ffshares', 'mktval', 'ffmktval', 'adjfactor', 'capfactor', 'infocode', 'permitlevelcode', 'liststatuscode', 'ldb', 'licflag']
+Approximately 100 rows in trsamp_ds_eq.wrds_ds_indexmerged.
+    trsamp_ds_eq.wrds_ds_indexmerged: ['dsindexcode', 'dsindexmnem', 'indexdesc', 'region', 'regcodetypeid', 'indexstatuscode', 'ldb', 'sourcecode', 'indexlistcode', 'basedate', 'isocurrcode', 'islocalcurrency', 'valuedate', 'pi_', 'ri', 'mv', 'licflag']
+--- trsamp_dscom: 3 tables
+    dscminfo, wrds_cmdy_data, wrds_cmdy_info
+--- trsamp_dsecon: 3 tables
+    ecodata, ecoinfo, wrds_ecoinfo
+--- trsamp_dsfut: 5 tables
+    dsfutcontrinfo, wrds_contract_info, wrds_cseries_info, wrds_fut_contract, wrds_fut_series
+--- trsamp_worldscope: 8 tables
+    wrds_ws_company, wrds_ws_funda, wrds_ws_fundq, wrds_ws_ids, wrds_ws_pension, wrds_ws_segments, wrds_ws_stock, wrds_ws_stock_header
+--- wrds_abs_samp: 4 tables
+    autolease, autoloan, cmbs, debtsecurities
+--- wrds_environmental_samp: 4 tables
+    wrds_air, wrds_facilities, wrds_geography, wrds_water
+--- wrds_insiders_samp: 17 tables
+    fdic_derivatives, fdic_document_info, fdic_footnotes, fdic_nonderivatives, fdic_reporting_owners, fdic_signatures, sec_derivatives, sec_document_info, sec_footnotes, sec_nonderivatives, sec_reporting_owners, sec_signatures, secbert_footnotes, wrds_nara_filings, wrds_table_1, wrds_table_2, wrds_table_3
+--- wrds_mutualfund_samp: 21 tables
+    fund_12b1_payments, fund_administrator, fund_adviser, fund_advisory_contract, fund_alt_investment, fund_balance_sheet, fund_broker_dealer, fund_broker_relations, fund_custodian, fund_debt_invest, fund_equity_invest, fund_family, fund_income_statement, fund_monthly_sales_repurchases, fund_public_accountant, fund_registrant, fund_registrant_broker_com, fund_shrh_sev_agent, fund_transaction_principals, fund_underwriter, nsar_headers
+--- wrds_sec_search: 68 tables
+    filing_view, filing, filing_10_d, filing_10_k, filing_10_q, filing_10ksb, filing_10o, filing_10qsb, filing_11_k, filing_13f_hr, filing_13f_nt, filing_19b_4e, filing_24f_2nt, filing_3, filing_4, filing_40_17g, filing_424b2, filing_424b3, filing_424b5, filing_425, filing_485apos, filing_485bpos, filing_485bxt, filing_497, filing_497j, filing_497k, filing_5, filing_6_k, filing_8_a12b, filing_8_k, filing_acceptance, filing_ars, filing_corresp, filing_d, filing_def, filing_default, filing_effect, filing_f, filing_focusn, filing_fwp, filing_ipo, filing_n_30d, filing_n_csr, filing_n_csrs, filing_n_mfp, filing_n_mfp2, filing_n_px, filing_n_q, filing_nport_p, filing_nsar_a, filing_nsar_b, filing_nt_10_k, filing_nt_10_q, filing_pos_am, filing_pre, filing_regdex, filing_s_1_a, filing_s_3, filing_s_6, filing_s_8, filing_s_8_pos, filing_sc, filing_sc_13d, filing_sc_13g, filing_suppl, filing_upload, filing_x_17a_5, registrant
+--- wrds_shortvolume_samp: 2 tables
+    chars, wrds_shortvolume_samp
+--- wrdsapps: 72 tables
+    _eq_2_bm_, bdxcrspcomplink, bdxinslink, boardex_ciq, boardex_ciq_link, boardex_trinsider, boardex_trinsider_link, boardex_twoiq, boardex_twoiq_link, bondcrsp_link, bondret, bondret_std, chars, compeushortlink, country, crspm, ds2ws_linktable, dswslink, dwcountryreturns, eushort, exec_boardex, exec_boardex_link, exec_ciq, exec_ciq_link, exec_trinsider, exec_trinsider_link, exec_twoiq, exec_twoiq_link, firm_ratio, firm_ratio_ccm, firm_ratio_ibes, firm_ratio_ibes_ccm, fscrsplink, ibcrsphist, id, id_ccm, id_ibes, id_ibes_ccm, intl_market_returns, intl_market_values, intl_security_returns, mastertable, motherfile, mwcountryreturns, opcrsphist, rpevts, seed_20180418, seglink, signals_raw_basic, signals_raw_plus, taqmclink, taqmclink_cusip_2003, taqmclink_cusip_2010, tclink, trace_enhanced_clean, trace_standard_clean, trinsider_ciq, trinsider_ciq_link, trinsider_twoiq, trinsider_twoiq_link, twoiq_ciq, twoiq_ciq_link, usa_market_values, usa_security_returns, usage, usage_pg, usage_va, uspatents_citations, uspatents_gvkey_linking, uspatents_meta, wcountryconstituents, wrds_relationships
+--- wrdsapps_backtest_basic: 2 tables
+    mastertable, signals_raw_basic
+--- wrdsapps_backtest_plus: 1 tables
+    signals_raw_plus
+--- wrdsapps_bondret: 4 tables
+    bondret, bondret_std, trace_enhanced_clean, trace_standard_clean
+--- wrdsapps_eushort: 1 tables
+    eushort
+--- wrdsapps_evtstudy_int: 2 tables
+    intl_market_values, intl_security_returns
+--- wrdsapps_evtstudy_int_ginsight: 1 tables
+    country
+--- wrdsapps_evtstudy_lr: 2 tables
+    _eq_2_bm_, crspm
+--- wrdsapps_evtstudy_lr_ciq: 2 tables
+    _eq_2_bm_, crspm
+--- wrdsapps_evtstudy_us: 2 tables
+    usa_market_values, usa_security_returns
+--- wrdsapps_finratio: 2 tables
+    firm_ratio, id
+--- wrdsapps_finratio_ccm: 2 tables
+    firm_ratio_ccm, id_ccm
+--- wrdsapps_finratio_ibes: 2 tables
+    firm_ratio_ibes, id_ibes
+--- wrdsapps_finratio_ibes_ccm: 2 tables
+    firm_ratio_ibes_ccm, id_ibes_ccm
+--- wrdsapps_link_comp_eushort: 1 tables
+    compeushortlink
+--- wrdsapps_link_crsp_bond: 1 tables
+    bondcrsp_link
+--- wrdsapps_link_crsp_comp_bdx: 1 tables
+    bdxcrspcomplink
+--- wrdsapps_link_crsp_factset: 1 tables
+    fscrsplink
+--- wrdsapps_link_crsp_ibes: 1 tables
+    ibcrsphist
+--- wrdsapps_link_crsp_optionm: 1 tables
+    opcrsphist
+--- wrdsapps_link_crsp_taq: 1 tables
+    tclink
+--- wrdsapps_link_crsp_taqm: 3 tables
+    taqmclink, taqmclink_cusip_2003, taqmclink_cusip_2010
+--- wrdsapps_link_supplychain: 2 tables
+    seed_20180418, seglink
+--- wrdsapps_link_trinsider_bdx: 1 tables
+    bdxinslink
+--- wrdsapps_patents: 3 tables
+    uspatents_citations, uspatents_gvkey_linking, uspatents_meta
+--- wrdsapps_plink_boardex_trinsider: 2 tables
+    boardex_trinsider, boardex_trinsider_link
+--- wrdsapps_plink_exec_boardex: 2 tables
+    exec_boardex, exec_boardex_link
+--- wrdsapps_plink_exec_trinsider: 2 tables
+    exec_trinsider, exec_trinsider_link
+--- wrdsapps_subsidiary: 2 tables
+    chars, wrds_relationships
+--- wrdsapps_windices: 3 tables
+    dwcountryreturns, mwcountryreturns, wcountryconstituents
+--- wrdsappssamp_all: 12 tables
+    ccmxpf_lnkhist, ciqkeydev, ciqkeydevint, country, dsedelist, dsf, dsi, g_secd, g_security, series_data, wrds_keydev, wrds_keydevint
+--- wrdssec: 314 tables
+    _qvards_, admin, admins, adminstatecountry, attachmentstab, auditopinionseries, authorizedparticipant, authorizedparticipants, bow_1993, bow_1994, bow_1995, bow_1996, bow_1997, bow_1998, bow_1999, bow_2000, bow_2001, bow_2002, bow_2003, bow_2004, bow_2005, bow_2006, bow_2007, bow_2008, bow_2009, bow_2010, bow_2011, bow_2012, bow_2013, bow_2014, bow_2015, bow_2016, bow_2017, bow_2018, bow_2019, bow_2020, bow_2021, bow_2022, bow_2023, bow_2024, bow_2025, bow_cossim, bow_filingsummary, bow_wordsummary, broker, brokerdealer, brokerdealers, brokerdealerstatecountry, brokers, brokerstatecountry, ccoemployers, ccostatecountry, chars, chiefcomplianceofficer, chiefcomplianceofficers, cisdf, claimfiled, classid, closedendmanagementinvestment, collateralmanager, collateralmanagers, commonstock, commonstocks, contact, contractsecurities, contractsecurity, coveredbyinsurancepolicy, creditlineused, credituser, custodian, custodians, custodianstatecountry, depositor, depositors, depositorstatecountry, derivatives, dforms, director, directors, divdinarrears, divestment, divestments, dividendsinarrear, dividendsinarrears, document, document_info, documents, edgarsubmission, exchangeseriesinfo, exchangetradedfund, exhibits, feederfunds, fforms, filenumberinfo, filenumbers, filer, filerinfo, financialsupportseriesinfo, flags, footnotes, foreigninvestment, foreigninvestments, form, forms, fundlendsecurities, fundtypes, generalinfo, header, idemnityprovider, idemnityproviders, includeallclassesflag, indexfundinfo, interfundborrowing, interfundborrowingdetails, interfundlending, interfundlendingdetails, investmentadviser, investmentadviserhired, investmentadvisers, investmentadviserstatecountry, investmentadvisersterminated, investmentadviserterminated, investmentadviserterminatedstate, issuercredentials, items8k, items8k_list, legalproceedingseriesinfo, lineofcredit, lineofcreditdetail, lineofcreditdetails, lineofcreditinstitution, lineofcreditinstitutions, locationbooksrecord, locationbooksrecords, longtermdebtdefault, longtermdebtdefault1, longtermdebtdefaults, managementinvestmentquestion, managementinvestmentquestionseri, masterfeederfundinfo, masterfunds, missing_forms, nonderivatives, notifications, notregistrantseparateinsuranceac, nsar_answers, nsar_headers, nsar_remainders, officestatecountry, paymentdividendseries, paymenterrorseries, paymenttoagentmanagers, previousproceedingterminated, pricingservice, pricingservices, pricingservicestatecountry, principalstatecountry, principaltransaction, principaltransactions, principalunderwriter, principalunderwriters, principalunderwriterstatecountry, publicaccountant, publicaccountants, publicaccountantstatecountry, registrantfamilyinvcomp, registrantheldsecurities, registrantheldsecurity, registrantinfo, registrantseparateinsuranceaccou, releasenumberinfo, releasenumbers, relyonruletypes, reporting_owners, reportseriesclass, repurchasesecurities, rightsofferingfund, rightsofferingfunds, rightsofferingtypes, rptincludeallclassesflag, rptseriesclassinfo, sec_form_descriptions, sec_item_scores, sec_item_scores_trans, sec_item_words_filings, sec_item_words_freq, secondaryofferings, securityagentidemnity, securityexchange, securityexchanges, securitylending, securitylendings, securitymatterseriesinfo, securityrelateditem, securityrelateditems, seriescik, seriesciks, seriesinfo, seriesinfo1, seriesinfo2, seriesinfo3, seriesinfo4, seriesinfo5, seriesinfo6, seriesinfo7, sharedcredittype, shareholderserviceagentstatecoun, shareholderservicingagent, shareholderservicingagents, sharesoutstanding, sharesoutstandings, signature, signatures, smallcustodian, smallcustodians, smallcustodianstatecountry, smallinvestmentadviser, smallinvestmentadviserhired, smallinvestmentadvisers, smallinvestmentadviserstatecount, smallinvestmentadviserterminated, smallsubadviser, smallsubadviserhired, smallsubadvisers, smallsubadviserstatecountry, smallsubadviserterminatedstateco, smalltransferagent, smalltransferagents, smalltransferagentstatecountry, solecredittype, sponsor, sponsors, sponsorstatecountry, subadviser, subadviserhired, subadvisers, subadviserstatecountry, subadvisersterminated, subadviserterminated, subadviserterminatedstatecountry, swingpricingdetail, table1, table2, table3, terminatedseries, terminatedseriesinfo, terminatedsmallinvadviser, terminatedsmallinvadvisers, terminatedsmallsubadviser, terminatedsmallsubadvisers, transferagent, transferagents, transferagentstatecountry, trustee, trustees, trusteestatecountry, uitadmin, uitadmins, uitadminstatecountry, unitinvestmenttrust, valuationmethodschange, valuationmethodschanges, valuationmethodschangeseries, wciklink_cusip, wciklink_gvkey, wciklink_names, wciklink_ticker, website, websites, wncen_cef_fund, wncen_cef_longtermdebtdefault, wncen_cef_rightsoffering, wncen_cef_securityrelateditems, wncen_etf_aps, wncen_etf_fund, wncen_fund, wncen_fund_admin, wncen_fund_broker, wncen_fund_brokerdealer, wncen_fund_custodian, wncen_fund_feederinfo, wncen_fund_foreigninv, wncen_fund_invadv, wncen_fund_masterinfo, wncen_fund_pricingservice, wncen_fund_prtransaction, wncen_fund_seclending, wncen_fund_shareclasses, wncen_fund_shservagent, wncen_fund_subadv, wncen_fund_transferagent, wncen_reg_accountant, wncen_reg_director, wncen_reg_locbookrec, wncen_reg_underwriter, wncen_uit_admins, wncen_uit_contractsecurities, wncen_uit_depositors, wncen_uit_divestments, wncen_uit_fund, wncen_uit_nrsi, wncen_uit_registrantheldsec, wrds_13f_holdings, wrds_13f_link, wrds_13f_summary, wrds_forms, wrds_forms_reg, wrds_nlpsa, wrds_vc_form1a, wrds_vc_form1k, wrds_vc_form1z, wrds_vc_formc, wrds_vc_formd, wrds_vc_relatedpersonslist
+Approximately 11286 rows in wrdssec.indexfundinfo.
+    wrdssec.indexfundinfo: ['fundtypes_ordinal', 'indexfundinfo_ordinal', 'indexfundinfo_fundtype', 'isindexfundaffiliated', 'isindexfundexclusive', 'indexfundreturndiffbeforeexpense', 'indexfundreturndiffafterexpense', 'indexfundreturndailystdevbeforee', 'indexfundreturndailystdevafterex', 'id']
+Approximately 188 rows in wrdssec.secondaryofferings.
+    wrdssec.secondaryofferings: ['closedendmanagementinvestment_or', 'secondaryofferings_ordinal', 'secondaryofferings_issecondaryof', 'secondaryofferingtype', 'othersecondaryofferingdesc', 'id']
+--- wrdssec_all: 18 tables
+    dforms, exhibits, fforms, forms, items8k, items8k_list, missing_forms, wrds_13f_holdings, wrds_13f_link, wrds_13f_summary, wrds_forms, wrds_forms_reg, wrds_vc_form1a, wrds_vc_form1k, wrds_vc_form1z, wrds_vc_formc, wrds_vc_formd, wrds_vc_relatedpersonslist
+--- wrdssec_bow: 36 tables
+    bow_1993, bow_1994, bow_1995, bow_1996, bow_1997, bow_1998, bow_1999, bow_2000, bow_2001, bow_2002, bow_2003, bow_2004, bow_2005, bow_2006, bow_2007, bow_2008, bow_2009, bow_2010, bow_2011, bow_2012, bow_2013, bow_2014, bow_2015, bow_2016, bow_2017, bow_2018, bow_2019, bow_2020, bow_2021, bow_2022, bow_2023, bow_2024, bow_2025, bow_cossim, bow_filingsummary, bow_wordsummary
+--- wrdssec_common: 8 tables
+    _qvards_, chars, cisdf, sec_form_descriptions, wciklink_cusip, wciklink_gvkey, wciklink_names, wciklink_ticker
+--- wrdssec_insiders: 9 tables
+    derivatives, document_info, footnotes, nonderivatives, reporting_owners, signatures, table1, table2, table3
+--- wrdssec_midas: 1 tables
+    security
+--- wrdssec_secsa: 36 tables
+    bow_1993, bow_1994, bow_1995, bow_1996, bow_1997, bow_1998, bow_1999, bow_2000, bow_2001, bow_2002, bow_2003, bow_2004, bow_2005, bow_2006, bow_2007, bow_2008, bow_2009, bow_2010, bow_2011, bow_2012, bow_2013, bow_2014, bow_2015, bow_2016, bow_2017, bow_2018, bow_2019, bow_2020, bow_2021, bow_2022, bow_2023, bow_2024, bow_cossim, bow_filingsummary, bow_wordsummary, wrds_nlpsa

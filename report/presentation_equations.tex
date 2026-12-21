@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\section*{Equations for the presentation}
+Written by \texttt{src/tsmom/presentation.py} (\texttt{make presentation}). ``Published'' equations keep the notation of the paper they come from. ``Ours'' are introduced by the extension; ``Adapted'' are published equations that we changed, with the change stated.
+
+\subsection*{Ex ante volatility}
+\textbf{Published.} Slide: 3. Source: Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, Section 2.4, p. 233, Eq. (1).
+\[
+% id: mop_volatility
+\sigma_t^2 = 261 \sum_{i=0}^{\infty} (1-\delta)\,\delta^{i}\,\left(r_{t-1-i} - \bar{r}_t\right)^2
+\]
+The weights $(1-\delta)\delta^i$ sum to one; $\delta$ is set so that the centre of mass $\delta/(1-\delta)$ is 60 days; $\bar{r}_t$ is the exponentially weighted average return.
+
+\subsection*{Time series momentum return of one instrument}
+\textbf{Published.} Slide: 3. Source: Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, Section 4.1, p. 236, Eq. (5).
+\[
+% id: mop_instrument
+r_{t,t+1}^{\mathrm{TSMOM},s} = \operatorname{sign}\!\left(r_{t-12,t}^{s}\right) \frac{40\%}{\sigma_t^{s}}\, r_{t,t+1}^{s}
+\]
+
+\subsection*{Diversified portfolio}
+\textbf{Published.} Slide: 3. Source: Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, Section 4.1, p. 236, the equation after Eq. (5); it has no number in the paper.
+\[
+% id: mop_portfolio
+r_{t,t+1}^{\mathrm{TSMOM}} = \frac{1}{S_t} \sum_{s=1}^{S_t} \operatorname{sign}\!\left(r_{t-12,t}^{s}\right) \frac{40\%}{\sigma_t^{s}}\, r_{t,t+1}^{s}
+\]
+$S_t$ is the number of securities available at time $t$.
+
+\subsection*{Alpha regression of a (k, h) strategy (Table 2)}
+\textbf{Published.} Slide: 11. Source: Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, Section 3.2, pp. 234-235, Eq. (4).
+\[
+% id: mop_alpha
+r_t^{\mathrm{TSMOM}(k,h)} = \alpha + \beta_1 \mathrm{MKT}_t + \beta_2 \mathrm{BOND}_t + \beta_3 \mathrm{GSCI}_t + s\,\mathrm{SMB}_t + h\,\mathrm{HML}_t + m\,\mathrm{UMD}_t + \varepsilon_t
+\]
+In our regressions AQR's global equity market and the CRSP 10-year Treasury return stand in for MSCI World and the bond index.
+
+\subsection*{Net speculator position}
+\textbf{Published.} Slide: 16. Source: Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, Section 2.2, p. 231; the equation has no number in the paper.
+\[
+% id: mop_net_speculator
+\text{Net speculator position} = \frac{\text{Speculator long positions} - \text{Speculator short positions}}{\text{Open interest}}
+\]
+
+\subsection*{Trend score}
+\textbf{Ours.} Slide: 6. Source: report/extension\_specification.md, Section 3.
+\[
+% id: ours_trend_score
+X_t^{s}(k) = \frac{r_{t-k,t}^{s}}{\sigma_t^{s}\sqrt{k/12}}
+\]
+The past $k$-month return divided by the volatility expected over $k$ months. $r$ and $\sigma$ are the paper's.
+
+\subsection*{Cap}
+\textbf{Ours.} Slide: 6. Source: report/extension\_specification.md, Section 3.
+\[
+% id: ours_clip
+\operatorname{clip}_b(x) = \max\{-b,\ \min(b,\ x)\}
+\]
+
+\subsection*{Trading signals of strategies A to C}
+\textbf{Ours (A is the published rule).} Slide: 6. Source: A: Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, Eq. (5), p. 236. B and C: report/extension\_specification.md, Section 3.
+\[
+% id: ours_signals
+f_t^{A,s} = \operatorname{sign}\!\left(r_{t-12,t}^{s}\right), \qquad f_t^{B,s} = \operatorname{clip}_1\!\left(X_t^{s}(12)\right), \qquad f_t^{C,s} = \operatorname{clip}_2\!\left(X_t^{s}(12)\right)
+\]
+
+\subsection*{Trading signal of strategy D}
+\textbf{Ours.} Slide: 6. Source: report/extension\_specification.md, Section 3. The multiplier 1.25 is from Carver (2023), Advanced Futures Trading Strategies, Table 52, as cited there.
+\[
+% id: ours_combined
+f_t^{D,s} = \operatorname{clip}_2\!\left(\frac{1.25}{5} \sum_{k \in K} \operatorname{clip}_2\!\left(X_t^{s}(k)\right)\right), \qquad K = \{1, 3, 6, 9, 12\}
+\]
+
+\subsection*{Portfolio return of strategy j}
+\textbf{Adapted.} Slide: 6. Source: The published portfolio equation (Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, p. 236) with the sign replaced by the signal $f$; report/extension\_specification.md, Section 3.
+\[
+% id: ours_portfolio
+r_{p,t+1}^{j,\mathrm{gross}} = \frac{1}{S_t} \sum_{s=1}^{S_t} f_t^{j,s}\, \frac{40\%}{\sigma_t^{s}}\, r_{t,t+1}^{s}
+\]
+
+\subsection*{Roll-over cost}
+\textbf{Published.} Slide: 7. Source: Baltas and Kosowski, Demystifying Time-Series Momentum Strategies (8 May 2017, copy hosted by CME Group), Section 6, p. 34, Eq. (30).
+\[
+% id: bk_rollover
+RO_{t,t+1} = \sum_{i=1}^{N_t} \left| w_t^{i} \right| \theta_i
+\]
+$w_t^i$ is the net weight of asset $i$; $\theta_i$ its roll-over cost, in basis points a year for 100\% gross exposure (Table V).
+
+\subsection*{Rebalancing cost}
+\textbf{Published.} Slide: 7. Source: Baltas and Kosowski, Demystifying Time-Series Momentum Strategies (8 May 2017, copy hosted by CME Group), Section 6, p. 35, Eq. (31).
+\[
+% id: bk_rebalancing
+RB_{t,t+1} = \sum_{i=1}^{N_t} \left| w_{t+1}^{i} - w_t^{i} \right| \eta_i
+\]
+$\eta_i$ is the rebalancing cost, in basis points for a 100\% change in gross position (Table V).
+
+\subsection*{Return after costs}
+\textbf{Published.} Slide: 7. Source: Baltas and Kosowski, Demystifying Time-Series Momentum Strategies (8 May 2017, copy hosted by CME Group), Section 6, p. 35, Eq. (32); Eq. (33) writes the same sum out asset by asset.
+\[
+% id: bk_after_costs
+r_{t,t+1}^{\mathrm{TSMOM,\,after\ costs}} = r_{t,t+1}^{\mathrm{TSMOM}} - RO_{t,t+1} - RB_{t,t+1}
+\]
+Equations (30) to (33) were typeset from the text extracted from the PDF, in which operators and absolute-value bars are not legible. Check the typography against the PDF before use.
+
+\subsection*{Monthly cost of the decision at t}
+\textbf{Adapted.} Slide: 7. Source: report/extension\_specification.md, Section 4, from Baltas and Kosowski Eqs. (30) and (31).
+\[
+% id: ours_cost
+\mathrm{TC}_t = \sum_{i} \left( \frac{\theta_i}{12} \left| e_{i,t} \right| + \eta_i \left| e_{i,t} - e_{i,t-1} \right| \right)
+\]
+Our changes: the annual rate $\theta_i$ is charged one twelfth a month; $e_{i,t}$ is the allocated weight decided at the end of month $t$ (zero when no position is held), on true notional for the two Australian bond futures; the change is measured back from $t$ and the cost is deducted from the return of month $t+1$.
+
+\subsection*{Net return at cost multiple $\lambda$}
+\textbf{Ours.} Slide: 14. Source: report/extension\_specification.md, Section 4.
+\[
+% id: ours_net
+r_{p,t+1}^{\mathrm{net}}(\lambda) = r_{p,t+1}^{\mathrm{gross}} - \lambda\, \mathrm{TC}_t, \qquad \lambda \in \{0,\ 0.5,\ 1,\ 2\}
+\]
+
+\subsection*{Primary test}
+\textbf{Ours.} Slide: 9. Source: report/extension\_specification.md, Section 5.
+\[
+% id: ours_primary
+r_{p,t}^{D,\mathrm{net}} = \alpha + \beta\, r_{p,t}^{A,\mathrm{net}} + \varepsilon_t, \qquad H_0\colon \alpha = 0
+\]
+Monthly returns net of 1x costs, January 2010 to December 2024; ordinary least squares with Newey-West standard errors, 4 lags, Bartlett kernel, normal critical values; two-sided.
+
+\subsection*{Supplementary test of a zero mean net return}
+\textbf{Ours (post hoc).} Slide: 9. Source: report/extension\_specification.md, Section 9.3.
+\[
+% id: ours_mean_test
+r_{p,t}^{j,\mathrm{net}} = \mu_j + \varepsilon_t, \qquad H_0\colon \mu_j = 0, \qquad j \in \{A, B, C, D\}
+\]
+The same Newey-West conventions as the primary test. Post hoc; not the pre-specified test.
+
+\subsection*{Contribution of asset class g to the return of strategy A}
+\textbf{Adapted.} Slide: 5; 17. Source: The terms of the published portfolio equation (Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104, p. 236) grouped by asset class; report/extension\_specification.md, Section 9.3.
+\[
+% id: ours_contribution
+c_{t,t+1}^{g} = \sum_{s \in g} \frac{1}{S_t}\, \operatorname{sign}\!\left(r_{t-12,t}^{s}\right) \frac{40\%}{\sigma_t^{s}}\, r_{t,t+1}^{s}, \qquad \sum_{g} c_{t,t+1}^{g} = r_{t,t+1}^{\mathrm{TSMOM}}
+\]
+$S_t$ counts the instruments of the whole portfolio, not of the class. Annualised contribution is 12 times the mean of $c^g$.
+
+\end{document}

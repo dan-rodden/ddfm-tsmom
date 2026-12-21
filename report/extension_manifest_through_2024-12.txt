@@ -1,0 +1,99 @@
+Extension manifest, evaluated through 2024-12
+
+combined hash of code, specification and settings: df68f6fdaf7c20e72fdbccfa56ead0b7cc00658a62dd773f4a3f56c2f328be8d
+
+settings as read by the code (96da7fade40b43e9b3a080d7fd1a2d5b6f559a1ae9c2d5de8b90760502a0d5be):
+{"costs": {"fixed_divisors_sensitivity": {"AUS10": 8.5, "AUS3": 2.9}, "main_scenario": 1, "quoted_as_yield": {"AUS10": 10, "AUS3": 3}, "rebalancing_bp": {"bond": 4, "commodity": 6, "currency": 3, "equity": 5}, "rollover_bp_per_year": {"bond": 8, "commodity": 20, "currency": 8, "equity": 10}, "scenarios": [0, 0.5, 1, 2]}, "extension": {"cap_high": 2.0, "cap_low": 1.0, "diversification_multiplier": 1.25, "evaluate_through": "2024-12-31", "horizons": [1, 3, 6, 9, 12], "lookback_months": 12, "newey_west_lags": 4, "stress_quantile": 0.1}, "roll": {"default_offset_days": 5, "first_notice_buffer_days": 3, "sensitivity_shift_days": 5}, "sample": {"download_start": "1980-01-01", "extension_end": "2024-12-31", "extension_start": "2010-01-01", "replication_end": "2009-12-31", "replication_start": "1985-01-01"}, "signal": {"holding_grid": [1, 3, 6, 9, 12, 24, 36, 48], "holding_months": 1, "lookback_grid": [1, 3, 6, 9, 12, 24, 36, 48], "lookback_months": 12}, "universe_rules": {"gap_log_days": 5, "min_daily_returns": 60, "min_monthly_returns": 12, "outlier_sigma_flag": 10}, "volatility": {"ewma_com_days": 60, "target_annual_vol": 0.4, "trading_days_per_year": 261}}
+
+code, tests, settings files and specification:
+a19b0fde8311f6c49fe8a2dfe031923d05d15118f8bd302f0da1a39d6eb6b181  src/tsmom/__init__.py
+8030da94f25956b73a3b75f840084089d521453a8ff496affa5dd4c892cbe605  src/tsmom/config.py
+5255b0cacf641ed70786520caf3b7bb22c1c0ca382679fd5816cba80ef38f188  src/tsmom/costs.py
+100489a4cd927f684b803bdadab3705f0dd55385c4bb6f63fa72368dea1ab9a5  src/tsmom/data.py
+fc549852fa1590d5819c6fa7d0bac3572372a693f7bcf7f9067b6f12802c0aed  src/tsmom/evaluation.py
+81cbb150ee05e00c6407e4abeae39264c55360218befd6fbabe1aebe2024661f  src/tsmom/exhibits.py
+0ae98f9307f18f503e813282d19594724280e935b8507a8236899ee16d2410bb  src/tsmom/extension.py
+77075323f29b1e682fa18443219cf1ddbfc9b1946ca3b86bbda92c63a909fecc  src/tsmom/features.py
+07de62c2ef6f1bb6830234971d914de5d2c63afffd1a09e408b10b69dcb4e7a2  src/tsmom/forecasts.py
+80f7508f2636bf5b56a0776ab967b0012f20722adbe98cb02acf502040a98014  src/tsmom/futures.py
+0343deb6a3adac4315a4e632abe6df94e885fd5419d70ee04089fbfda2b4eeba  src/tsmom/models.py
+0daa72bfb662075bd5e34f065d8b4cc56f6233d9ba3295a0f2fa0f2b73bcd69c  src/tsmom/paths.py
+c6a88891fde4cbe58576c5f7daca66f6d369a202bcb6604f4b6aaec9eb20fd67  src/tsmom/pipeline.py
+a940bc65bf3072641492e349889ccc8b605ce44fc46a9f6bc5108ba152c82e5c  src/tsmom/plotting.py
+62d597ed0f62a2187e1d4d0084c818adb27bb77e57a5282c331d7774c42aecbf  src/tsmom/positions.py
+5368075d01e46dfb933f679990ff2784c004d58b04fe2afcceff02632d2c77af  src/tsmom/robustness.py
+eca01687acede29edda6e744594ab7d847bf429c97a892f751c3d731650f43d8  scripts/00_resolve_universe.py
+bd91e25289bba4799b6de53df9a090c814359dfd9052318c5829f52ecfdf4c28  scripts/00b_inspect_contrcodes.py
+48253e7284a9c5a10a6e18bfc2154b52a28e147af82efc129f9f839e16a0ffd9  scripts/00c_find_datastream_indices.py
+364a178661277a8e90ac883c150ff25aa34175f80b006744fea66a531224d52f  scripts/00d_inspect_cftc.py
+d5b7adca64976a3e82cefe4b64c0d762ea538a45ce0249cc8f5ad114c388ae80  scripts/00e_find_index_series.py
+431295a333aa49b6b5a4b8d154b039048a8570baaf9101c87d5412e5eddb03eb  scripts/00f_check_index_series.py
+fa3a34752fb8a6bf90de5e6385232a4a67f0b1939d2dcec2d76808aea55b8f87  scripts/01_get_data.py
+686c4af598338757d06b5fcfb35a3c7d64ed23c13a199b1ca1383bc63ea6f713  scripts/02_build_dataset.py
+60fd08339d39d38fb9cbf9dc79e462c37f7eb34ae6e6aaea2cecc54e506a08ee  scripts/02a_diagnose_bars.py
+1dd4deb52b5463d42717c96e714d682053f52e338e52798d90d2af29b289f305  scripts/03_replicate.py
+fb013813a08854a73c9d433de2accce51a0dc5be071d7a5b7708c54c95f99700  scripts/04_extend.py
+14e2f2d08e4b8a77c2163130f6b68f1be711f1617aa8bbb7dc1dbee7c759dcac  scripts/05_verify.py
+291c04fb560b3afa0e1ed5cdd18a073fb824e9c414299903b0276851d5fc06a8  scripts/06_spec_hash.py
+3e0d192dde9cce3a31daee3316a7cf698ae7b083da34533fe7f3c9d6a2069201  tests/test_build.py
+2d41404c9e7f3cc7c69b7f2e0a5e07ec33acf4e17058599a26110f7b38c51205  tests/test_config.py
+f3dc9ce813ee123652b214eb0a94a5e9426162c614f201db448cd013ee6ef36d  tests/test_costs.py
+c258aa29535ef8b5e9883872bee646ebab4c659b461e75740cb173c061255e23  tests/test_data.py
+111fe2ed4500ae6e76f601c610a805c573fb2305a4b66ba8b00669ed83767d96  tests/test_evaluation.py
+b813a541888e2ecf3d191b505fdc1420f135f1d4216fb7ddcc4308c50535f688  tests/test_exhibits.py
+71ae21a3b50a7ebdf61ed47b939a6e8f1d1fa100e4d97f003f2e27c67eb68a07  tests/test_extension.py
+5cae971dc5cc5af807af454f11bd616b3c61eb5e996b75c60c3fadb882e03845  tests/test_features.py
+816d2b62f349e595cbc54ce345262a5f3e327feace2dc8b82aeb0f025280d904  tests/test_forecasts.py
+e2c016776a1befb41c950db887dc3c35a1968615f2f646efe2270dad3d2584d9  tests/test_futures.py
+7be60b1ab0e0c60a345c0275d172fa4efc1b6c9f19fa4a56f1074efdfae47dee  tests/test_models.py
+fd955b45bdfe4357e64b69a720ea015d1936d260683c68e1ea80ba81d509d8ef  tests/test_robustness.py
+6fcc8a649e0906affe3872f079bb9630ee5ace667566f458765e64d0a11f7db1  tests/test_stretch.py
+07a85bfaffb20533e2044ba95e18a322ac9e20fc229efb076ec6b5eed9d41722  tests/reference/step11_tsmom_returns.csv
+ae7c9afda0724563cfebcdefdec6561d14a9b8b47c72f6635a9d3f45bda34fe8  configs/config.defaults.yaml
+b9a4682d4038fe08bde656c0c9b0b643e61632658101cc51bd04c96dee8f9e31  configs/cftc_codes.csv
+e9dd884f2b4abc2a9e18fd357e4d932d13bde911c93d551f5085d04b8ac6e0d2  configs/contrcodes.csv
+e5cdb61b7446520bff7b02a1f6133feb548b7bd7ca256f46f1af3cdbabe2737a  configs/instrumentconfig.csv
+0c51405632a4f03bdb612dfe64b55c94cd066b9274270b10a1bd6d18b6cf6247  configs/lasttrddate_overrides.csv
+06d86ca88277002e73480ee1ddaa771640e84c1f9b1285c1abec72699589ee98  configs/rollconfig.csv
+b538693b8ba8a016c3ff5d7675da67cd993f33f243f912819287591ce7a07daa  Makefile
+122a0c26cbf335aa4ca54779b4b02084e19628a2d02ad8fa82d709ebdd7e4da8  pyproject.toml
+134e57b7ccf77c22244533f28946e638827d4775afdf3629297a9d271d55533f  uv.lock
+f75c373bd53b9621050d160d660a00dc29ecf6938dfe55c53776c6fd554a99dd  report/extension_specification.md
+
+result tables and series (text files; the last digit can differ on another machine):
+79c11b6e94570813cf872ada12481279c5f288afe1ad9415ce6b4491ed097dc0  results/extension/robustness/benchmark_coverage.csv
+7fd8283815427cf34b12884d9cc403a7eaa4fe771885d3edc7d0234d8a247ead  results/extension/robustness/factor_exposures.csv
+7f021f3e12c6db858f82e22db0c42d8dc2517b74bef8a7eba5aadafa1c5e0eff  results/extension/robustness/market_conditions.csv
+2d558886054637fe98fa2ff977d978c4335015cd2ccbc742789dd9282ab4e3d4  results/extension/robustness/paper_findings.csv
+876551af183f6048e32255931bb1f4c10ea4b51e539ae51f8320b7c2b75391ba  results/extension/robustness/reverse_regressions.csv
+db8498ecc266d128f41afce4957fffe33fafde7a726b108dd9bc1b94654dec4e  results/extension/robustness/summary_by_period.csv
+8373627e3400fd2dca0c0ba7c998cbe2cddd3e7eb72da46621d398d60f7fd44c  results/extension/robustness/table1_by_period.csv
+c7c1a2e44f223a1870ffe99b89a2da9d1a34dee6cfbae8ef189dd3f78eaa8fb2  results/extension/robustness/tsmom_vs_xsmom.csv
+9cbafea964b169fc57343b9954518e197d97e9349bdf15111ca649bc59684c4e  results/extension/strategies/series/allocated_weight_A.csv
+3dc491c11e7e0c0964cf44c0507abd9f791766c4611f407372eb44a2b2012cff  results/extension/strategies/series/allocated_weight_B.csv
+503ab918c6e106619590affa93d867ee78988d5078c7aef4452693eacb6f75fa  results/extension/strategies/series/allocated_weight_C.csv
+0a8d7c67e23cf273f420d18be7c902fdabc78a5326b799f7564b188045d038cb  results/extension/strategies/series/allocated_weight_D.csv
+8dd0da1e5d63c2d64bcd14504d175c6c32280525f5d83f5275259adb2ca8559f  results/extension/strategies/series/costs_monthly.csv
+332eee736e6edc8d4e07008628e4a15d663a58ece74c7cf7e0301689d25386cd  results/extension/strategies/series/eligibility.csv
+98a6bd4e40a7e25b94a4c321c2b7dd9bd7018d55978713f76a73313e2b363adc  results/extension/strategies/series/forecast_A.csv
+6e46ff38bdbac5fbee33ea6fc00576968d1d54f32c40a2cdea994b2efc3f6f40  results/extension/strategies/series/forecast_B.csv
+27e264287bcb8b5b2143dab3d43ec92928c097422d80b7915bc44a13263e0594  results/extension/strategies/series/forecast_C.csv
+5f2ec7be7fcbafe1b66023cd09156abb122f4808179b8b7d0d52ae2f2d4666b9  results/extension/strategies/series/forecast_D.csv
+332eee736e6edc8d4e07008628e4a15d663a58ece74c7cf7e0301689d25386cd  results/extension/strategies/series/positions_decided.csv
+31c38d39e40fd10a6bb7d80c27fdfd6432d2903e57816a989f7076301ccd7e40  results/extension/strategies/series/returns.csv
+f0f125567869206b446b95b302e8f227a4664f8126c785f1d8d8403cd3c5d28c  results/extension/strategies/tables/baseline_check.csv
+f3ce083e0de90add061f345798be15dff9528ff69cced04dcdc3f4dadad0e6da  results/extension/strategies/tables/baseline_check_months.csv
+59a145151ea2c2a67b45803766abaa44570ec52f3a13654d34e5c40e4d55084c  results/extension/strategies/tables/by_asset_class.csv
+e94fdb8acbf9f57824934e0c90676e66e7ad7a17407de825ea213005d38014be  results/extension/strategies/tables/comparison.csv
+c2fa3c113c70e287db3f4e69070a607d5e9dad447db53f30369cef3dd138f1d2  results/extension/strategies/tables/cost_australian_bonds.csv
+dfdd2e954f3ba1fdc8058226ba6b84d6757ab66e2fc9e96373988df9c50afbbb  results/extension/strategies/tables/cost_by_class.csv
+53e3873990ddae9ebbfd6c92c562db184631c228c82a01d7dde8e92bc0f34f74  results/extension/strategies/tables/cost_by_instrument.csv
+9790df6e8e94219fc01a0783491d7330c445b6c0d305ad5055483a7f2cd78090  results/extension/strategies/tables/costs.csv
+27d7504570f8bd4559d12125526efef88b270e0d572b87570ec77dd366d7c839  results/extension/strategies/tables/diagnostics.csv
+9840a1110899438a3335fb23b83aa38e9663a93d32604e3f96b9aff3c900ea60  results/extension/strategies/tables/example_brent_1998.csv
+4a1d456e5862f03f73556fae091cba3475062d7a8925bec740548127c668b3eb  results/extension/strategies/tables/forecast_distribution.csv
+c525471a31107c791c9b2659851b1f9e917fa6a07f8064ac565f9413e488e09b  results/extension/strategies/tables/position_events.csv
+202c9fda2a5aded6ac5e82f588ff9d79fa1a88d4199182dfbbb28128d8c0613a  results/extension/strategies/tables/regressions.csv
+7caa595b8e26f2f0416c7ed7a0a69a60e7ae4a8600ac0873fccd2423647b5dc1  results/extension/strategies/tables/strategy_correlations.csv
+1a858800bd017d820341fc354d2a03087cbbd89b448992a22e71df2abb9d60de  results/extension/strategies/tables/stress.csv
+abced7c2211a05b116909bb60a05fac7470039f4cb7a5fa0e7a2e1ed12a7afa1  results/extension/strategies/tables/trend_scores.csv
